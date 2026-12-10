@@ -1,0 +1,47 @@
+{
+  "name": "Училиштен Распоред",
+  "short_name": "Распоред",
+  "description": "Елегантен училишен распоред – прва и втора смена, дополнителни активности",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F0F1F3",
+  "theme_color": "#1E2A44",
+  "orientation": "portrait-primary",
+  "lang": "mk",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-152.png",
+      "sizes": "152x152",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-128.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-96.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    }
+  ],
+  "categories": ["education", "productivity"],
+  "screenshots": []
+}
