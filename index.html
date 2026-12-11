@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="mk" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Училишен Ранец</title>
+<meta name="description" content="Училишен распоред со утринска и попладневна смена, ученици и дополнителни активности.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#9fd8d2">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ранец">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500&display=swap&subset=cyrillic">
+<style>
+:root{
+  --bg:#9fd8d2; --surface:#e9f8f6; --card:#e3f5f2; --ink:#173b3b; --muted:#557574; --line:#b9dfda;
+  --tabbar:#ccebe6; --tab-ink:#426c69; --accent:#087f8c; --accent-ink:#ffffff;
+  --glow:#f2a516; --glow-soft:#fde9b4; --msg:#8a5a00;
+  --danger:#c0392b; --danger-soft:#fdecea;
+  --weather:#b8860b; --weather-soft:#fff2c9;
+  --d0-bg:#e8efff; --d0-ink:#1e44b8;
+  --d1-bg:#e0f5ea; --d1-ink:#16703f;
+  --d2-bg:#fff0db; --d2-ink:#a14a06;
+  --d3-bg:#f3eaff; --d3-ink:#6d28b0;
+  --d4-bg:#ffe8f0; --d4-ink:#b0194f;
+  --d5-bg:#e0f5f6; --d5-ink:#0f6b73;
+  --d6-bg:#eef0f3; --d6-ink:#4b5563;
+  --t-morning-bg:#fff6e0; --t-morning-ink:#8a5a00; --t-morning-btn:#f5c542;
+  --t-after-bg:#e8ecff; --t-after-ink:#3a45a6; --t-after-btn:#6b7cff;
+  --big-bg:#f3f7f4; --big-ink:#4a6b58;
+  --boy:#3b82c4; --girl:#d46a9a;
+  --f-display:'Unbounded','Manrope',system-ui,sans-serif;
+  --f-body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14.5px;line-height:1.45;padding-bottom:calc(64px + var(--safe-b))}
+.wrap{max-width:1000px;margin:0 auto;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ic{width:18px;height:18px;fill:none;stroke:#203b3a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dc0{--c-bg:var(--d0-bg);--c-ink:var(--d0-ink)}.dc1{--c-bg:var(--d1-bg);--c-ink:var(--d1-ink)}.dc2{--c-bg:var(--d2-bg);--c-ink:var(--d2-ink)}
+.dc3{--c-bg:var(--d3-bg);--c-ink:var(--d3-ink)}.dc4{--c-bg:var(--d4-bg);--c-ink:var(--d4-ink)}.dc5{--c-bg:var(--d5-bg);--c-ink:var(--d5-ink)}.dc6{--c-bg:var(--d6-bg);--c-ink:var(--d6-ink)}
+
+/* TOP BAR */
+.topbar{padding:12px 0 2px}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.weather{display:flex;align-items:center;gap:8px;min-width:0;color:var(--weather)}
+.weather .wi{color:#b8860b}
+.weather .w-temp,.weather .w-line{color:#a87908}
+.weather svg.wi{width:30px;height:30px;flex:none}
+.w-temp{font-weight:800;font-size:1.1rem;line-height:1;color:var(--weather)}
+.w-line{font-size:.7rem;color:var(--weather);opacity:.85;line-height:1.25}
+.w-line b{font-weight:600;opacity:1}
+.clock{text-align:right;color:var(--ink)}
+.clock .t{font-family:var(--f-display);font-weight:400;font-size:1.15rem;letter-spacing:.02em;font-variant-numeric:tabular-nums;line-height:1}
+.clock .t i{font-style:normal;color:var(--glow);animation:blink 1s steps(2,start) infinite}
+.clock .d{font-size:.7rem;color:var(--muted);margin-top:2px}
+@keyframes blink{to{opacity:.25}}
+
+/* STAGE */
+.stage-wrap{padding:4px 0 6px;display:flex;justify-content:center}
+.stage{position:relative;height:108px;width:100%;max-width:400px;display:grid;place-items:center;border:0;background:none;padding:0}
+.bulb{position:absolute;width:52px;height:74px;overflow:visible}
+.bulb .glass{fill:#d4d8e0;stroke:var(--muted);stroke-width:2}
+.bulb .fil{fill:none;stroke:var(--muted);stroke-width:2}
+.bulb .cap{fill:var(--muted)}
+.bulb .halo{fill:var(--glow);opacity:0;filter:blur(12px);transform-origin:center}
+.msg{position:absolute;margin:0;text-align:center;font-weight:800;font-size:clamp(1.05rem,3vw,1.35rem);line-height:1.25;color:var(--msg);text-wrap:balance;opacity:0;pointer-events:none}
+.stage .bulb{animation:bulbCycle 8s ease-in-out infinite}
+.stage .bulb .glass{animation:glassCycle 8s ease-in-out infinite}
+.stage .bulb .fil{animation:filCycle 8s ease-in-out infinite}
+.stage .bulb .halo{animation:haloCycle 8s ease-in-out infinite}
+.stage .msg{animation:msgCycle 8s ease-in-out infinite}
+@keyframes glassCycle{0%,8%{fill:#d4d8e0}14%{fill:var(--glow-soft)}20%{fill:#d4d8e0}26%,48%{fill:var(--glow-soft)}58%,100%{fill:#d4d8e0}}
+@keyframes filCycle{0%,8%{stroke:var(--muted)}14%{stroke:var(--glow)}20%{stroke:var(--muted)}26%,48%{stroke:var(--glow)}58%,100%{stroke:var(--muted)}}
+@keyframes haloCycle{0%,8%{opacity:0;transform:scale(.6)}14%{opacity:.7;transform:scale(1.1)}20%{opacity:0}26%{opacity:.75;transform:scale(1.15)}42%{opacity:.5}52%{opacity:0;transform:scale(.9)}100%{opacity:0}}
+@keyframes bulbCycle{0%,48%{opacity:1;transform:scale(1)}54%{opacity:0;transform:scale(.82)}88%{opacity:0;transform:scale(.82)}96%,100%{opacity:1;transform:scale(1)}}
+@keyframes msgCycle{0%,50%{opacity:0;transform:translateY(8px) scale(.96);text-shadow:none}56%{opacity:1;transform:none;text-shadow:0 0 24px color-mix(in srgb,var(--glow) 50%,transparent)}82%{opacity:1}90%,100%{opacity:0;transform:translateY(-5px);text-shadow:none}}
+@media (prefers-reduced-motion:reduce){.bulb,.bulb *,.msg,.clock .t i{animation:none!important}.bulb{opacity:0}.msg{opacity:1}}
+
+/* STUDENTS PANEL */
+.stu-panel{background:#eaf9f7;border:1px solid #b9dfda;border-radius:14px;padding:10px 12px;margin-bottom:12px}
+.stu-panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.stu-panel-head h2{margin:0;font-size:.82rem;font-weight:700;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+.stu-list{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.empty-students{font-size:.78rem;color:var(--muted);padding:5px 2px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 11px 4px 5px;font-weight:600;font-size:.84rem;transition:all .2s;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.chip .av{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none;color:#203b3a}
+.chip .av svg{width:14px;height:14px;stroke:#203b3a}
+.btn-add .ic,.opt .ic,.iconbtn .ic,.del-btn .ic{stroke:#203b3a}
+.chip.shift-morning{background:var(--t-morning-bg);border-color:color-mix(in srgb,var(--t-morning-ink) 30%,var(--line));color:var(--t-morning-ink)}
+.chip.shift-morning .av{background:color-mix(in srgb,var(--t-morning-btn) 40%,#fff);color:#203b3a}
+.chip.shift-afternoon{background:var(--t-after-bg);border-color:color-mix(in srgb,var(--t-after-ink) 30%,var(--line));color:var(--t-after-ink)}
+.chip.shift-afternoon .av{background:color-mix(in srgb,var(--t-after-btn) 28%,#fff);color:#203b3a}
+.chip[aria-pressed="true"]{box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 30%,transparent);border-color:var(--accent)}
+.chip.hold-delete{background:var(--danger-soft)!important;border-color:var(--danger)!important;color:var(--danger)!important}
+.chip.hold-delete .av{background:#fff;color:var(--danger)}
+.chip .del-btn{display:none;width:22px;height:22px;border:0;background:var(--danger);color:#fff;border-radius:50%;padding:0;align-items:center;justify-content:center;margin-left:2px}
+.chip.hold-delete .del-btn{display:grid}
+.chip .del-btn svg{width:12px;height:12px}
+
+.btn-add{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:34px;height:34px;border:1.5px dashed var(--line);background:transparent;border-radius:10px;color:var(--muted);transition:all .2s}
+.btn-add:hover,.btn-add[aria-expanded="true"]{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent)}
+
+/* Add form */
+.add-form{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);flex-wrap:wrap;gap:8px;align-items:flex-end}
+.add-form.open{display:flex}
+.add-form label{display:flex;flex-direction:column;gap:3px;font-size:.7rem;font-weight:700;color:var(--muted)}
+.add-form input[type="text"]{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 10px;width:140px;min-width:0}
+.add-form .row-opts{display:flex;gap:6px}
+.opt{display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 10px;font-size:.78rem;font-weight:600;color:var(--muted);cursor:pointer;transition:all .15s}
+.opt input{display:none}
+.opt:has(input:checked),.opt.selected{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.opt.boy:has(input:checked){border-color:var(--boy);color:var(--boy);background:color-mix(in srgb,var(--boy) 10%,transparent)}
+.opt.girl:has(input:checked){border-color:var(--girl);color:var(--girl);background:color-mix(in srgb,var(--girl) 10%,transparent)}
+.opt.morn:has(input:checked){border-color:var(--t-morning-ink);color:var(--t-morning-ink);background:var(--t-morning-bg)}
+.opt.aft:has(input:checked){border-color:var(--t-after-ink);color:var(--t-after-ink);background:var(--t-after-bg)}
+.btn-confirm{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:8px 14px;font-weight:700;font-size:.82rem}
+.btn-confirm:disabled{opacity:.4}
+
+.chip .nm{display:inline}
+.chip .del-btn{color:#fff}
+
+/* TABS bottom */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:1fr 1fr;padding:5px 10px calc(5px + var(--safe-b));background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);box-shadow:0 -3px 16px rgba(20,30,50,.04)}
+.tab{display:flex;align-items:center;justify-content:center;gap:6px;border:0;background:transparent;border-radius:11px;padding:8px 8px;font-weight:600;font-size:.82rem;color:var(--tab-ink);transition:all .2s}
+.tab[aria-selected="true"]{background:var(--accent);color:#fff;box-shadow:0 2px 8px color-mix(in srgb,var(--accent) 30%,transparent)}
+.tab .ic{width:20px;height:20px}
+.tab .tab-label{display:none}
+.tab[aria-selected="true"] .tab-label{display:inline}
+.segb .shift-label{display:none}
+.segb[aria-pressed="true"] .shift-label{display:inline}
+.segb .ic{width:22px;height:22px}
+.segb{justify-content:center;min-width:46px}
+.segb[aria-pressed="true"] .ic{stroke:#172f2e}
+.tab .ic{stroke:#203b3a}
+
+.panel{padding-block:4px 16px}
+.tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:10px}
+.seg{display:inline-flex;padding:3px;gap:3px;background:var(--tabbar);border-radius:11px}
+.segb{display:flex;align-items:center;gap:6px;border:0;background:transparent;border-radius:8px;padding:6px 11px;font-weight:600;font-size:.82rem;color:var(--tab-ink);transition:all .2s}
+.segb[aria-pressed="true"][data-shift="morning"]{background:var(--t-morning-btn);color:#4a3200;box-shadow:0 2px 6px rgba(245,197,66,.3)}
+.segb[aria-pressed="true"][data-shift="afternoon"]{background:var(--t-after-btn);color:#fff;box-shadow:0 2px 6px rgba(107,124,255,.3)}
+.rules{color:var(--muted);font-size:.74rem}
+.tablebox{overflow-x:auto;border-radius:12px;background:#eaf9f7;border:1px solid #b9dfda;padding:6px}
+table{border-collapse:separate;border-spacing:4px 4px;width:100%;min-width:700px}
+thead th{padding:6px 4px;border-radius:8px;background:var(--c-bg);color:var(--c-ink);font-size:.74rem;font-weight:800;letter-spacing:.02em;text-align:center}
+thead th.corner{background:transparent;color:var(--muted);text-align:left;font-weight:600}
+thead th.today::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--c-ink);margin-left:5px;vertical-align:middle}
+th.slot{width:110px;text-align:left;padding:0;font-weight:400}
+.slotcell{display:flex;align-items:center;gap:7px;padding:4px 7px;border-radius:9px;background:var(--t-bg);color:var(--t-ink)}
+.slotcell .nn{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.76rem;background:#ffd9d9;color:var(--t-ink);border:1px solid #e65b5b}
+.slotcell .tm{font-weight:700;font-size:.7rem;font-variant-numeric:tabular-nums;line-height:1.2}
+table[data-shift="morning"]{--t-bg:var(--t-morning-bg);--t-ink:var(--t-morning-ink)}
+table[data-shift="afternoon"]{--t-bg:var(--t-after-bg);--t-ink:var(--t-after-ink)}
+td{padding:0}
+td input{width:100%;min-width:0;height:38px;border:1px solid transparent;border-radius:9px;padding:0 7px;background:var(--c-bg);color:var(--c-ink);font-weight:700;font-size:.84rem;text-align:center}
+td input::placeholder{color:var(--muted);font-weight:500;opacity:.6}
+td input:placeholder-shown{background:transparent;border:1px dashed var(--line)}
+td input:hover{border-color:color-mix(in srgb,var(--c-ink) 35%,transparent)}
+td input:focus{border-color:var(--c-ink);background:var(--c-bg)}
+tr.brk.big th{padding:5px 8px;border-radius:7px;background:var(--big-bg);color:var(--big-ink);font-size:.72rem;font-weight:600;letter-spacing:.02em;text-align:center}
+tr.nowrow .slotcell{box-shadow:0 0 0 2px var(--accent)}
+.note{font-size:.72rem;color:var(--muted);margin:6px 2px 0}
+
+.acts-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px;margin-bottom:8px}
+.acts-head h2{margin:0;font-size:.95rem;font-weight:800}
+.count{color:var(--muted);font-weight:700;font-size:.78rem}
+form.act{display:grid;grid-template-columns:2fr 1.2fr 1fr 1fr auto;gap:7px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+form.act label{display:flex;flex-direction:column;gap:2px;font-size:.7rem;font-weight:700;color:var(--muted);min-width:0}
+form.act input,form.act select{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px;min-width:0;width:100%;font-size:.84rem}
+.primary{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:0;background:var(--accent);color:var(--accent-ink);border-radius:8px;padding:8px 12px;font-weight:700;font-size:.84rem}
+.primary[disabled]{opacity:.4;cursor:not-allowed}
+.err{color:var(--danger);font-size:.78rem;min-height:1.1em;margin:5px 2px 0}
+.actlist{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:7px}
+.actlist li{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px}
+.actlist .day{flex:none;width:38px;height:38px;border-radius:9px;background:var(--c-bg);color:var(--c-ink);display:grid;place-items:center;font-weight:800;font-size:.74rem}
+.actlist .body{flex:1;min-width:0}
+.actlist .nm{font-weight:800;overflow-wrap:anywhere;font-size:.86rem}
+.actlist .tm{font-size:.74rem;font-variant-numeric:tabular-nums;color:var(--c-ink);font-weight:700}
+.iconbtn{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);border-radius:8px;color:var(--muted)}
+.iconbtn:hover{color:var(--danger);border-color:var(--danger)}
+.empty{grid-column:1/-1;color:var(--muted);padding:16px;border:1px dashed var(--line);border-radius:12px;text-align:center;font-size:.84rem}
+
+@media (max-width:720px){
+  .clock .t{font-size:1rem}
+  .w-temp{font-size:1rem}
+  form.act{grid-template-columns:1fr 1fr}
+  form.act label:first-child,form.act .primary{grid-column:1/-1}
+  .tab{flex-direction:column;gap:1px;font-size:.75rem;padding:7px 4px}
+  .add-form input[type="text"]{width:100%}
+}
+[hidden]{display:none!important}
+svg{max-width:100%}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M7.5 2.5v4M16.5 2.5v4M3 9h18M7 13h3M14 13h3M7 17h3"/></symbol>
+  <symbol id="i-act" viewBox="0 0 24 24"><path d="M12 3.2 14.6 8l5.4.9-3.8 3.8.9 5.4-5.1-2.5-5.1 2.5.9-5.4L4 8.9 9.4 8 12 3.2Z"/><path d="m9.5 21 2.5-2 2.5 2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  <symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M3 19.5h18M6 19.5a6 6 0 0 1 12 0M12 3v4M4.8 8.2l2.5 2.5M19.2 8.2l-2.5 2.5M3 14h3M18 14h3"/><path d="M9 16.5h6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><path d="M3 19.5h18M6 19.5a6 6 0 0 1 12 0"/><path d="M12 3v4M4.8 8.2l2.5 2.5M19.2 8.2l-2.5 2.5M3 14h3M18 14h3"/><path d="M9 16.5h6"/></symbol>
+  <symbol id="i-boy" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.2"/><path d="M6 19c0-3.2 2.6-5.2 6-5.2s6 2 6 5.2"/><path d="M9 4.2c.5-1.2 1.5-1.8 3-1.8"/></symbol>
+  <symbol id="i-girl" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3"/><path d="M6.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M8.5 5.5c0-2 1.5-3.5 3.5-3.5s3.5 1.5 3.5 3.5"/><path d="M9 12.5h6l-1 3H10Z"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="weather" aria-label="Временска прогноза">
+      <svg class="wi" id="wIcon" viewBox="0 0 48 48" aria-hidden="true"></svg>
+      <div>
+        <div class="w-temp" id="wTemp">–°C</div>
+        <div class="w-line"><b id="wDesc">Се вчитува…</b><br><span id="wTom">&nbsp;</span></div>
+      </div>
+    </div>
+    <div class="clock"><div class="t" id="clockT">00<i>:</i>00<i>:</i>00</div><div class="d" id="clockD"></div></div>
+  </div>
+</header>
+
+<div class="stage-wrap">
+  <button class="stage" id="stage" type="button" aria-label="Повтори ја анимацијата">
+    <svg class="bulb" viewBox="0 0 84 112" aria-hidden="true">
+      <circle class="halo" cx="42" cy="42" r="42"/>
+      <path class="glass" d="M42 6C24 6 12 19 12 36c0 11 6 17 11 24 3 4 4 7 4 12h30c0-5 1-8 4-12 5-7 11-13 11-24C72 19 60 6 42 6Z"/>
+      <path class="fil" d="M34 72V50l8 8 8-8v22"/>
+      <rect class="cap" x="27" y="76" width="30" height="8" rx="2"/><rect class="cap" x="29" y="87" width="26" height="8" rx="2"/><path class="cap" d="M33 98h18l-3 8H36Z"/>
+    </svg>
+    <p class="msg">Обликувај ја својата иднина</p>
+  </button>
+</div>
+
+<main class="wrap">
+  <!-- Students panel -->
+  <div class="stu-panel">
+    <div class="stu-panel-head">
+      <h2>Ученици</h2>
+      <button type="button" class="btn-add" id="btnAdd" aria-label="Додај ученик" aria-expanded="false" title="Додај ученик">
+        <svg class="ic"><use href="#i-plus"/></svg>
+      </button>
+    </div>
+    <div class="stu-list" id="students" role="group" aria-label="Ученици"></div>
+    <div class="add-form" id="addForm">
+      <label>Име<input type="text" id="newName" maxlength="30" placeholder="Име на ученик" autocomplete="off" required></label>
+      <div class="row-opts" role="group" aria-label="Пол">
+        <label class="opt boy"><input type="radio" name="gender" value="boy" checked> <svg class="ic"><use href="#i-boy"/></svg> Машко</label>
+        <label class="opt girl"><input type="radio" name="gender" value="girl"> <svg class="ic"><use href="#i-girl"/></svg> Женско</label>
+      </div>
+      <div class="row-opts" role="group" aria-label="Смена">
+        <label class="opt morn"><input type="radio" name="newShift" value="morning" checked> Утринска</label>
+        <label class="opt aft"><input type="radio" name="newShift" value="afternoon"> Попладневна</label>
+      </div>
+      <button type="button" class="btn-confirm" id="btnConfirmAdd">Додај</button>
+    </div>
+  </div>
+
+  <section class="panel" id="panel-sched" role="tabpanel" aria-labelledby="tab-sched">
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Смена">
+        <button type="button" class="segb" data-shift="morning" aria-pressed="true"><svg class="ic"><use href="#i-sunrise"/></svg><span class="shift-label">Утринска · 07:30</span></button>
+        <button type="button" class="segb" data-shift="afternoon" aria-pressed="false"><svg class="ic"><use href="#i-sun"/></svg><span class="shift-label">Попладневна · 13:30</span></button>
+      </div>
+      <span class="rules" id="rulesText">7 часа × 40 мин · голем одмор 20 мин</span>
+    </div>
+    <div class="tablebox"><table id="grid"></table></div>
+    <p class="note">Допри поле и впиши предмет. Промените се чуваат автоматски.</p>
+  </section>
+
+  <section class="panel" id="panel-acts" role="tabpanel" aria-labelledby="tab-acts" hidden>
+    <div class="acts-head"><h2 id="actsTitle">Дополнителни активности</h2><span class="count" id="actCount"></span></div>
+    <form class="act" id="actForm" novalidate>
+      <label for="aName">Активност<input id="aName" maxlength="40" placeholder="на пр. Фудбал" autocomplete="off"></label>
+      <label for="aDay">Ден<select id="aDay"><option value="0">Понеделник</option><option value="1">Вторник</option><option value="2">Среда</option><option value="3">Четврток</option><option value="4">Петок</option><option value="5">Сабота</option><option value="6">Недела</option></select></label>
+      <label for="aFrom">Од<input type="time" id="aFrom" value="16:00"></label>
+      <label for="aTo">До<input type="time" id="aTo" value="17:00"></label>
+      <button class="primary" type="submit" id="aAdd"><svg class="ic"><use href="#i-plus"/></svg>Додај</button>
+    </form>
+    <p class="err" id="actErr" role="alert"></p>
+    <ul class="actlist" id="actList"></ul>
+  </section>
+</main>
+
+<nav class="tabs" role="tablist">
+  <button class="tab" role="tab" id="tab-sched" aria-selected="true" aria-controls="panel-sched"><svg class="ic"><use href="#i-cal"/></svg><span class="tab-label">Распоред</span></button>
+  <button class="tab" role="tab" id="tab-acts" aria-selected="false" aria-controls="panel-acts"><svg class="ic"><use href="#i-act"/></svg><span class="tab-label">Активности</span></button>
+</nav>
+
+<script>
+(function(){
+  var DAYS=['Понеделник','Вторник','Среда','Четврток','Петок'];
+  var DSHORT=['Пон','Вто','Сре','Чет','Пет','Саб','Нед'];
+  var DAYFULL=['Понеделник','Вторник','Среда','Четврток','Петок','Сабота','Недела'];
+  var MONTHS=['јануари','февруари','март','април','мај','јуни','јули','август','септември','октомври','ноември','декември'];
+  var LESSON=40,SMALL=5,BIG_M=20,BIG_A=15,N=7,KEY='ucilisten-ranec-v2';
+  var ICON=function(n){return '<svg class="ic"><use href="#i-'+n+'"/></svg>'};
+
+  function emptySched(){var s=[];for(var d=0;d<5;d++)s.push(['','','','','','','']);return s}
+  function sample(){return [
+    ['Македонски јазик','Математика','Англиски јазик','Природни науки','Историја','Физичко','Музичко'],
+    ['Математика','Македонски јазик','Географија','Англиски јазик','Ликовно','Информатика',''],
+    ['Англиски јазик','Природни науки','Математика','Македонски јазик','Физичко','Час на одделение',''],
+    ['Историја','Математика','Македонски јазик','Географија','Информатика','Музичко',''],
+    ['Природни науки','Англиски јазик','Математика','Македонски јазик','Ликовно','','']];}
+
+  var state={students:[{id:1,name:'Ученик 1',gender:'boy',sched:sample(),acts:[{name:'Фудбал',day:1,from:'16:30',to:'17:30'}],shift:'morning'}],cur:0,tab:'sched',viewShift:'morning'};
+  var nextId=2;
+  try{
+    var raw=localStorage.getItem(KEY)||localStorage.getItem('ucilisten-ranec-v1');
+    if(raw){var p=JSON.parse(raw);if(p&&p.students&&p.students.length){
+      state=p;nextId=Math.max.apply(null,p.students.map(function(x){return x.id}))+1;
+      state.students.forEach(function(s){if(!s.gender)s.gender='boy';if(!s.shift)s.shift='morning'});
+      if(!state.viewShift)state.viewShift=(state.students[state.cur]&&state.students[state.cur].shift)||'morning';
+    }}
+  }catch(e){}
+  if(state.cur>=state.students.length)state.cur=0;
+  if(state.cur<0)state.cur=0;
+  if(state.students[state.cur] && state.students[state.cur].shift!==state.viewShift){var firstForView=state.students.findIndex(function(x){return (x.shift||'morning')===state.viewShift});if(firstForView>=0)state.cur=firstForView;}
+
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+  function cur(){return state.students[state.cur]}
+  var $=function(id){return document.getElementById(id)};
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function pad(n){return n<10?'0'+n:''+n}
+  function fmt(min){return pad(Math.floor(min/60)%24)+':'+pad(min%60)}
+  function toMin(t){var a=(t||'07:30').split(':');return (+a[0])*60+(+a[1])}
+  function shift(){return state.viewShift==='afternoon'?'afternoon':'morning'}
+  function bigBreak(){return shift()==='afternoon'?BIG_A:BIG_M}
+
+  function periods(){
+    var t=toMin(shift()==='afternoon'?'13:30':'07:30'),big=bigBreak(),out=[];
+    for(var i=0;i<N;i++){out.push({n:i+1,from:t,to:t+LESSON});t+=LESSON+(i===1?big:SMALL)}
+    return out;
+  }
+
+  function genderIcon(g){return ICON(g==='girl'?'girl':'boy')}
+
+  function renderStudents(){
+    var h='',visible=[];
+    state.students.forEach(function(s,i){
+      var sh=s.shift==='afternoon'?'afternoon':'morning';
+      if(sh!==shift())return;
+      visible.push(i);
+      h+='<button class="chip shift-'+sh+'" type="button" data-i="'+i+'" aria-pressed="'+(i===state.cur)+'">'+
+        '<span class="av">'+genderIcon(s.gender)+'</span><span class="nm">'+esc(s.name||'Ученик')+'</span>'+ 
+        '<span class="del-btn" data-del="'+i+'" aria-label="Избриши">'+ICON('trash')+'</span></button>';
+    });
+    $('students').innerHTML=h||'<span class="empty-students">Нема ученици во оваа смена. Додај ученик со копчето +.</span>';
+  }
+
+  function renderShift(){
+    var sh=shift(),big=bigBreak();
+    document.querySelectorAll('.segb').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-shift')===sh)});
+    $('rulesText').textContent='7 часа × 40 мин · голем одмор '+big+' мин';
+  }
+
+  function renderGrid(){
+    var ps=periods(),student=cur(),big=bigBreak(),h='';
+    if(!student||student.shift!==shift()){ $('grid').setAttribute('data-shift',shift()); $('grid').innerHTML='<tbody><tr><td colspan="6" class="empty">Нема избран ученик во оваа смена. Додај ученик или избери ученик од прикажаната листа.</td></tr></tbody>'; return; }
+    var s=student.sched||emptySched();
+    h='<thead><tr><th class="corner">Час</th>';
+    for(var d=0;d<5;d++)h+='<th class="dc'+d+'" data-d="'+d+'">'+DAYS[d]+'</th>';
+    h+='</tr></thead><tbody>';
+    ps.forEach(function(p,i){
+      h+='<tr data-p="'+i+'"><th class="slot" scope="row"><div class="slotcell"><span class="nn">'+p.n+'</span><span class="tm">'+fmt(p.from)+'<br>'+fmt(p.to)+'</span></div></th>';
+      for(var d=0;d<5;d++)h+='<td class="dc'+d+'"><input data-d="'+d+'" data-p="'+i+'" maxlength="30" placeholder="+" aria-label="'+DAYS[d]+', '+p.n+'. час" value="'+esc(s[d][i]||'')+'"></td>';
+      h+='</tr>';
+      if(i===1)h+='<tr class="brk big"><th colspan="6">Голем одмор · '+big+' мин · '+fmt(p.to)+' – '+fmt(p.to+big)+'</th></tr>';
+    });
+    var tb=$('grid');tb.setAttribute('data-shift',shift());tb.innerHTML=h+'</tbody>';
+    markNow();
+  }
+
+  function markNow(){
+    var now=new Date(),dow=(now.getDay()+6)%7,mins=now.getHours()*60+now.getMinutes(),ps=periods();
+    document.querySelectorAll('#grid thead th[data-d]').forEach(function(el){el.classList.toggle('today',+el.getAttribute('data-d')===dow)});
+    document.querySelectorAll('#grid tr[data-p]').forEach(function(tr){
+      var p=ps[+tr.getAttribute('data-p')];
+      tr.classList.toggle('nowrow',dow<5&&mins>=p.from&&mins<p.to);
+    });
+  }
+
+  function renderActs(){
+    var student=cur();
+    if(!student||student.shift!==shift()){ $('actsTitle').textContent='Дополнителни активности'; $('actCount').textContent=''; $('aAdd').disabled=true; $('actList').innerHTML='<li class="empty">Избери ученик од оваа смена за да ги видиш активностите.</li>'; $('actErr').textContent=''; return; }
+    var a=student.acts||[];
+    $('actsTitle').textContent='Активности · '+(student.name||'Ученик');
+    $('actCount').textContent=a.length+' од 4';
+    $('aAdd').disabled=a.length>=4;
+    var h='';
+    a.forEach(function(x,i){
+      h+='<li class="dc'+x.day+'"><div class="day">'+DSHORT[x.day]+'</div><div class="body"><div class="nm">'+esc(x.name)+'</div><div class="tm">'+DAYFULL[x.day]+' · '+esc(x.from)+' – '+esc(x.to)+'</div></div><button class="iconbtn" type="button" data-del="'+i+'" aria-label="Избриши">'+ICON('trash')+'</button></li>';
+    });
+    $('actList').innerHTML=h||'<li class="empty">Нема внесени активности. Додај ја првата погоре (најмногу 4).</li>';
+    $('actErr').textContent=a.length>=4?'Достигнат е максимумот од 4 активности.':'';
+  }
+
+  function setTab(t,skip){
+    state.tab=t;
+    $('tab-sched').setAttribute('aria-selected',t==='sched');
+    $('tab-acts').setAttribute('aria-selected',t==='acts');
+    $('panel-sched').hidden=t!=='sched';
+    $('panel-acts').hidden=t!=='acts';
+    if(!skip)save();
+  }
+  function renderAll(){renderStudents();renderShift();renderGrid();renderActs();setTab(state.tab,true)}
+
+  /* tabs */
+  $('tab-sched').onclick=function(){setTab('sched')};
+  $('tab-acts').onclick=function(){setTab('acts')};
+
+  /* Shift buttons change only the displayed timetable, never student assignments. */
+  document.querySelector('.seg').addEventListener('click',function(e){
+    var b=e.target.closest('.segb');if(!b)return;
+    state.viewShift=b.getAttribute('data-shift');
+    var first=state.students.findIndex(function(x){return (x.shift||'morning')===state.viewShift});
+    state.cur=first>=0?first:-1;save();renderAll();
+  });
+
+  /* add form toggle */
+  $('btnAdd').onclick=function(){
+    var f=$('addForm'),open=!f.classList.contains('open');
+    f.classList.toggle('open',open);
+    this.setAttribute('aria-expanded',open);
+    if(open){$('newName').focus();$('newName').value=''}
+  };
+  $('btnConfirmAdd').onclick=function(){
+    var name=$('newName').value.trim();
+    if(state.students.length>=8)return;
+    if(!name){$('newName').focus();$('newName').setCustomValidity('Внеси име на ученикот.');$('newName').reportValidity();return;}
+    $('newName').setCustomValidity('');
+    var g=document.querySelector('input[name="gender"]:checked');
+    var sh=document.querySelector('input[name="newShift"]:checked');
+    state.students.push({
+      id:nextId++,name:name,
+      gender:(g&&g.value)||'boy',
+      shift:(sh&&sh.value)||'morning',
+      sched:emptySched(),acts:[]
+    });
+    state.cur=state.students.length-1;
+    state.viewShift=state.students[state.cur].shift;
+    $('addForm').classList.remove('open');
+    $('btnAdd').setAttribute('aria-expanded','false');
+    save();renderAll();
+  };
+
+  /* Select student + toggle deletion mark with two long presses. */
+  var holdTimer=null;
+  function cancelHoldTimer(){if(holdTimer){clearTimeout(holdTimer);holdTimer=null}}
+  $('students').addEventListener('pointerdown',function(e){
+    var del=e.target.closest('.del-btn');
+    if(del){
+      e.preventDefault();e.stopPropagation();
+      var di=+del.getAttribute('data-del');
+      if(state.students.length<2)return;
+      state.students.splice(di,1);
+      if(state.cur>=state.students.length)state.cur=state.students.length-1;
+      if(state.cur<0)state.cur=0;
+      var firstSame=state.students.findIndex(function(x){return (x.shift||'morning')===state.viewShift});
+      state.cur=firstSame>=0?firstSame:-1;
+      save();renderAll();return;
+    }
+    var b=e.target.closest('.chip[data-i]');if(!b)return;
+    cancelHoldTimer();
+    holdTimer=setTimeout(function(){
+      holdTimer=null;
+      b.classList.toggle('hold-delete');
+    },480);
+  });
+  $('students').addEventListener('pointerup',function(e){
+    if(holdTimer){
+      cancelHoldTimer();
+      var b=e.target.closest('.chip[data-i]');
+      if(b){state.cur=+b.getAttribute('data-i');state.viewShift=state.students[state.cur].shift||'morning';save();renderAll();}
+    }
+    // A completed long press only toggles the red delete mark; it never selects.
+  });
+  $('students').addEventListener('pointerleave',function(){cancelHoldTimer()});
+  $('students').addEventListener('pointercancel',function(){cancelHoldTimer()});
+
+  $('grid').addEventListener('input',function(e){
+    var t=e.target;if(t.tagName!=='INPUT')return;
+    cur().sched[+t.getAttribute('data-d')][+t.getAttribute('data-p')]=t.value;save();
+  });
+
+  $('actForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!cur()||cur().shift!==shift())return;
+    var a=cur().acts,name=$('aName').value.trim(),from=$('aFrom').value,to=$('aTo').value;
+    if(a.length>=4){$('actErr').textContent='Достигнат е максимумот од 4 активности.';return}
+    if(!name){$('actErr').textContent='Внеси име на активноста.';$('aName').focus();return}
+    if(!from||!to){$('actErr').textContent='Внеси време.';return}
+    if(toMin(to)<=toMin(from)){$('actErr').textContent='Крајот мора да биде по почетокот.';return}
+    a.push({name:name,day:+$('aDay').value,from:from,to:to});
+    a.sort(function(x,y){return x.day-y.day||toMin(x.from)-toMin(y.from)});
+    $('aName').value='';save();renderActs();
+  });
+  $('actList').addEventListener('click',function(e){
+    var b=e.target.closest('[data-del]');if(!b)return;
+    if(!cur()||cur().shift!==shift())return;cur().acts.splice(+b.getAttribute('data-del'),1);save();renderActs();
+  });
+
+  $('stage').addEventListener('click',function(){
+    var nodes=this.querySelectorAll('.bulb,.bulb *,.msg');
+    nodes.forEach(function(n){n.style.animation='none'});
+    void this.offsetWidth;
+    nodes.forEach(function(n){n.style.animation=''});
+  });
+
+  /* weather – no location text */
+  var WKEY='ucilisten-weather-v1',SKOPJE={lat:41.9981,lon:21.4254};
+  var wCache=null;try{wCache=JSON.parse(localStorage.getItem(WKEY)||'null')}catch(e){}
+  function wInfo(c){
+    if(c===0)return['clear','Ведро'];
+    if(c<=2)return['partly','Делумно облачно'];
+    if(c===3)return['cloud','Облачно'];
+    if(c===45||c===48)return['fog','Магла'];
+    if((c>=51&&c<=67)||(c>=80&&c<=82))return['rain','Дожд'];
+    if((c>=71&&c<=77)||c===85||c===86)return['snow','Снег'];
+    if(c>=95)return['storm','Невреме'];
+    return['cloud','Облачно'];
+  }
+  var CLOUD='<path d="M15 38a7.5 7.5 0 0 1 1-14.9A9.5 9.5 0 0 1 34.4 24 7 7 0 0 1 34 38Z" fill="#fff" stroke="currentColor" stroke-width="2"/>';
+  var CLOUDUP='<g transform="translate(0,-5)">'+CLOUD+'</g>';
+  var ICONS={
+    clear:'<circle cx="24" cy="24" r="9" fill="currentColor"/><g stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M24 5v4M24 39v4M5 24h4M39 24h4M10.6 10.6l2.8 2.8M34.6 34.6l2.8 2.8M10.6 37.4l2.8-2.8M34.6 13.4l2.8-2.8"/></g>',
+    partly:'<circle cx="17" cy="16" r="7.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M17 3v3M4 16h3M7.5 6.5l2 2M26.5 6.5l-2 2"/></g><g transform="translate(0,3)">'+CLOUD+'</g>',
+    cloud:CLOUD,
+    fog:CLOUD,
+    rain:CLOUDUP+'<g stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M16 38l-2 5M24 38l-2 5M32 38l-2 5"/></g>',
+    snow:CLOUDUP+'<g fill="currentColor"><circle cx="16" cy="40" r="2"/><circle cx="24" cy="43" r="2"/><circle cx="32" cy="40" r="2"/></g>',
+    storm:CLOUDUP+'<path d="M25 33l-6 8h5l-2 6 8-9h-5l2-5Z" fill="currentColor"/>'
+  };
+  function paintWeather(w){
+    if(!w){$('wDesc').textContent='Нема податоци';return}
+    var i=wInfo(w.code);
+    $('wIcon').innerHTML=ICONS[i[0]];
+    $('wTemp').textContent=Math.round(w.t)+'°C';
+    $('wDesc').textContent=i[1];
+    $('wTom').textContent='Утре '+Math.round(w.tmax)+'° / '+Math.round(w.tmin)+'°';
+  }
+  function loadWeather(lat,lon){
+    var url='https://api.open-meteo.com/v1/forecast?latitude='+lat.toFixed(3)+'&longitude='+lon.toFixed(3)+'&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&forecast_days=2&timezone=auto';
+    fetch(url).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+      var w={t:j.current.temperature_2m,code:j.current.weather_code,tmax:j.daily.temperature_2m_max[1],tmin:j.daily.temperature_2m_min[1],lat:lat,lon:lon};
+      try{localStorage.setItem(WKEY,JSON.stringify(w))}catch(e){}
+      paintWeather(w);
+    }).catch(function(){if(wCache)paintWeather(wCache);else $('wDesc').textContent='Нема врска'});
+  }
+  function refreshWeather(){
+    var fb=function(){var c=wCache||{};loadWeather(c.lat||SKOPJE.lat,c.lon||SKOPJE.lon)};
+    if(navigator.geolocation)navigator.geolocation.getCurrentPosition(function(p){loadWeather(p.coords.latitude,p.coords.longitude)},fb,{timeout:8000,maximumAge:600000});
+    else fb();
+  }
+  if(wCache)paintWeather(wCache);
+  refreshWeather();setInterval(refreshWeather,30*60*1000);
+
+  var lastMin=-1;
+  function tick(){
+    var n=new Date();
+    $('clockT').innerHTML=pad(n.getHours())+'<i>:</i>'+pad(n.getMinutes())+'<i>:</i>'+pad(n.getSeconds());
+    $('clockD').textContent=DAYFULL[(n.getDay()+6)%7]+', '+n.getDate()+' '+MONTHS[n.getMonth()]+' '+n.getFullYear();
+    if(n.getMinutes()!==lastMin){lastMin=n.getMinutes();markNow()}
+  }
+  tick();setInterval(tick,1000);
+  renderAll();
+})();
+</script>
+<script>
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+}
+</script>
+</body>
+</html>
