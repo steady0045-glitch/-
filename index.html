@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="mk" data-theme="light">
+<html lang="mk" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Училишен Ранец</title>
 <meta name="description" content="Училишен распоред со утринска и попладневна смена, профили на ученици и дополнителни активности.">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#8bd3cb">
+<meta name="theme-color" content="#060a14">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ранец">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preload" as="image" href="sticker.webp">
@@ -72,7 +72,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .clock .t i{font-style:normal;color:var(--glow);animation:blink 1s steps(2,start) infinite}
 .clock .d{font-size:.72rem;color:var(--muted);font-weight:600;margin-top:2px}
 @keyframes blink{to{opacity:.25}}
-.sticker{grid-area:s;justify-self:center;position:relative;width:min(80%,300px);aspect-ratio:1100/1053}
+.sticker{grid-area:s;justify-self:center;position:relative;width:min(80%,300px);aspect-ratio:1100/1051}
 .sticker .stk{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block;filter:drop-shadow(0 10px 12px rgba(11,70,80,.30))}
 .sticker .orb{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #orbBack{z-index:0}#orbFront{z-index:2}
@@ -276,6 +276,109 @@ form.act legend{display:block;font-size:.72rem;font-weight:800;color:var(--muted
 .toast.show{opacity:1;transform:translate(-50%,0)}
 [hidden]{display:none!important}
 svg{max-width:100%}
+
+/* ===== BOOK PAGES (profiles) ===== */
+.dots{display:flex;gap:7px;align-items:center;min-height:40px}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(120,150,190,.35);transition:all .25s}
+.dots i.on{width:22px;border-radius:6px;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.card-head{margin-bottom:6px}
+.book{position:relative;padding:0 0 0 0}
+.book.r1,.book.r2{padding-right:10px;padding-bottom:10px}
+.book.r2{padding-right:20px;padding-bottom:20px}
+.book::before,.book::after{content:"";position:absolute;border-radius:20px;border:1px solid rgba(34,229,255,.28);background:#0a1020;z-index:0;display:none}
+.book.r1::after,.book.r2::after{display:block;inset:10px -0px -0px 10px}
+.book.r2::before{display:block;inset:20px 0 0 20px;border-color:rgba(34,229,255,.16)}
+.book.r2::after{inset:10px 10px 10px 10px;left:10px;top:10px;right:10px;bottom:10px}
+.pages{position:relative;z-index:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-radius:20px}
+.pages::-webkit-scrollbar{display:none}
+.pg{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;padding:10px;border-radius:20px;background:linear-gradient(90deg,rgba(34,229,255,.10) 0,rgba(14,20,38,.0) 7%),#0e1528;border:1px solid rgba(34,229,255,.38);box-shadow:0 0 22px rgba(34,229,255,.12),inset 0 0 24px rgba(34,229,255,.05);will-change:transform}
+.pg .prof{margin-top:0}
+.empty-students{display:block;padding:14px 6px;color:var(--muted);font-weight:600}
+
+/* ===== DARK NEON THEME ===== */
+:root{
+  --bg:#060a14; --bg-top:#060a14; --card:#0b1120; --ink:#e4f1ff; --muted:#8499b6; --line:#1c2a47;
+  --accent:#22e5ff; --accent-ink:#04101a; --accent-soft:rgba(34,229,255,.12);
+  --glow:#ffc94d; --danger:#ff5577; --danger-soft:rgba(255,85,119,.12); --ok:#2cf0a0;
+  --d0-bg:rgba(91,140,255,.12); --d0-ink:#a9c2ff; --d0-strong:#5b8cff;
+  --d1-bg:rgba(44,240,160,.11); --d1-ink:#8ff7cb; --d1-strong:#2cf0a0;
+  --d2-bg:rgba(255,178,61,.12); --d2-ink:#ffd08a; --d2-strong:#ffb23d;
+  --d3-bg:rgba(183,139,255,.13); --d3-ink:#d8c0ff; --d3-strong:#b78bff;
+  --d4-bg:rgba(255,92,154,.12); --d4-ink:#ffadcf; --d4-strong:#ff5c9a;
+  --d5-bg:rgba(41,224,232,.11); --d5-ink:#8defff; --d5-strong:#29e0e8;
+  --d6-bg:rgba(143,160,184,.12); --d6-ink:#c3cfe0; --d6-strong:#8fa0b8;
+  --ac0-bg:rgba(255,107,87,.13); --ac0-ink:#ffb3a6; --ac0-c:#ff6b57;
+  --ac1-bg:rgba(124,92,255,.15); --ac1-ink:#c6b8ff; --ac1-c:#9b82ff;
+  --ac2-bg:rgba(34,181,115,.13); --ac2-ink:#8ff0c1; --ac2-c:#2cf0a0;
+  --ac3-bg:rgba(47,155,255,.14); --ac3-ink:#a6d3ff; --ac3-c:#4fb0ff;
+  --m-bg:rgba(255,178,61,.12); --m-ink:#ffd08a; --m-strong:#ffb23d; --m-on:#ffb23d;
+  --a-bg:rgba(110,125,255,.14); --a-ink:#b9c2ff; --a-strong:#7b8bff; --a-on:#9fb0ff;
+  --viber:#a08cff;
+  --shadow:0 0 0 1px rgba(34,229,255,.16),0 10px 28px rgba(0,0,0,.45);
+}
+html{background:var(--bg);color-scheme:dark}
+body{background:radial-gradient(900px 420px at 50% -80px,rgba(34,229,255,.16),transparent 70%),radial-gradient(600px 400px at 100% 40%,rgba(183,139,255,.07),transparent 70%),var(--bg);color:var(--ink)}
+.deco{opacity:.55;mix-blend-mode:screen}
+.deco *{fill:none!important;stroke:rgba(34,229,255,.30)!important;stroke-width:1.2!important}
+.weather,.clock{filter:none}
+.w-line,.clock .d{color:var(--muted)}
+.clock .t{color:#e9fbff;text-shadow:0 0 12px rgba(34,229,255,.7)}
+.clock .t i{color:var(--accent)}
+.w-temp{color:#fff;text-shadow:0 0 10px rgba(255,201,77,.5)}
+.sticker .stk{filter:drop-shadow(0 0 22px rgba(34,229,255,.28))}
+.segb{background:rgba(255,255,255,.03);border:1px solid rgba(132,153,182,.25);box-shadow:none;color:var(--muted)}
+.segb::after,.segb::before{display:none}
+.segb[aria-pressed="true"][data-shift="morning"]{background:rgba(255,178,61,.10);color:var(--m-strong);border-color:var(--m-strong);box-shadow:0 0 18px rgba(255,178,61,.35),inset 0 0 14px rgba(255,178,61,.10)}
+.segb[aria-pressed="true"][data-shift="afternoon"]{background:rgba(123,139,255,.12);color:var(--a-on);border-color:var(--a-strong);box-shadow:0 0 18px rgba(123,139,255,.40),inset 0 0 14px rgba(123,139,255,.12)}
+.card{border:1px solid rgba(34,229,255,.16);background:var(--card)}
+.badge{color:var(--accent);background:var(--accent-soft);border:1px solid rgba(34,229,255,.3)}
+.prof{background:linear-gradient(135deg,rgba(34,229,255,.07),rgba(183,139,255,.06))}
+.pav .ci,.chip .av>svg.ci{background:#0b1120}
+.pav{box-shadow:0 0 16px color-mix(in srgb,var(--ring) 55%,transparent)}
+.tag{background:rgba(255,255,255,.05);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(132,153,182,.25)}
+.pedit{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px rgba(34,229,255,.6),0 0 12px rgba(34,229,255,.2)}
+.pc{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(132,153,182,.2)}
+.pc .go{background:transparent;color:var(--ok);box-shadow:inset 0 0 0 1.5px var(--ok),0 0 10px rgba(44,240,160,.3)}
+.notif{background:rgba(255,178,61,.08);color:#ffd9a0;box-shadow:inset 0 0 0 1px rgba(255,178,61,.3)}
+.notif button{background:transparent;color:var(--m-strong);box-shadow:inset 0 0 0 1.5px var(--m-strong)}
+.fl input,.fl select{background:#0a1020;border:1.5px solid var(--line);color:var(--ink)}
+.fl input:focus,.fl select:focus{border-color:var(--accent);background:#0a1020;box-shadow:0 0 14px rgba(34,229,255,.3)}
+.opt{background:#0a1020;border-color:var(--line);color:var(--muted)}
+.opt.boy:has(input:checked){border-color:#4fb0ff;background:rgba(79,176,255,.12);color:#a6d3ff;box-shadow:0 0 14px rgba(79,176,255,.3)}
+.opt.girl:has(input:checked){border-color:#ff5c9a;background:rgba(255,92,154,.12);color:#ffadcf;box-shadow:0 0 14px rgba(255,92,154,.3)}
+.opt.morn:has(input:checked){box-shadow:0 0 14px rgba(255,178,61,.3)}
+.opt.aft:has(input:checked){box-shadow:0 0 14px rgba(123,139,255,.35)}
+.primary{background:transparent;color:var(--accent);border:1.5px solid var(--accent);box-shadow:0 0 16px rgba(34,229,255,.4),inset 0 0 12px rgba(34,229,255,.12)}
+.ghostbtn{background:transparent;border-color:var(--line);color:var(--muted)}
+.ghostbtn.danger{border-color:rgba(255,85,119,.5);color:var(--danger)}
+.alerts{border:1px solid rgba(160,140,255,.55);box-shadow:0 0 22px rgba(160,140,255,.2)}
+.al{background:rgba(160,140,255,.09)}
+.al .aa button{background:transparent;color:var(--viber);box-shadow:inset 0 0 0 1.5px var(--viber),0 0 10px rgba(160,140,255,.3)}
+.al .aa button.alt{background:transparent;color:var(--muted);box-shadow:inset 0 0 0 1.5px var(--line)}
+.al .aa button.ok{background:transparent;color:var(--ok);box-shadow:inset 0 0 0 1.5px var(--ok)}
+.weekbar{border:1px solid rgba(34,229,255,.16)}
+.wk-today{background:var(--accent-soft);color:var(--accent);border:1px solid rgba(34,229,255,.3)}
+.tabs{background:rgba(8,13,26,.82);border:1px solid rgba(34,229,255,.3);box-shadow:0 0 24px rgba(34,229,255,.18),0 10px 30px rgba(0,0,0,.6)}
+.tab[aria-selected="true"]{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px rgba(34,229,255,.5),0 0 14px rgba(34,229,255,.3)}
+thead th{background:color-mix(in srgb,var(--c-strong) 16%,#0b1120);color:var(--c-strong);box-shadow:inset 0 0 0 1.5px var(--c-strong),0 0 12px color-mix(in srgb,var(--c-strong) 35%,transparent)}
+thead th.corner{background:transparent;box-shadow:none;color:var(--muted)}
+thead th.today{box-shadow:inset 0 0 0 1.5px var(--c-strong),0 0 18px var(--c-strong)}
+.slotcell .nn{color:#05101a;box-shadow:0 0 10px color-mix(in srgb,var(--t-strong) 60%,transparent)}
+tr.nowrow .slotcell{box-shadow:0 0 0 2px var(--accent),0 0 14px rgba(34,229,255,.5)}
+td input{border:1.5px solid color-mix(in srgb,var(--c-strong) 28%,transparent)}
+td input:placeholder-shown{background:rgba(255,255,255,.02);border:1.5px dashed var(--line)}
+td input:focus{box-shadow:0 0 12px color-mix(in srgb,var(--c-strong) 50%,transparent)}
+.dpick{border:1.5px solid color-mix(in srgb,var(--c-strong) 30%,transparent)}
+.dpick[aria-pressed="true"]{background:color-mix(in srgb,var(--c-strong) 22%,#0b1120);color:var(--c-strong);border-color:var(--c-strong);box-shadow:0 0 14px color-mix(in srgb,var(--c-strong) 50%,transparent)}
+.srow input{background:#0a1020;border-color:var(--line);color:var(--ink);color-scheme:dark}
+.week .wd{background:color-mix(in srgb,var(--c-strong) 16%,#0b1120);color:var(--c-strong);box-shadow:inset 0 0 0 1.5px var(--c-strong)}
+.week li.today .wd{box-shadow:inset 0 0 0 1.5px var(--c-strong),0 0 16px var(--c-strong)}
+.ev{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(132,153,182,.2)}
+.iconbtn{background:rgba(255,255,255,.06)}
+.iconbtn:hover{background:rgba(255,255,255,.12)}
+.empty{border-color:var(--line)}
+.toast{background:#0e1830;color:var(--ink);border:1px solid rgba(34,229,255,.5);box-shadow:0 0 20px rgba(34,229,255,.3)}
+input[type=time]{color-scheme:dark}
 </style>
 </head>
 <body>
@@ -431,7 +534,7 @@ svg{max-width:100%}
     </div>
     <div class="sticker" id="sticker" role="img" aria-label="Две деца држат светечки глобус. Околу глобусот орбитира текстот: Обликувај ја својата иднина">
       <canvas class="orb" id="orbBack" aria-hidden="true"></canvas>
-      <img class="stk" id="stkImg" src="sticker.webp" width="1100" height="1053" alt="" decoding="async">
+      <img class="stk" id="stkImg" src="sticker.webp" width="1100" height="1051" alt="" decoding="async">
       <canvas class="orb" id="orbFront" aria-hidden="true"></canvas>
     </div>
     <div class="clock"><div class="t" id="clockT">00<i>:</i>00<i>:</i>00</div><div class="d" id="clockD"></div></div>
@@ -454,12 +557,11 @@ svg{max-width:100%}
 
   <section class="card" aria-label="Ученици">
     <div class="card-head">
-      <h2>Ученици</h2>
+      <div class="dots" id="pgDots" aria-hidden="true"></div>
       <button type="button" class="btn-add" id="btnAdd" aria-label="Додај ученик" aria-expanded="false" title="Додај ученик"><svg class="ci"><use href="#c-plus"/></svg></button>
     </div>
-    <div class="stu-list" id="students" role="group" aria-label="Ученици"></div>
-    <p class="hint" id="callHint"><svg class="ci"><use href="#c-call"/></svg>Двоен допир на името на ученикот го повикува.</p>
-    <div id="profile" hidden></div>
+    <div id="profile"></div>
+    <p class="hint" id="callHint"><svg class="ci"><use href="#c-call"/></svg>Двоен допир на името на ученикот го повикува. Листај лево и десно за другите профили.</p>
     <div class="notif" id="notifRow" hidden>
       <svg class="ci"><use href="#c-bell"/></svg>
       <span>Вклучи известувања за да те потсетува кога ќе заврши час или активност. Работи додека апликацијата е отворена.</span>
@@ -658,45 +760,71 @@ svg{max-width:100%}
     openUrl('tel:'+n);
   }
 
-  /* ---------- students ---------- */
-  function renderStudents(){
-    var h='';
-    state.students.forEach(function(s,i){
-      var sh=s.shift==='afternoon'?'afternoon':'morning';
-      if(sh!==shift())return;
-      h+='<button class="chip shift-'+sh+'" type="button" data-i="'+i+'" aria-pressed="'+(i===state.cur)+'">'+
-        '<span class="av">'+genderIcon(s.gender)+'<span class="sb">'+ICON(sh==='afternoon'?'after':'morning')+'</span></span><span class="nm">'+esc(s.name||'Ученик')+'</span>'+
-        '<span class="del-btn" data-del="'+i+'" aria-label="Избриши">'+ICON('trash')+'</span></button>';
-    });
-    $('students').innerHTML=h||'<span class="empty-students">Нема ученици во оваа смена. Додај профил со зеленото копче +.</span>';
-    $('callHint').hidden=!h;
-  }
+  /* ---------- profiles as book pages ---------- */
   function tag(icon,text){return '<span class="tag">'+ICON(icon)+'<span>'+esc(text)+'</span></span>'}
-  function renderProfile(){
-    var s=cur(),el=$('profile');
-    if(pMode||!s||s.shift!==shift()){el.hidden=true;el.innerHTML='';return}
-    el.hidden=false;
-    var sh=s.shift==='afternoon'?'afternoon':'morning';
-    var phone=normPhone(s.phone),par=normPhone(s.parent);
-    var contacts='';
-    contacts+=phone?'<button class="pc" type="button" data-call="s">'+ICON('phone')+'<span class="tx"><small>Ученик</small><b>'+esc(s.phone)+'</b></span><span class="go">Повикај</span></button>'
-                    :'<div class="pc none">'+ICON('phone')+'<span class="tx"><small>Ученик</small><b>Нема телефон</b></span></div>';
-    contacts+=par?'<button class="pc" type="button" data-call="p">'+ICON('parent')+'<span class="tx"><small>Родител</small><b>'+esc(s.parent)+'</b></span><span class="go">Повикај</span></button>'
-                  :'<div class="pc none">'+ICON('parent')+'<span class="tx"><small>Родител</small><b>Нема телефон</b></span></div>';
-    el.innerHTML='<div class="prof"><div class="pav shift-'+sh+'">'+genderIcon(s.gender)+'</div>'+
-      '<div style="min-width:0"><div class="pname">'+esc(s.name)+'</div><div class="ptags">'+
+  function shiftIdx(){var o=[];state.students.forEach(function(s,i){if((s.shift==='afternoon'?'afternoon':'morning')===shift())o.push(i)});return o}
+  function pageHTML(i){
+    var s=state.students[i],sh=s.shift==='afternoon'?'afternoon':'morning';
+    var phone=normPhone(s.phone),par=normPhone(s.parent),c='';
+    c+=phone?'<button class="pc" type="button" data-call="s" data-i="'+i+'">'+ICON('phone')+'<span class="tx"><small>Ученик</small><b>'+esc(s.phone)+'</b></span><span class="go">Повикај</span></button>'
+            :'<div class="pc none">'+ICON('phone')+'<span class="tx"><small>Ученик</small><b>Нема телефон</b></span></div>';
+    c+=par?'<button class="pc" type="button" data-call="p" data-i="'+i+'">'+ICON('parent')+'<span class="tx"><small>Родител</small><b>'+esc(s.parent)+'</b></span><span class="go">Повикај</span></button>'
+          :'<div class="pc none">'+ICON('parent')+'<span class="tx"><small>Родител</small><b>Нема телефон</b></span></div>';
+    return '<article class="pg" data-i="'+i+'"><div class="prof"><div class="pav shift-'+sh+'">'+genderIcon(s.gender)+'</div>'+
+      '<div style="min-width:0"><div class="pname" data-name="'+i+'" title="Двоен допир за повик">'+esc(s.name)+'</div><div class="ptags">'+
         (s.school?tag('school',s.school):'')+(s.grade?tag('class','Одд. '+s.grade):'')+
         tag(sh==='afternoon'?'after':'morning',(sh==='afternoon'?'Попладневна':'Утринска')+' · '+span(sh))+
       '</div></div>'+
-      '<button class="pedit" type="button" data-edit="1">'+ICON('edit')+'<span>Уреди</span></button></div>'+
-      '<div class="pcontacts">'+contacts+'</div>';
+      '<button class="pedit" type="button" data-edit="'+i+'">'+ICON('edit')+'<span>Уреди</span></button></div>'+
+      '<div class="pcontacts">'+c+'</div></article>';
   }
+  var pgRaf=0,pgTimer=null;
+  function pagePos(){
+    var pg=$('pages');if(!pg)return;
+    var w=pg.clientWidth||1,x=pg.scrollLeft;
+    pg.querySelectorAll('.pg').forEach(function(el,k){
+      var d=(k*w-x)/w;if(d>1)d=1;if(d<-1)d=-1;
+      el.style.transformOrigin=d>0?'left center':'right center';
+      el.style.transform='perspective(900px) rotateY('+(-d*26)+'deg)';
+      el.style.opacity=String(1-Math.abs(d)*0.55);
+    });
+  }
+  function bookState(){
+    var idx=shiftIdx(),k=idx.indexOf(state.cur),left=idx.length-1-Math.max(k,0);
+    var bk=$('book');if(!bk)return;
+    bk.className='book r'+Math.min(2,Math.max(0,left))+(idx.length>1?' multi':'');
+    $('pgDots').innerHTML=idx.length>1?idx.map(function(_,n){return '<i'+(n===k?' class="on"':'')+'></i>'}).join(''):'';
+  }
+  function renderProfile(){
+    var el=$('profile'),idx=shiftIdx();
+    if(pMode){el.innerHTML='';el.hidden=true;$('callHint').hidden=true;$('pgDots').innerHTML='';return}
+    el.hidden=false;
+    if(!idx.length){el.innerHTML='<span class="empty-students">Нема ученици во оваа смена. Додај профил со копчето +.</span>';$('callHint').hidden=true;$('pgDots').innerHTML='';return}
+    $('callHint').hidden=false;
+    el.innerHTML='<div class="book" id="book"><div class="pages" id="pages">'+idx.map(pageHTML).join('')+'</div></div>';
+    var pg=$('pages'),k=Math.max(0,idx.indexOf(state.cur));
+    pg.scrollLeft=k*pg.clientWidth;pagePos();bookState();
+    pg.addEventListener('scroll',function(){
+      if(!pgRaf)pgRaf=requestAnimationFrame(function(){pgRaf=0;pagePos()});
+      clearTimeout(pgTimer);
+      pgTimer=setTimeout(function(){
+        var ix=shiftIdx(),n=Math.round(pg.scrollLeft/(pg.clientWidth||1)),si=ix[Math.min(ix.length-1,Math.max(0,n))];
+        if(si!=null&&si!==state.cur){state.cur=si;save();bookState();renderGrid();renderActs();renderAlerts()}
+      },110);
+    },{passive:true});
+  }
+  var lastTap={i:-1,t:0};
   $('profile').addEventListener('click',function(e){
+    var nm=e.target.closest('[data-name]');
+    if(nm){var i=+nm.getAttribute('data-name'),now=Date.now();
+      if(lastTap.i===i&&now-lastTap.t<420){lastTap={i:-1,t:0};callStudent(i)}else lastTap={i:i,t:now};return}
     var b=e.target.closest('button');if(!b)return;
-    if(b.hasAttribute('data-edit'))openForm('edit');
-    else if(b.getAttribute('data-call')==='s')callStudent(state.cur);
-    else if(b.getAttribute('data-call')==='p')callParent(state.cur);
+    if(b.hasAttribute('data-edit')){state.cur=+b.getAttribute('data-edit');openForm('edit')}
+    else if(b.getAttribute('data-call')==='s')callStudent(+b.getAttribute('data-i'));
+    else if(b.getAttribute('data-call')==='p')callParent(+b.getAttribute('data-i'));
   });
+  $('profile').addEventListener('dblclick',function(e){e.preventDefault()});
+  function renderStudents(){}
 
   /* ---------- profile form ---------- */
   var pMode=null,delArmed=false;
@@ -749,28 +877,6 @@ svg{max-width:100%}
     if(state.cur>=0)state.viewShift=state.students[state.cur].shift;
     save();
   }
-
-  /* select student, long-press to arm delete, double-tap to call */
-  var holdTimer=null,lastTap={i:-1,t:0};
-  function cancelHold(){if(holdTimer){clearTimeout(holdTimer);holdTimer=null}}
-  $('students').addEventListener('pointerdown',function(e){
-    var del=e.target.closest('.del-btn');
-    if(del){e.preventDefault();e.stopPropagation();removeStudent(+del.getAttribute('data-del'));closeForm();renderAll();return}
-    var b=e.target.closest('.chip[data-i]');if(!b)return;
-    cancelHold();
-    holdTimer=setTimeout(function(){holdTimer=null;b.classList.toggle('hold-delete')},520);
-  });
-  $('students').addEventListener('pointerup',function(e){
-    if(!holdTimer)return;
-    cancelHold();
-    var b=e.target.closest('.chip[data-i]');if(!b)return;
-    var i=+b.getAttribute('data-i'),now=Date.now();
-    if(lastTap.i===i&&now-lastTap.t<420){lastTap={i:-1,t:0};callStudent(i);return}
-    lastTap={i:i,t:now};
-    if(state.cur!==i||pMode){state.cur=i;state.viewShift=state.students[i].shift||'morning';if(pMode)closeForm();save();renderAll()}
-  });
-  $('students').addEventListener('pointerleave',cancelHold);
-  $('students').addEventListener('pointercancel',cancelHold);
 
   /* ---------- shift tabs ---------- */
   document.querySelector('.seg').addEventListener('click',function(e){
@@ -1018,7 +1124,7 @@ svg{max-width:100%}
   }
 
   /* ---------- orbiting text around the globe (sticker) ---------- */
-  var G={w:1100,h:1053,cx:541.4,cy:300.2,r:236};
+  var G={w:1100,h:1051,cx:541.2,cy:293.5,r:242.4};
   (function(){
     var box=$('sticker'),back=$('orbBack'),front=$('orbFront');
     var bctx=back.getContext('2d'),fctx=front.getContext('2d');

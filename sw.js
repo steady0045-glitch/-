@@ -1,4 +1,4 @@
-const V = 'ranec-v6';
+const V = 'ranec-v7';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'sticker.webp', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
