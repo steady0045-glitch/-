@@ -479,6 +479,21 @@ html::after{background:linear-gradient(180deg,rgba(6,10,20,.30) 0,rgba(6,10,20,.
 .ib[aria-expanded="true"] .ci{color:var(--accent)}
 .itext{margin:4px 2px 2px;font-size:.78rem;line-height:1.4;color:var(--muted);font-weight:600}
 .itext[hidden]{display:none}
+
+/* ===== v11: merged profile panel, translucent panels, coloured tabs ===== */
+.hbtns{display:flex;align-items:center;gap:2px}
+.hbtns[hidden],.btn-add[hidden]{display:none!important}
+#btnEdit .ci{filter:drop-shadow(0 0 6px rgba(34,229,255,.6));color:var(--accent)}
+.pg{border:0!important;background:none!important;box-shadow:none!important;padding:4px 2px 0!important}
+.book,.book.r1,.book.r2{padding:0!important}
+.book::before,.book::after{display:none!important}
+.card,.weekbar{background:rgba(8,13,26,.60)}
+.card{border-color:rgba(34,229,255,.14)}
+.tabs:not(.inline){background:rgba(8,13,26,.62)}
+.tabs.inline{background:rgba(8,13,26,.62)}
+#tab-sched[aria-selected="true"]{background:rgba(44,240,160,.12);color:#2cf0a0;box-shadow:inset 0 0 0 1px rgba(44,240,160,.6),0 0 14px rgba(44,240,160,.4)}
+#tab-acts[aria-selected="true"]{background:rgba(255,92,154,.13);color:#ff5c9a;box-shadow:inset 0 0 0 1px rgba(255,92,154,.65),0 0 14px rgba(255,92,154,.42)}
+#tab-sched .ci{color:#2cf0a0}#tab-acts .ci{color:#ff5c9a}
 </style>
 </head>
 <body>
@@ -561,7 +576,7 @@ html::after{background:linear-gradient(180deg,rgba(6,10,20,.30) 0,rgba(6,10,20,.
   <section class="card" aria-label="Ученици">
     <div class="card-head">
       <div class="dots" id="pgDots" aria-hidden="true"></div>
-      <button type="button" class="btn-add" id="btnAdd" aria-label="Додај ученик" aria-expanded="false" title="Додај ученик"><svg class="ci"><use href="#c-plus"/></svg></button>
+      <div class="hbtns"><button type="button" class="btn-add" id="btnEdit" aria-label="Уреди профил" title="Уреди профил"><svg class="ci"><use href="#c-edit"/></svg></button><button type="button" class="btn-add" id="btnAdd" aria-label="Додај ученик" aria-expanded="false" title="Додај ученик"><svg class="ci"><use href="#c-plus"/></svg></button></div>
     </div>
     <div id="profile"></div>
     <div class="info" id="callHint"><button type="button" class="ib" aria-expanded="false"><svg class="ci"><use href="#c-info"/></svg><span>Како работи</span></button><p class="itext" hidden>Двоен допир на името на ученикот го повикува. Листај лево и десно за другите профили.</p></div>
@@ -789,7 +804,7 @@ html::after{background:linear-gradient(180deg,rgba(6,10,20,.30) 0,rgba(6,10,20,.
               :'<div class="pc none">'+LI[ic]+'<span class="tx"><small>'+label+'</small><b>Нема телефон</b></span></div>';
     }
     var photo=s.photo?'<img class="pph" src="'+s.photo+'" alt="">':'<div class="pph ph shift-'+sh+'">'+genderIcon(s.gender)+'</div>';
-    return '<article class="pg" data-i="'+i+'"><button class="pedit" type="button" data-edit="'+i+'" aria-label="Уреди профил" title="Уреди">'+LI.pencil+'</button>'+
+    return '<article class="pg" data-i="'+i+'">'+
       '<div class="prof">'+photo+'<div class="pinfo"><div class="pname" data-name="'+i+'" title="Двоен допир за повик">'+esc(s.name)+'</div>'+
         (s.school?'<div class="pl">'+LI.school+'<span>'+esc(s.school)+'</span></div>':'')+
         (s.grade?'<div class="pl">'+LI.cls+'<span>Одделение '+esc(s.grade)+'</span></div>':'')+
@@ -816,6 +831,7 @@ html::after{background:linear-gradient(180deg,rgba(6,10,20,.30) 0,rgba(6,10,20,.
   }
   function renderProfile(){
     var el=$('profile'),idx=shiftIdx();
+    $('btnEdit').hidden=pMode||!idx.length;
     if(pMode){el.innerHTML='';el.hidden=true;$('callHint').hidden=true;$('pgDots').innerHTML='';return}
     el.hidden=false;
     if(!idx.length){el.innerHTML='<span class="empty-students">Нема ученици во оваа смена. Додај профил со копчето +.</span>';$('callHint').hidden=true;$('pgDots').innerHTML='';return}
@@ -832,6 +848,7 @@ html::after{background:linear-gradient(180deg,rgba(6,10,20,.30) 0,rgba(6,10,20,.
       },110);
     },{passive:true});
   }
+  $('btnEdit').onclick=function(){if(state.cur>=0&&state.students[state.cur])openForm('edit')};
   var lastTap={i:-1,t:0};
   $('profile').addEventListener('click',function(e){
     var nm=e.target.closest('[data-name]');
