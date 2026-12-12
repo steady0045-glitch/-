@@ -379,6 +379,35 @@ td input:focus{box-shadow:0 0 12px color-mix(in srgb,var(--c-strong) 50%,transpa
 .empty{border-color:var(--line)}
 .toast{background:#0e1830;color:var(--ink);border:1px solid rgba(34,229,255,.5);box-shadow:0 0 20px rgba(34,229,255,.3)}
 input[type=time]{color-scheme:dark}
+
+/* ===== PROFILE PAGE: minimal ===== */
+.pg{position:relative;padding:14px 14px 6px}
+.pg .prof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;background:none;padding:0;margin:0;border-radius:0}
+.pph{width:84px;height:84px;object-fit:cover;border-radius:6px;display:block;background:#0a1020;overflow:hidden}
+.pph.ph{padding:0;background:#0a1020}
+.pph.ph .ci,.pph svg.ci{width:100%;height:100%;border-radius:0;background:transparent}
+.pph.ph svg.ci,.photoRow .pph>svg.ci{transform:scale(1.42)}
+.pph img{width:100%;height:100%;object-fit:cover;display:block}
+.pinfo{min-width:0;padding-right:34px}
+.pg .pname{font-size:1.2rem;font-weight:800;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.2;text-shadow:0 0 12px rgba(34,229,255,.35);user-select:none;-webkit-user-select:none}
+.pl{display:flex;gap:8px;align-items:flex-start;margin-top:5px;font-size:.88rem;font-weight:600;color:var(--ink);line-height:1.3}
+.pl span{min-width:0;overflow-wrap:anywhere}
+.li{width:17px;height:17px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
+.pg .pedit{position:absolute;top:8px;right:8px;width:34px;height:34px;padding:0;border:0;background:transparent;box-shadow:none;display:grid;place-items:center;border-radius:8px}
+.pg .pedit .li{width:20px;height:20px;stroke:var(--accent);filter:drop-shadow(0 0 5px rgba(34,229,255,.7))}
+.pg .pcontacts{display:block;margin-top:12px;border-top:1px solid rgba(34,229,255,.22)}
+.pg .pc{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:0;background:transparent;box-shadow:none;padding:11px 2px;text-align:left;color:var(--ink)}
+.pg .pc + .pc{border-top:1px solid rgba(34,229,255,.14)}
+.pg .pc .tx{flex:1;min-width:0}
+.pg .pc small{display:block;font-size:.66rem;letter-spacing:.06em;color:var(--muted)}
+.pg .pc b{font-size:1rem;letter-spacing:.02em}
+.pg .pc .li:last-child{stroke:var(--ok);filter:drop-shadow(0 0 4px rgba(44,240,160,.6))}
+.pg .pc.none{opacity:.5}
+.pg .pc.none .li:last-child{display:none}
+.photoRow{display:flex;align-items:center;gap:14px}
+.photoRow .pph{width:72px;height:72px;border:1px solid var(--line)}
+.photoRow .pbtns{display:flex;flex-wrap:wrap;gap:8px}
+.photoRow .ghostbtn{padding:8px 14px;font-size:.84rem}
 </style>
 </head>
 <body>
@@ -570,6 +599,7 @@ input[type=time]{color-scheme:dark}
 
     <form class="pform" id="pform" novalidate hidden>
       <h3 id="pformTitle">Нов ученик</h3>
+      <div class="photoRow"><div class="pph" id="pPhotoPrev"></div><div class="pbtns"><button type="button" class="ghostbtn" id="pPhotoBtn">Додај слика</button><button type="button" class="ghostbtn" id="pPhotoDel" hidden>Отстрани</button><input type="file" id="pPhotoFile" accept="image/*" hidden></div></div>
       <label class="fl" for="pName">Име<input type="text" id="pName" maxlength="40" autocomplete="off"></label>
       <div class="row-opts" role="group" aria-label="Пол">
         <label class="opt boy"><input type="radio" name="pgender" value="boy" checked><svg class="ci"><use href="#c-boy"/></svg>Машко</label>
@@ -700,7 +730,7 @@ input[type=time]{color-scheme:dark}
         state.alerts=p.alerts||[];state.done=p.done||{};
         state.students.forEach(function(s){
           if(!s.gender)s.gender='boy';if(!s.shift)s.shift='morning';
-          s.school=s.school||'';s.grade=s.grade||'';s.phone=s.phone||'';s.parent=s.parent||'';
+          s.photo=s.photo||'';s.school=s.school||'';s.grade=s.grade||'';s.phone=s.phone||'';s.parent=s.parent||'';
           s.sched=s.sched||emptySched();s.acts=normActs(s.acts);
         });
         nextId=state.students.reduce(function(m,x){return Math.max(m,x.id||0)},0)+1;
@@ -763,20 +793,30 @@ input[type=time]{color-scheme:dark}
   /* ---------- profiles as book pages ---------- */
   function tag(icon,text){return '<span class="tag">'+ICON(icon)+'<span>'+esc(text)+'</span></span>'}
   function shiftIdx(){var o=[];state.students.forEach(function(s,i){if((s.shift==='afternoon'?'afternoon':'morning')===shift())o.push(i)});return o}
+  var LI={
+    school:'<svg class="li" viewBox="0 0 24 24"><path d="M3 10 12 4l9 6M5 10v9h14v-9M10 19v-5h4v5"/></svg>',
+    cls:'<svg class="li" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M8 10h8M8 14h5"/></svg>',
+    clock:'<svg class="li" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+    phone:'<svg class="li" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>',
+    parent:'<svg class="li" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c0-3.2 2.4-5.5 5.5-5.5s5.5 2.3 5.5 5.5M16 6.5a2.6 2.6 0 0 1 0 5M17.5 14c2 .5 3 2.2 3 5"/></svg>',
+    call:'<svg class="li" viewBox="0 0 24 24"><path d="M6 4h3l1.5 4-2 1.3a11 11 0 0 0 5.2 5.2L15 12.5l4 1.5v3a2 2 0 0 1-2 2A13 13 0 0 1 4 6a2 2 0 0 1 2-2Z"/></svg>',
+    pencil:'<svg class="li" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19l-4 1ZM14.5 6.5l3 3"/></svg>'
+  };
   function pageHTML(i){
     var s=state.students[i],sh=s.shift==='afternoon'?'afternoon':'morning';
-    var phone=normPhone(s.phone),par=normPhone(s.parent),c='';
-    c+=phone?'<button class="pc" type="button" data-call="s" data-i="'+i+'">'+ICON('phone')+'<span class="tx"><small>Ученик</small><b>'+esc(s.phone)+'</b></span><span class="go">Повикај</span></button>'
-            :'<div class="pc none">'+ICON('phone')+'<span class="tx"><small>Ученик</small><b>Нема телефон</b></span></div>';
-    c+=par?'<button class="pc" type="button" data-call="p" data-i="'+i+'">'+ICON('parent')+'<span class="tx"><small>Родител</small><b>'+esc(s.parent)+'</b></span><span class="go">Повикај</span></button>'
-          :'<div class="pc none">'+ICON('parent')+'<span class="tx"><small>Родител</small><b>Нема телефон</b></span></div>';
-    return '<article class="pg" data-i="'+i+'"><div class="prof"><div class="pav shift-'+sh+'">'+genderIcon(s.gender)+'</div>'+
-      '<div style="min-width:0"><div class="pname" data-name="'+i+'" title="Двоен допир за повик">'+esc(s.name)+'</div><div class="ptags">'+
-        (s.school?tag('school',s.school):'')+(s.grade?tag('class','Одд. '+s.grade):'')+
-        tag(sh==='afternoon'?'after':'morning',(sh==='afternoon'?'Попладневна':'Утринска')+' · '+span(sh))+
+    var phone=normPhone(s.phone),par=normPhone(s.parent);
+    function row(kind,label,raw,n,ic){
+      return n?'<button class="pc" type="button" data-call="'+kind+'" data-i="'+i+'">'+LI[ic]+'<span class="tx"><small>'+label+'</small><b>'+esc(raw)+'</b></span>'+LI.call+'</button>'
+              :'<div class="pc none">'+LI[ic]+'<span class="tx"><small>'+label+'</small><b>Нема телефон</b></span></div>';
+    }
+    var photo=s.photo?'<img class="pph" src="'+s.photo+'" alt="">':'<div class="pph ph shift-'+sh+'">'+genderIcon(s.gender)+'</div>';
+    return '<article class="pg" data-i="'+i+'"><button class="pedit" type="button" data-edit="'+i+'" aria-label="Уреди профил" title="Уреди">'+LI.pencil+'</button>'+
+      '<div class="prof">'+photo+'<div class="pinfo"><div class="pname" data-name="'+i+'" title="Двоен допир за повик">'+esc(s.name)+'</div>'+
+        (s.school?'<div class="pl">'+LI.school+'<span>'+esc(s.school)+'</span></div>':'')+
+        (s.grade?'<div class="pl">'+LI.cls+'<span>Одделение '+esc(s.grade)+'</span></div>':'')+
+        '<div class="pl">'+LI.clock+'<span>'+(sh==='afternoon'?'Попладневна':'Утринска')+' смена · '+span(sh)+'</span></div>'+
       '</div></div>'+
-      '<button class="pedit" type="button" data-edit="'+i+'">'+ICON('edit')+'<span>Уреди</span></button></div>'+
-      '<div class="pcontacts">'+c+'</div></article>';
+      '<div class="pcontacts">'+row('s','Ученик',s.phone,phone,'phone')+row('p','Родител',s.parent,par,'parent')+'</div></article>';
   }
   var pgRaf=0,pgTimer=null;
   function pagePos(){
@@ -827,7 +867,29 @@ input[type=time]{color-scheme:dark}
   function renderStudents(){}
 
   /* ---------- profile form ---------- */
-  var pMode=null,delArmed=false;
+  var pMode=null,delArmed=false,formPhoto='';
+  function photoPrev(){
+    var el=$('pPhotoPrev'),g=radio('pgender')||'boy';
+    el.innerHTML=formPhoto?'<img src="'+formPhoto+'" alt="">':genderIcon(g);
+    $('pPhotoBtn').textContent=formPhoto?'Смени слика':'Додај слика';
+    $('pPhotoDel').hidden=!formPhoto;
+  }
+  $('pPhotoBtn').onclick=function(){$('pPhotoFile').click()};
+  $('pPhotoDel').onclick=function(){formPhoto='';photoPrev()};
+  document.querySelectorAll('input[name="pgender"]').forEach(function(r){r.addEventListener('change',function(){if(!formPhoto)photoPrev()})});
+  $('pPhotoFile').addEventListener('change',function(){
+    var f=this.files&&this.files[0];this.value='';if(!f)return;
+    var url=URL.createObjectURL(f),img=new Image();
+    img.onload=function(){
+      var S=320,w=img.naturalWidth,h=img.naturalHeight,m=Math.min(w,h),c=document.createElement('canvas');c.width=c.height=S;
+      c.getContext('2d').drawImage(img,(w-m)/2,(h-m)/2,m,m,0,0,S,S);
+      URL.revokeObjectURL(url);
+      try{formPhoto=c.toDataURL('image/jpeg',0.82)}catch(e){formPhoto=''}
+      photoPrev();
+    };
+    img.onerror=function(){URL.revokeObjectURL(url);toast('Сликата не може да се отвори.')};
+    img.src=url;
+  });
   function radio(name){var r=document.querySelector('input[name="'+name+'"]:checked');return r?r.value:''}
   function setRadio(name,v){document.querySelectorAll('input[name="'+name+'"]').forEach(function(r){r.checked=(r.value===v)})}
   function openForm(mode){
@@ -839,6 +901,7 @@ input[type=time]{color-scheme:dark}
     setRadio('pshift',s?s.shift:shift());
     $('pSchool').value=s?s.school:'';$('pGrade').value=s?s.grade:'';
     $('pPhone').value=s?s.phone:'';$('pParent').value=s?s.parent:'';
+    formPhoto=s?(s.photo||''):'';photoPrev();
     $('pErr').textContent='';$('pDelete').hidden=mode!=='edit';
     $('pform').hidden=false;
     $('btnAdd').setAttribute('aria-expanded',mode==='new');
@@ -855,7 +918,7 @@ input[type=time]{color-scheme:dark}
     if(!name)return err('Внеси име на ученикот.',$('pName'));
     if(phone&&digits(phone).length<6)return err('Телефонот на ученикот е прекраток.',$('pPhone'));
     if(parent&&digits(parent).length<6)return err('Телефонот на родителот е прекраток.',$('pParent'));
-    var data={name:name,gender:radio('pgender')||'boy',shift:radio('pshift')||'morning',school:$('pSchool').value.trim(),grade:$('pGrade').value.trim(),phone:phone,parent:parent};
+    var data={name:name,gender:radio('pgender')||'boy',shift:radio('pshift')||'morning',photo:formPhoto,school:$('pSchool').value.trim(),grade:$('pGrade').value.trim(),phone:phone,parent:parent};
     if(pMode==='new'){
       if(state.students.length>=MAXSTU)return err('Најмногу '+MAXSTU+' ученици.');
       var s=Object.assign({id:nextId++,sched:emptySched(),acts:[]},data);
