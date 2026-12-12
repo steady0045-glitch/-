@@ -1,5 +1,5 @@
-const V = 'ranec-v3';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon.svg'];
+const V = 'ranec-v6';
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'sticker.webp', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
@@ -18,5 +18,13 @@ self.addEventListener('fetch', e => {
     if (hit) { net.catch(() => 0); return hit; }
     const res = await net;
     return res || (req.mode === 'navigate' ? cache.match('./') : Response.error());
+  }));
+});
+// Tapping a reminder opens (or focuses) the app
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => {
+    for (const c of cs) { if ('focus' in c) return c.focus(); }
+    return self.clients.openWindow('./');
   }));
 });
