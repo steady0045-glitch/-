@@ -72,7 +72,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .clock .t i{font-style:normal;color:var(--glow);animation:blink 1s steps(2,start) infinite}
 .clock .d{font-size:.72rem;color:var(--muted);font-weight:600;margin-top:2px}
 @keyframes blink{to{opacity:.25}}
-.sticker{grid-area:s;justify-self:center;position:relative;width:min(80%,300px);aspect-ratio:1100/1051}
+.sticker{grid-area:s;justify-self:center;position:relative;width:min(100%,400px);aspect-ratio:1200/862}
 .sticker .stk{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block;filter:drop-shadow(0 10px 12px rgba(11,70,80,.30))}
 .sticker .orb{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #orbBack{z-index:0}#orbFront{z-index:2}
@@ -536,6 +536,9 @@ thead th.today:not(.corner){box-shadow:inset 0 0 0 1.5px var(--c-strong),0 0 16p
 .week .wd,.week li.today .wd{background:transparent!important}
 .week .wd{box-shadow:inset 0 0 0 1.5px var(--c-strong)}
 .week li.today .wd{box-shadow:inset 0 0 0 1.5px var(--c-strong),0 0 16px var(--c-strong)}
+.sticker #orbBack{z-index:0}
+.sticker .gl{position:absolute;z-index:2;left:5.2741%;top:5.7234%;width:48.5050%;height:67.5243%;pointer-events:none}
+.sticker #orbFront{z-index:3}
 </style>
 </head>
 <body>
@@ -593,9 +596,10 @@ thead th.today:not(.corner){box-shadow:inset 0 0 0 1.5px var(--c-strong),0 0 16p
         <div class="w-line"><span id="wDesc">Се вчитува…</span><br><span id="wTom">&nbsp;</span></div>
       </div>
     </div>
-    <div class="sticker" id="sticker" role="img" aria-label="Две деца држат светечки глобус. Околу глобусот орбитира текстот: Обликувај ја својата иднина">
+    <div class="sticker" id="sticker" role="img" aria-label="Две деца гледаат светечки глобус што се врти. Околу глобусот орбитира текстот: Обликувај ја својата иднина">
       <canvas class="orb" id="orbBack" aria-hidden="true"></canvas>
-      <img class="stk" id="stkImg" src="sticker-v13.webp" width="1100" height="1051" alt="" decoding="async">
+      <img class="stk" id="stkImg" src="sticker-v14.webp" width="1200" height="862" alt="" decoding="async">
+      <canvas class="gl" id="globeCv" width="400" height="400" aria-hidden="true"></canvas>
       <canvas class="orb" id="orbFront" aria-hidden="true"></canvas>
     </div>
     <div class="clock"><div class="t" id="clockT">00<i>:</i>00<i>:</i>00</div><div class="d" id="clockD"></div></div>
@@ -1285,13 +1289,56 @@ thead th.today:not(.corner){box-shadow:inset 0 0 0 1.5px var(--c-strong),0 0 16p
     renderStudents();renderProfile();renderShift();renderWeek();renderGrid();renderActs();renderAlerts();renderNotifRow();setTab(state.tab,true);
   }
 
+
+  /* ---------- spinning globe (real sphere projection of the photo) ---------- */
+  (function(){
+    var cv=$('globeCv');if(!cv)return;
+    var GS=400,ctx=cv.getContext('2d'),out=ctx.createImageData(GS,GS),o32=new Uint32Array(out.data.buffer);
+    var tex=null,TW=0,TH=0,idx=null,col0=null,rowOff=null,mA=null,N=0,mask=null;
+    var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function load(src){return new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=rej;i.src=src})}
+    function pix(img,w,h){var c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');x.drawImage(img,0,0,w,h);return x.getImageData(0,0,w,h)}
+    Promise.all([load('globe-tex-v14.webp'),load('globe-mask-v14.png')]).then(function(r){
+      var ti=r[0];TW=ti.naturalWidth;TH=ti.naturalHeight;
+      tex=new Uint32Array(pix(ti,TW,TH).data.buffer);
+      var md=pix(r[1],GS,GS).data,list=[];
+      col0=new Float32Array(GS*GS);rowOff=new Int32Array(GS*GS);mA=new Uint8Array(GS*GS);
+      for(var y=0;y<GS;y++)for(var x=0;x<GS;x++){
+        var i=y*GS+x,a=md[i*4+3]>0?md[i*4+3]:md[i*4];   // png mask is grey
+        a=md[i*4];
+        if(a<2)continue;
+        var u=(x+.5)/GS*2-1,v=(y+.5)/GS*2-1,rr=u*u+v*v;if(rr>=1)continue;
+        var z=Math.sqrt(1-rr),lon=Math.atan2(u,z),lat=Math.asin(-v);
+        col0[i]=(lon+Math.PI)/(2*Math.PI)*TW;
+        rowOff[i]=Math.min(TH-1,Math.max(0,Math.floor((Math.PI/2-lat)/Math.PI*TH)))*TW;
+        mA[i]=a;list.push(i);
+      }
+      idx=Int32Array.from(list);N=idx.length;
+      draw(0);
+      if(!still)requestAnimationFrame(loop);
+    }).catch(function(){});
+    function draw(rot){
+      var sh=rot/(2*Math.PI)*TW;
+      for(var k=0;k<N;k++){
+        var i=idx[k],c=(col0[i]+sh)%TW;if(c<0)c+=TW;
+        o32[i]=(tex[rowOff[i]+(c|0)]&0x00ffffff)|(mA[i]<<24);
+      }
+      ctx.putImageData(out,0,0);
+    }
+    var last=0,PERIOD=30000;
+    function loop(t){
+      if(t-last>=33){last=t;if(!document.hidden)draw(-(t%PERIOD)/PERIOD*2*Math.PI)}
+      requestAnimationFrame(loop);
+    }
+  })();
+
   /* ---------- orbiting text around the globe (sticker) ---------- */
-  var G={w:1100,h:1051,cx:541.1,cy:292.7,r:243.7};
+  var G={w:1200,h:862,cx:354.32,cy:340.37,r:291.03};
   (function(){
     var box=$('sticker'),back=$('orbBack'),front=$('orbFront');
     var bctx=back.getContext('2d'),fctx=front.getContext('2d');
     var PHRASE='Обликувај ја својата иднина  •  ';
-    var RR=G.r*1.30,ry=G.r*0.32,cy0=G.cy-G.r*0.14;
+    var RR=G.r*1.14,ry=G.r*0.30,cy0=G.cy-G.r*0.10;
     var k=1,fs=40,cens=[],chars=Array.from(PHRASE),dpr=1,ready=false;
     var FONT=function(sz){return '800 '+sz+'px Manrope, "Segoe UI", system-ui, sans-serif'};
     function layout(){
@@ -1303,7 +1350,7 @@ thead th.today:not(.corner){box-shadow:inset 0 0 0 1.5px var(--c-strong),0 0 16p
       bctx.font=FONT(100);
       var SP=0.07,w100=chars.map(function(ch){return bctx.measureText(ch).width+100*SP});
       var sum100=w100.reduce(function(a,b){return a+b},0);
-      fs=Math.min(G.r*0.34,0.97*2*Math.PI*RR/sum100*100);
+      fs=Math.min(G.r*0.24,0.97*2*Math.PI*RR/sum100*100);
       var acc=0;cens=chars.map(function(ch,i){var w=w100[i]*fs/100;var c=acc+w/2;acc+=w;return c});
       ready=true;
     }
