@@ -451,7 +451,35 @@ html::after{background:linear-gradient(180deg,rgba(6,10,20,.30) 0,rgba(6,10,20,.
 .w-line{color:#7df0ff;text-shadow:0 0 8px rgba(125,240,255,.45),0 1px 3px rgba(0,0,0,.6)}
 .clock .t,.clock .t i{color:#ffd84d;text-shadow:0 0 10px rgba(255,216,77,.55),0 1px 3px rgba(0,0,0,.6)}
 .clock .d{color:#c9b8ff;text-shadow:0 0 8px rgba(201,184,255,.45),0 1px 3px rgba(0,0,0,.6)}
-#actErr:empty{display:none}</style>
+#actErr:empty{display:none}
+/* ===== v9: unified tabs, week bar inside panels, transparent rows ===== */
+.tabs{display:flex;gap:6px}
+.tab{flex:0 0 auto;min-width:56px;transition:all .25s}
+.tab[aria-selected="true"]{flex:1 1 auto}
+.tab > span{display:none;white-space:nowrap}
+.tab[aria-selected="true"] > span{display:inline}
+.tab small{font-size:.72rem;font-weight:700;opacity:.8;margin-left:2px}
+.tab:not([aria-selected="true"]){flex:0 0 56px}
+.tabs.inline{position:static;transform:none;width:100%;bottom:auto;margin:0}
+.tabs.inline .tab[data-shift="morning"][aria-selected="true"]{background:rgba(255,178,61,.12);color:var(--m-strong);box-shadow:inset 0 0 0 1px rgba(255,178,61,.6),0 0 14px rgba(255,178,61,.35)}
+.tabs.inline .tab[data-shift="afternoon"][aria-selected="true"]{background:rgba(123,139,255,.14);color:var(--a-on);box-shadow:inset 0 0 0 1px rgba(123,139,255,.65),0 0 14px rgba(123,139,255,.4)}
+.tabs.inline .tab .ci{width:26px;height:26px}
+.tabs:not(.inline){justify-content:center}
+.weekbar{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0 0 10px;margin:0 0 6px;border-radius:0}
+.card-head + .weekbar{margin-top:-2px}
+.week .wl{background:transparent!important;padding:2px 0 2px 2px}
+.ev{background:transparent!important;box-shadow:none!important;padding:4px 8px 4px 0}
+.alist li{background:transparent!important;border-radius:0;padding:10px 4px 10px 0;border-top:1px solid rgba(34,229,255,.14)}
+.alist{gap:0}
+.info{margin:6px 0 0}
+.info[hidden]{display:none!important}
+.ib{display:inline-flex;align-items:center;gap:6px;border:0;background:none;box-shadow:none;padding:4px 2px;color:var(--muted);font-weight:700;font-size:.74rem;opacity:.8}
+.ib .ci{width:16px;height:16px;color:var(--muted)}
+.ib[aria-expanded="true"]{opacity:1;color:var(--accent)}
+.ib[aria-expanded="true"] .ci{color:var(--accent)}
+.itext{margin:4px 2px 2px;font-size:.78rem;line-height:1.4;color:var(--muted);font-weight:600}
+.itext[hidden]{display:none}
+</style>
 </head>
 <body>
 
@@ -482,6 +510,7 @@ html::after{background:linear-gradient(180deg,rgba(6,10,20,.30) 0,rgba(6,10,20,.
   <symbol id="c-prev" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></g></symbol>
   <symbol id="c-next" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></g></symbol>
 
+  <symbol id="c-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.7" r=".6" fill="currentColor"/></g></symbol>
   <!-- Activity marker shapes -->
   <symbol id="s0" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/></symbol>
   <symbol id="s1" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="13" height="13" rx="3.4" fill="currentColor"/></symbol>
@@ -516,17 +545,17 @@ html::after{background:linear-gradient(180deg,rgba(6,10,20,.30) 0,rgba(6,10,20,.
 </header>
 
 <div class="wrap shifts">
-  <div class="seg" role="group" aria-label="Смена">
-    <button type="button" class="segb" data-shift="morning" aria-pressed="true"><svg class="ci"><use href="#c-morning"/></svg><span><span class="sg-t">Утринска</span><span class="sg-s" id="sub-morning"></span></span></button>
-    <button type="button" class="segb" data-shift="afternoon" aria-pressed="false"><svg class="ci"><use href="#c-after"/></svg><span><span class="sg-t">Попладневна</span><span class="sg-s" id="sub-afternoon"></span></span></button>
-  </div>
+  <nav class="tabs inline" role="tablist" aria-label="Смена">
+    <button type="button" class="tab" role="tab" data-shift="morning" aria-selected="true"><svg class="ci"><use href="#c-morning"/></svg><span>Утринска <small id="sub-morning"></small></span></button>
+    <button type="button" class="tab" role="tab" data-shift="afternoon" aria-selected="false"><svg class="ci"><use href="#c-after"/></svg><span>Попладневна <small id="sub-afternoon"></small></span></button>
+  </nav>
 </div>
 
 <main class="wrap">
   <section class="card alerts" id="alerts" aria-live="polite" hidden>
     <div class="card-head"><h2><svg class="ci"><use href="#c-bell"/></svg><span>Да известиш родител</span></h2><span class="badge" id="alertCount"></span></div>
     <ul class="al-list" id="alertList"></ul>
-    <p class="hint" style="margin-top:8px">Viber не дозволува автоматско праќање. Притисни „Viber“: се отвора разговорот со родителот, а пораката е веќе копирана.</p>
+    <div class="info"><button type="button" class="ib" aria-expanded="false"><svg class="ci"><use href="#c-info"/></svg><span>Како работи</span></button><p class="itext" hidden>Viber не дозволува автоматско праќање. Притисни „Viber“: се отвора разговорот со родителот, а пораката е веќе копирана.</p></div>
   </section>
 
   <section class="card" aria-label="Ученици">
@@ -535,7 +564,7 @@ html::after{background:linear-gradient(180deg,rgba(6,10,20,.30) 0,rgba(6,10,20,.
       <button type="button" class="btn-add" id="btnAdd" aria-label="Додај ученик" aria-expanded="false" title="Додај ученик"><svg class="ci"><use href="#c-plus"/></svg></button>
     </div>
     <div id="profile"></div>
-    <p class="hint" id="callHint"><svg class="ci"><use href="#c-call"/></svg>Двоен допир на името на ученикот го повикува. Листај лево и десно за другите профили.</p>
+    <div class="info" id="callHint"><button type="button" class="ib" aria-expanded="false"><svg class="ci"><use href="#c-info"/></svg><span>Како работи</span></button><p class="itext" hidden>Двоен допир на името на ученикот го повикува. Листај лево и десно за другите профили.</p></div>
     <div class="notif" id="notifRow" hidden>
       <svg class="ci"><use href="#c-bell"/></svg>
       <span>Вклучи известувања за да те потсетува кога ќе заврши час или активност. Работи додека апликацијата е отворена.</span>
@@ -569,16 +598,15 @@ html::after{background:linear-gradient(180deg,rgba(6,10,20,.30) 0,rgba(6,10,20,.
     </form>
   </section>
 
-  <div class="weekbar" role="group" aria-label="Недела">
-    <button type="button" class="nb" id="wkPrev" aria-label="Претходна недела"><svg class="ci"><use href="#c-prev"/></svg></button>
-    <div class="wk"><b id="wkLabel"></b><small id="wkSub"></small></div>
-    <button type="button" class="nb" id="wkNext" aria-label="Следна недела"><svg class="ci"><use href="#c-next"/></svg></button>
-  </div>
 
   <section class="card" id="panel-sched" role="tabpanel" aria-labelledby="tab-sched">
-    <span class="rules" id="rulesText"></span>
+    <div class="weekbar" role="group" aria-label="Недела">
+      <button type="button" class="nb wkPrev" aria-label="Претходна недела"><svg class="ci"><use href="#c-prev"/></svg></button>
+      <div class="wk"><b class="wkLabel"></b><small class="wkSub"></small></div>
+      <button type="button" class="nb wkNext" aria-label="Следна недела"><svg class="ci"><use href="#c-next"/></svg></button>
+    </div>
     <div class="tablebox"><table id="grid"></table></div>
-    <p class="note">Допри поле и впиши предмет. Промените се чуваат автоматски.</p>
+    <div class="info"><button type="button" class="ib" aria-expanded="false"><svg class="ci"><use href="#c-info"/></svg><span>Како работи</span></button><p class="itext" hidden><span id="rulesText"></span><br>Допри поле и впиши предмет. Промените се чуваат автоматски.</p></div>
   </section>
 
   <div class="stack" id="panel-acts" role="tabpanel" aria-labelledby="tab-acts" hidden>
@@ -609,6 +637,12 @@ html::after{background:linear-gradient(180deg,rgba(6,10,20,.30) 0,rgba(6,10,20,.
 
     <section class="card">
       <div class="card-head"><h2><svg class="ci"><use href="#c-cal"/></svg><span>Неделен распоред</span></h2></div>
+      <div class="weekbar" role="group" aria-label="Недела">
+        <button type="button" class="nb wkPrev" aria-label="Претходна недела"><svg class="ci"><use href="#c-prev"/></svg></button>
+        <div class="wk"><b class="wkLabel"></b><small class="wkSub"></small></div>
+        <button type="button" class="nb wkNext" aria-label="Следна недела"><svg class="ci"><use href="#c-next"/></svg></button>
+      </div>
+
       <ul class="week" id="weekList"></ul>
       <ul class="alist" id="actList"></ul>
     </section>
@@ -887,8 +921,8 @@ html::after{background:linear-gradient(180deg,rgba(6,10,20,.30) 0,rgba(6,10,20,.
   }
 
   /* ---------- shift tabs ---------- */
-  document.querySelector('.seg').addEventListener('click',function(e){
-    var b=e.target.closest('.segb');if(!b)return;
+  document.querySelector('.tabs.inline').addEventListener('click',function(e){
+    var b=e.target.closest('.tab');if(!b)return;
     state.viewShift=b.getAttribute('data-shift');
     var f=state.students.findIndex(function(x){return x.shift===state.viewShift});
     state.cur=f>=0?f:-1;
@@ -897,7 +931,7 @@ html::after{background:linear-gradient(180deg,rgba(6,10,20,.30) 0,rgba(6,10,20,.
   });
   function renderShift(){
     var sh=shift();document.documentElement.setAttribute('data-shift',sh);
-    document.querySelectorAll('.segb').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-shift')===sh)});
+    document.querySelectorAll('.tabs.inline .tab').forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-shift')===sh)});
     $('sub-morning').textContent=span('morning');$('sub-afternoon').textContent=span('afternoon');
     $('rulesText').textContent='7 часа × 40 мин · одмор 5 мин · голем одмор '+bigBreak()+' мин по вториот час';
   }
@@ -905,12 +939,14 @@ html::after{background:linear-gradient(180deg,rgba(6,10,20,.30) 0,rgba(6,10,20,.
   /* ---------- week bar ---------- */
   function renderWeek(){
     var a=dayDate(0),b=dayDate(6);
-    $('wkLabel').textContent=a.getDate()+' '+MSHORT[a.getMonth()]+' – '+b.getDate()+' '+MSHORT[b.getMonth()]+' '+b.getFullYear();
+    var lbl=a.getDate()+' '+MSHORT[a.getMonth()]+' – '+b.getDate()+' '+MSHORT[b.getMonth()]+' '+b.getFullYear();
     var n=weekOffset;
-    $('wkSub').textContent=n===0?'Оваа недела':n===1?'Следната недела':n===-1?'Претходната недела':(n>0?'За '+n+' недели':'Пред '+(-n)+' недели');
+    var sub=n===0?'Оваа недела':n===1?'Следната недела':n===-1?'Претходната недела':(n>0?'За '+n+' недели':'Пред '+(-n)+' недели');
+    document.querySelectorAll('.wkLabel').forEach(function(e){e.textContent=lbl});
+    document.querySelectorAll('.wkSub').forEach(function(e){e.textContent=sub});
   }
-  $('wkPrev').onclick=function(){weekOffset--;renderAll()};
-  $('wkNext').onclick=function(){weekOffset++;renderAll()};
+  document.querySelectorAll('.wkPrev').forEach(function(e){e.onclick=function(){weekOffset--;renderAll()}});
+  document.querySelectorAll('.wkNext').forEach(function(e){e.onclick=function(){weekOffset++;renderAll()}});
 
   /* ---------- timetable ---------- */
   function renderGrid(){
@@ -1008,7 +1044,7 @@ html::after{background:linear-gradient(180deg,rgba(6,10,20,.30) 0,rgba(6,10,20,.
     $('aOpen').disabled=!ok;if(!ok){$('actForm').hidden=true;$('aOpen').hidden=false}
     if(!ok){
       $('actsTitle').textContent='Активности';$('actCount').textContent='';$('actErr').textContent='';
-      $('weekList').innerHTML='<li class="empty" style="grid-column:auto">Избери ученик од листата за да ги видиш и внесеш активностите.</li>';$('actList').innerHTML='';return;
+      $('weekList').innerHTML='<li class="empty" style="grid-column:auto">Додај ученик за да ги внесеш активностите.</li>';$('actList').innerHTML='';return;
     }
     var a=st.acts;
     $('actsTitle').textContent='Активности · '+(st.name||'Ученик');
@@ -1047,6 +1083,13 @@ html::after{background:linear-gradient(180deg,rgba(6,10,20,.30) 0,rgba(6,10,20,.
       openDraft();
       $('aName').scrollIntoView({block:'center',behavior:'smooth'});
     }
+  });
+
+  /* ---------- info toggles ---------- */
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.ib');if(!b)return;
+    var t=b.parentNode.querySelector('.itext'),open=t.hidden;
+    t.hidden=!open;b.setAttribute('aria-expanded',open?'true':'false');
   });
 
   /* ---------- tabs ---------- */
@@ -1161,13 +1204,14 @@ html::after{background:linear-gradient(180deg,rgba(6,10,20,.30) 0,rgba(6,10,20,.
       ctx.setTransform(k,0,0,k,0,0);
       ctx.translate(x,y);ctx.scale(sx*sc,sc);
       ctx.font=FONT(fs);ctx.textAlign='center';ctx.textBaseline='middle';
-      var red=(i%2===0),col=red?'#ff2a5f':'#2ea8ff',hi=red?'#ff9db4':'#b4e0ff';
-      ctx.lineJoin='round';ctx.lineWidth=fs*0.16;ctx.strokeStyle='rgba(4,8,20,.85)';
-      ctx.strokeText(ch,0,0);
-      ctx.fillStyle=front?col:(red?'#c01c46':'#1f7cc4');
-      if(front){ctx.shadowColor=col;ctx.shadowBlur=14*dpr}
-      ctx.fillText(ch,0,0);
-      if(front){ctx.shadowBlur=0;ctx.lineWidth=fs*0.03;ctx.strokeStyle=hi;ctx.strokeText(ch,0,0)}
+      ctx.lineJoin='round';
+      if(front){
+        ctx.shadowColor='rgba(255,190,50,.95)';ctx.shadowBlur=30*dpr;ctx.fillStyle='rgba(255,200,80,.55)';ctx.fillText(ch,0,0);
+        ctx.shadowBlur=14*dpr;ctx.fillStyle='#fffdf4';ctx.fillText(ch,0,0);
+        ctx.shadowBlur=4*dpr;ctx.shadowColor='#fff';ctx.fillText(ch,0,0);
+      }else{
+        ctx.shadowColor='rgba(255,190,50,.6)';ctx.shadowBlur=18*dpr;ctx.fillStyle='rgba(235,228,205,.85)';ctx.fillText(ch,0,0);
+      }
       ctx.restore();
     }
     function frame(ang){
