@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="preload" as="image" href="sticker-v7.webp">
+<link rel="preload" as="image" href="sticker-v8.webp">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500&display=swap&subset=cyrillic">
 <style>
 /* Layout: mint header (weather | sticker with orbiting text | clock) -> full-width shift tabs -> cards -> floating bottom nav. Icons are flat geometric shapes. */
@@ -494,6 +494,42 @@ html::after{background:linear-gradient(180deg,rgba(6,10,20,.30) 0,rgba(6,10,20,.
 #tab-sched[aria-selected="true"]{background:rgba(44,240,160,.12);color:#2cf0a0;box-shadow:inset 0 0 0 1px rgba(44,240,160,.6),0 0 14px rgba(44,240,160,.4)}
 #tab-acts[aria-selected="true"]{background:rgba(255,92,154,.13);color:#ff5c9a;box-shadow:inset 0 0 0 1px rgba(255,92,154,.65),0 0 14px rgba(255,92,154,.42)}
 #tab-sched .ci{color:#2cf0a0}#tab-acts .ci{color:#ff5c9a}
+
+/* ===== v12 ===== */
+.slotcell{background:transparent!important;box-shadow:none!important;padding:5px 2px}
+.slotcell .nn{width:auto;height:auto;border-radius:0;background:transparent!important;box-shadow:none!important;color:var(--t-strong);font-size:1.25rem;min-width:22px;justify-content:center;text-shadow:0 0 10px color-mix(in srgb,var(--t-strong) 55%,transparent)}
+.tm{display:flex;flex-direction:column;line-height:1.2}
+.tm .ts{color:#2cf0a0}.tm .te{color:#ff9d4d}
+tr.nowrow .slotcell{box-shadow:none!important;outline:0}
+tr.nowrow .slotcell .nn{text-shadow:0 0 14px var(--accent)}
+.card-head{display:flex;align-items:center;justify-content:space-between}
+.alist li .body small{display:none}
+#tab-pack[aria-selected="true"]{background:rgba(183,139,255,.14);color:#c9a8ff;box-shadow:inset 0 0 0 1px rgba(183,139,255,.65),0 0 14px rgba(183,139,255,.42)}
+#tab-pack .ci{color:#c9a8ff}
+.tab{min-width:0}
+.tab:not([aria-selected="true"]){flex:0 0 52px}
+.packsub{margin:-2px 2px 4px;color:var(--muted);font-size:.8rem;font-weight:600}
+.packdate{margin:0 2px 8px;font-weight:800;font-size:1.05rem;color:#ffd84d;text-shadow:0 0 10px rgba(255,216,77,.45)}
+.psec{margin-top:12px}
+.ptitle{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--accent);margin:0 2px 4px}
+.prev{display:flex;flex-wrap:wrap;gap:4px 14px;padding:2px}
+.prev span{font-weight:700;color:#c9d6ee}
+.pfree{color:var(--muted);font-weight:600;padding:4px 2px}
+.plist{list-style:none;margin:0;padding:0}
+.plist li{border-top:1px solid rgba(34,229,255,.13)}
+.plist li:first-child{border-top:0}
+.pk{display:flex;align-items:center;gap:10px;width:100%;padding:10px 2px;background:none;border:0;color:var(--ink);text-align:left;font:inherit}
+.pk .box{width:22px;height:22px;border-radius:5px;border:1.5px solid var(--line);display:grid;place-items:center;flex:none}
+.pk .box .ci{width:16px;height:16px;opacity:0}
+.pk.on .box{border-color:var(--ok);box-shadow:0 0 10px rgba(44,240,160,.45)}
+.pk.on .box .ci{opacity:1}
+.pk.on .pt{text-decoration:line-through;opacity:.55}
+.pk .pn{width:22px;text-align:center;font-weight:800;color:var(--accent);font-size:1.05rem;flex:none;display:grid;place-items:center}
+.pk .pt{flex:1;font-weight:700;min-width:0;overflow-wrap:anywhere}
+.pk .tm{font-size:.74rem;font-weight:800;text-align:right}
+.pprog{height:4px;background:rgba(132,153,182,.2);margin-top:14px;border-radius:2px;overflow:hidden}
+.pprog i{display:block;height:100%;background:var(--ok);box-shadow:0 0 10px var(--ok);transition:width .3s}
+.pcount{margin-top:6px;font-size:.78rem;color:var(--muted);font-weight:700;text-align:right}
 </style>
 </head>
 <body>
@@ -526,6 +562,7 @@ html::after{background:linear-gradient(180deg,rgba(6,10,20,.30) 0,rgba(6,10,20,.
   <symbol id="c-next" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></g></symbol>
 
   <symbol id="c-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.7" r=".6" fill="currentColor"/></g></symbol>
+  <symbol id="c-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6.5V5a3 3 0 0 1 6 0v1.5M6.5 8.5h11a1.5 1.5 0 0 1 1.5 1.5v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-9a1.5 1.5 0 0 1 1.5-1.5ZM9 14h6M9 17.5h6"/></g></symbol>
   <!-- Activity marker shapes -->
   <symbol id="s0" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/></symbol>
   <symbol id="s1" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="13" height="13" rx="3.4" fill="currentColor"/></symbol>
@@ -552,7 +589,7 @@ html::after{background:linear-gradient(180deg,rgba(6,10,20,.30) 0,rgba(6,10,20,.
     </div>
     <div class="sticker" id="sticker" role="img" aria-label="Две деца држат светечки глобус. Околу глобусот орбитира текстот: Обликувај ја својата иднина">
       <canvas class="orb" id="orbBack" aria-hidden="true"></canvas>
-      <img class="stk" id="stkImg" src="sticker-v7.webp" width="1100" height="1051" alt="" decoding="async">
+      <img class="stk" id="stkImg" src="sticker-v8.webp" width="1100" height="1051" alt="" decoding="async">
       <canvas class="orb" id="orbFront" aria-hidden="true"></canvas>
     </div>
     <div class="clock"><div class="t" id="clockT">00<i>:</i>00<i>:</i>00</div><div class="d" id="clockD"></div></div>
@@ -625,9 +662,8 @@ html::after{background:linear-gradient(180deg,rgba(6,10,20,.30) 0,rgba(6,10,20,.
   </section>
 
   <div class="stack" id="panel-acts" role="tabpanel" aria-labelledby="tab-acts" hidden>
-    <section class="card">
+    <section class="card" id="actFormCard" hidden>
       <div class="card-head" hidden><span id="actsTitle"></span><span class="badge" id="actCount"></span></div>
-      <button type="button" class="linkadd" id="aOpen"><svg class="ci"><use href="#c-plus"/></svg><span>Додај активност</span></button>
       <form class="act" id="actForm" novalidate hidden>
         <label class="fl" for="aName">Активност<input id="aName" type="text" maxlength="40" autocomplete="off"></label>
         <fieldset><legend>Денови</legend>
@@ -651,7 +687,7 @@ html::after{background:linear-gradient(180deg,rgba(6,10,20,.30) 0,rgba(6,10,20,.
     </section>
 
     <section class="card">
-      <div class="card-head"><h2><svg class="ci"><use href="#c-cal"/></svg><span>Неделен распоред</span></h2></div>
+      <div class="card-head"><h2><svg class="ci"><use href="#c-cal"/></svg><span>Неделен распоред</span></h2><button type="button" class="btn-add" id="aOpen" aria-label="Додај активност" title="Додај активност"><svg class="ci"><use href="#c-plus"/></svg></button></div>
       <div class="weekbar" role="group" aria-label="Недела">
         <button type="button" class="nb wkPrev" aria-label="Претходна недела"><svg class="ci"><use href="#c-prev"/></svg></button>
         <div class="wk"><b class="wkLabel"></b><small class="wkSub"></small></div>
@@ -662,11 +698,20 @@ html::after{background:linear-gradient(180deg,rgba(6,10,20,.30) 0,rgba(6,10,20,.
       <ul class="alist" id="actList"></ul>
     </section>
   </div>
+  <div class="stack" id="panel-pack" role="tabpanel" aria-labelledby="tab-pack" hidden>
+    <section class="card">
+      <div class="card-head"><h2><svg class="ci"><use href="#c-bag"/></svg><span>Пакување на ранецот</span></h2></div>
+      <p class="packsub">Повторување за утре и планирање на активностите</p>
+      <div class="packdate" id="packDate"></div>
+      <div id="packBody"></div>
+    </section>
+  </div>
 </main>
 
 <nav class="tabs" role="tablist">
   <button class="tab" role="tab" id="tab-sched" aria-selected="true" aria-controls="panel-sched"><svg class="ci"><use href="#c-cal"/></svg><span>Распоред</span></button>
   <button class="tab" role="tab" id="tab-acts" aria-selected="false" aria-controls="panel-acts"><svg class="ci"><use href="#c-act"/></svg><span>Активности</span></button>
+  <button class="tab" role="tab" id="tab-pack" aria-selected="false" aria-controls="panel-pack"><svg class="ci"><use href="#c-bag"/></svg><span>Ранец</span></button>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -720,8 +765,8 @@ html::after{background:linear-gradient(180deg,rgba(6,10,20,.30) 0,rgba(6,10,20,.
     if(raw){
       var p=JSON.parse(raw);
       if(p&&p.students){
-        state.students=p.students;state.cur=p.cur;state.tab=p.tab||'sched';state.viewShift=p.viewShift||'morning';
-        state.alerts=p.alerts||[];state.done=p.done||{};
+        state.students=p.students;state.cur=p.cur;state.tab=(p.tab==='acts'||p.tab==='pack')?p.tab:'sched';state.viewShift=p.viewShift||'morning';
+        state.alerts=p.alerts||[];state.done=p.done||{};state.pack=p.pack||{};
         state.students.forEach(function(s){
           if(!s.gender)s.gender='boy';if(!s.shift)s.shift='morning';
           s.photo=s.photo||'';s.school=s.school||'';s.grade=s.grade||'';s.phone=s.phone||'';s.parent=s.parent||'';
@@ -977,7 +1022,7 @@ html::after{background:linear-gradient(180deg,rgba(6,10,20,.30) 0,rgba(6,10,20,.
     for(var d=0;d<5;d++){var dt=dayDate(d);h+='<th class="dc'+d+(isToday(dt)?' today':'')+'" data-d="'+d+'"><span class="dn">'+DAYS[d]+'</span><span class="dd">'+dd(dt)+'</span></th>'}
     h+='</tr></thead><tbody>';
     ps.forEach(function(p,i){
-      h+='<tr data-p="'+i+'"><th class="slot" scope="row"><div class="slotcell"><span class="nn">'+p.n+'</span><span class="tm">'+fmt(p.from)+'<br>'+fmt(p.to)+'</span></div></th>';
+      h+='<tr data-p="'+i+'"><th class="slot" scope="row"><div class="slotcell"><span class="nn">'+p.n+'</span><span class="tm"><span class="ts">'+fmt(p.from)+'</span><span class="te">'+fmt(p.to)+'</span></span></div></th>';
       for(var d=0;d<5;d++)h+='<td class="dc'+d+'"><input data-d="'+d+'" data-p="'+i+'" maxlength="30" placeholder="+" aria-label="'+DAYS[d]+' '+dd(dayDate(d))+', '+p.n+'. час" value="'+esc(s[d][i]||'')+'"></td>';
       h+='</tr>';
     });
@@ -1024,11 +1069,11 @@ html::after{background:linear-gradient(180deg,rgba(6,10,20,.30) 0,rgba(6,10,20,.
   });
   function resetDraft(){
     draft={id:null,slots:{}};$('aName').value='';renderPicks();renderSlotRows();
-    $('actForm').hidden=true;$('aOpen').hidden=false;
+    $('actForm').hidden=true;$('actFormCard').hidden=true;
   }
-  function openDraft(){$('actForm').hidden=false;$('aOpen').hidden=true;$('actErr').textContent='';$('aName').focus()}
+  function openDraft(){$('actForm').hidden=false;$('actFormCard').hidden=false;$('actErr').textContent='';$('aName').focus()}
   $('aOpen').onclick=function(){
-    var st=cur();if(st&&st.acts.length>=MAXACT){$('actErr').textContent='Достигнат е максимумот од '+MAXACT+' активности. Избриши една за да додадеш нова.';return}
+    var st=cur();if(st&&st.acts.length>=MAXACT){toast('Достигнат е максимумот од '+MAXACT+' активности. Избриши една за да додадеш нова.');return}
     draft={id:null,slots:{}};$('aName').value='';renderPicks();renderSlotRows();openDraft();
   };
   $('aCancel').onclick=function(){resetDraft();$('actErr').textContent=''};
@@ -1058,7 +1103,7 @@ html::after{background:linear-gradient(180deg,rgba(6,10,20,.30) 0,rgba(6,10,20,.
   function slotsText(a){return a.slots.map(function(s){return DSHORT[s.d]+' '+s.from+'–'+s.to}).join(' · ')}
   function renderActs(){
     var st=cur(),ok=st&&st.shift===shift();
-    $('aOpen').disabled=!ok;if(!ok){$('actForm').hidden=true;$('aOpen').hidden=false}
+    $('aOpen').disabled=!ok;if(!ok){$('actForm').hidden=true;$('actFormCard').hidden=true}
     if(!ok){
       $('actsTitle').textContent='Активности';$('actCount').textContent='';$('actErr').textContent='';
       $('weekList').innerHTML='<li class="empty" style="grid-column:auto">Додај ученик за да ги внесеш активностите.</li>';$('actList').innerHTML='';return;
@@ -1077,12 +1122,10 @@ html::after{background:linear-gradient(180deg,rgba(6,10,20,.30) 0,rgba(6,10,20,.
     }
     $('weekList').innerHTML=w;
     $('actList').innerHTML=a.map(function(x){
-      return '<li class="ac'+x.ci+'">'+SHAPE(x.ci)+'<div class="body"><b>'+esc(x.name)+'</b><small>'+slotsText(x)+'</small></div>'+
+      return '<li class="ac'+x.ci+'">'+SHAPE(x.ci)+'<div class="body"><b>'+esc(x.name)+'</b></div>'+
         '<div class="ibs"><button class="iconbtn" type="button" data-edit="'+x.id+'" aria-label="Уреди">'+ICON('edit')+'</button><button class="iconbtn" type="button" data-del="'+x.id+'" aria-label="Избриши">'+ICON('trash')+'</button></div></li>';
     }).join('');
     if(!a.length)$('actList').innerHTML='<li class="empty">Нема внесени активности.</li>';
-    if(a.length>=MAXACT&&draft.id==null)$('actErr').textContent='Достигнат е максимумот од '+MAXACT+' активности.';
-    else if($('actErr').textContent.indexOf('максимумот')>=0)$('actErr').textContent='';
   }
   $('actList').addEventListener('click',function(e){
     var b=e.target.closest('button');if(!b)return;
@@ -1114,12 +1157,54 @@ html::after{background:linear-gradient(180deg,rgba(6,10,20,.30) 0,rgba(6,10,20,.
     state.tab=t;
     $('tab-sched').setAttribute('aria-selected',t==='sched');
     $('tab-acts').setAttribute('aria-selected',t==='acts');
+    $('tab-pack').setAttribute('aria-selected',t==='pack');
+    $('panel-pack').hidden=t!=='pack';
+    if(t==='pack')renderPack();
     $('panel-sched').hidden=t!=='sched';
     $('panel-acts').hidden=t!=='acts';
     if(!skip)save();
   }
   $('tab-sched').onclick=function(){setTab('sched')};
   $('tab-acts').onclick=function(){setTab('acts')};
+  $('tab-pack').onclick=function(){setTab('pack')};
+
+
+  /* ---------- pack tomorrow's bag ---------- */
+  var DLONG=['Понеделник','Вторник','Среда','Четврток','Петок','Сабота','Недела'];
+  function isoDay(x){return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate())}
+  function renderPack(){
+    var now=new Date(),t=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1),dow=(t.getDay()+6)%7;
+    $('packDate').textContent=DLONG[dow]+', '+dd(t);
+    var st=cur(),el=$('packBody');
+    if(!st){el.innerHTML='<p class="empty">Додај ученик за да се подготви ранецот.</p>';return}
+    state.pack=state.pack||{};
+    var today=isoDay(now);Object.keys(state.pack).forEach(function(k){if(k.split('|')[1]<today)delete state.pack[k]});
+    var key=st.id+'|'+isoDay(t),chk=state.pack[key]=state.pack[key]||{};
+    var ps=periods(st.shift),les=[],i;
+    if(dow<=4){for(i=0;i<N;i++){var nm=String((st.sched[dow]||[])[i]||'').trim();if(nm)les.push({k:'L'+i,n:ps[i].n,name:nm,from:ps[i].from,to:ps[i].to})}}
+    var acts=[];st.acts.forEach(function(a){a.slots.forEach(function(sl){if(sl.d===dow)acts.push({k:'A'+a.id,name:a.name,ci:a.ci,from:sl.from,to:sl.to})})});
+    acts.sort(function(a,b){return toMin(a.from)-toMin(b.from)});
+    var total=les.length+acts.length,done=0;
+    les.concat(acts).forEach(function(x){if(chk[x.k])done++});
+    var uniq=[];les.forEach(function(x){if(uniq.indexOf(x.name)<0)uniq.push(x.name)});
+    var h='';
+    h+='<div class="psec"><div class="ptitle">Повторување за утре</div>'+(uniq.length?'<div class="prev">'+uniq.map(function(n){return '<span>'+esc(n)+'</span>'}).join('')+'</div>':'<div class="pfree">'+(dow>4?'Утре е викенд — нема часови.':'Нема внесени часови за утре.')+'</div>')+'</div>';
+    h+='<div class="psec"><div class="ptitle">Во ранецот</div>';
+    h+=les.length?'<ul class="plist">'+les.map(function(x){return '<li><button type="button" class="pk'+(chk[x.k]?' on':'')+'" data-k="'+x.k+'" aria-pressed="'+!!chk[x.k]+'"><span class="box">'+ICON('check')+'</span><span class="pn">'+x.n+'</span><span class="pt">'+esc(x.name)+'</span><span class="tm"><span class="ts">'+fmt(x.from)+'</span><span class="te">'+fmt(x.to)+'</span></span></button></li>'}).join('')+'</ul>':'<div class="pfree">Нема книги за пакување.</div>';
+    h+='</div>';
+    h+='<div class="psec"><div class="ptitle">Активности утре</div>';
+    h+=acts.length?'<ul class="plist">'+acts.map(function(x){return '<li><button type="button" class="pk ac'+x.ci+(chk[x.k]?' on':'')+'" data-k="'+x.k+'" aria-pressed="'+!!chk[x.k]+'"><span class="box">'+ICON('check')+'</span><span class="pn">'+SHAPE(x.ci)+'</span><span class="pt">'+esc(x.name)+'</span><span class="tm"><span class="ts">'+esc(x.from)+'</span><span class="te">'+esc(x.to)+'</span></span></button></li>'}).join('')+'</ul>':'<div class="pfree">Нема активности утре.</div>';
+    h+='</div>';
+    if(total)h+='<div class="pprog"><i style="width:'+Math.round(done/total*100)+'%"></i></div><div class="pcount">'+(done===total?'Сè е спакувано':'Спакувано '+done+' од '+total)+'</div>';
+    el.innerHTML=h;
+  }
+  $('packBody').addEventListener('click',function(e){
+    var b=e.target.closest('.pk');if(!b)return;
+    var st=cur();if(!st)return;
+    var t=new Date(),t1=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1),key=st.id+'|'+isoDay(t1);
+    state.pack=state.pack||{};var c=state.pack[key]=state.pack[key]||{};var k=b.getAttribute('data-k');
+    if(c[k])delete c[k];else c[k]=1;save();renderPack();
+  });
 
   /* ---------- reminders for the parent ---------- */
   function lastLessonEnd(st,dow){
@@ -1195,7 +1280,7 @@ html::after{background:linear-gradient(180deg,rgba(6,10,20,.30) 0,rgba(6,10,20,.
   }
 
   /* ---------- orbiting text around the globe (sticker) ---------- */
-  var G={w:1100,h:1051,cx:541.2,cy:293.5,r:242.4};
+  var G={w:1100,h:1051,cx:541.1,cy:292.7,r:243.7};
   (function(){
     var box=$('sticker'),back=$('orbBack'),front=$('orbFront');
     var bctx=back.getContext('2d'),fctx=front.getContext('2d');
