@@ -1,4 +1,4 @@
-const V = 'ranec-v11';
+const V = 'ranec-v12';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'sticker-v7.webp', 'bg-morning.svg', 'bg-afternoon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -11,9 +11,8 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   const fonts = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
-  if (url.origin !== location.origin && !fonts) return; // weather API always goes to the network
+  if (url.origin !== location.origin && !fonts) return;
   if (req.mode === 'navigate' || /index\.html$/.test(url.pathname)) {
-    // pages: network first so updates show up right away, cache only when offline
     e.respondWith(fetch(req).then(res => { const c = res.clone(); caches.open(V).then(ch => ch.put(req, c)); return res; })
       .catch(() => caches.open(V).then(ch => ch.match(req, { ignoreSearch: true }).then(h => h || ch.match('./') || ch.match('index.html')))));
     return;
@@ -26,7 +25,6 @@ self.addEventListener('fetch', e => {
     return res || (req.mode === 'navigate' ? cache.match('./') : Response.error());
   }));
 });
-// Tapping a reminder opens (or focuses) the app
 self.addEventListener('notificationclick', e => {
   e.notification.close();
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => {
