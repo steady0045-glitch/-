@@ -111,10 +111,9 @@ svg{max-width:100%}
 @media (prefers-reduced-motion:reduce){.clock .t i{animation:none}}
 
 /* ---------- LIVE STATUS ---------- */
-.live{grid-area:l;justify-self:center;width:min(100%,520px);position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;margin-top:6px;padding:14px 16px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);overflow:hidden;--lv:var(--muted)}
+.live{grid-area:l;justify-self:center;width:min(100%,520px);position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;margin-top:4px;padding:6px 4px 8px;background:transparent;border:0;border-radius:0;box-shadow:none;--lv:var(--muted)}
 .live.lesson.sh-morning{--lv:var(--m-strong)}.live.lesson.sh-afternoon{--lv:var(--a-strong)}
 .live.break{--lv:var(--ok)}.live.act{--lv:var(--a-c)}.live.soon{--lv:var(--accent)}
-.live::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--lv)}
 .lv-l{display:flex;flex-direction:column;min-width:0}
 .lv-k{display:inline-flex;align-items:center;gap:8px;font-size:.68rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--lv)}
 .lv-dot{width:8px;height:8px;border-radius:50%;background:var(--lv);position:relative;flex:none}
