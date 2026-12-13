@@ -586,6 +586,10 @@ main{gap:12px}.stack{gap:12px}
 .iconbtn .ci{width:18px!important;height:18px!important}
 .iconbtn{width:40px;height:40px}
 .acts-hint{display:none}
+.sh.ai{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ev .sh.ai{width:15px;height:15px}
+.alist .sh.ai{width:22px;height:22px}
+.pn .sh.ai{width:22px;height:22px}
 </style>
 </head>
 <body>
@@ -783,7 +787,30 @@ main{gap:12px}.stack{gap:12px}
   var LESSON=40,SMALL=5,BIG_M=20,BIG_A=15,N=7,KEY='ucilisten-ranec-v2',MAXACT=4,MAXSTU=8;
   var $=function(id){return document.getElementById(id)};
   var ICON=function(n){return '<svg class="ci"><use href="#c-'+n+'"/></svg>'};
-  var SHAPE=function(i){return '<svg class="sh" aria-hidden="true"><use href="#s'+(i%4)+'"/></svg>'};
+  var AIC=[
+   ['одбојк|odboj|volley','<circle cx="12" cy="12" r="9"/><path d="M4 8.5c4.5 0 8.5 2.5 9.5 7M12 3c.5 4 3 7 8 8M7.5 19.8c1-4 4.5-6.5 9-6.8"/>'],
+   ['фудбал|futbal|football|soccer','<circle cx="12" cy="12" r="9"/><path d="M12 8.2l3 2.2-1.1 3.5h-3.8L9 10.4zM12 8.2V3.2M15 10.4l4.6-1.5M13.9 13.9l2.8 4M10.1 13.9l-2.8 4M9 10.4L4.4 8.9"/>'],
+   ['кошарк|kosark|basket','<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6c3 3 3 9.8 0 12.8M18.4 5.6c-3 3-3 9.8 0 12.8"/>'],
+   ['ракомет|rakomet|handball','<circle cx="12" cy="12" r="9"/><path d="M3.5 10c5 1 9 1 17 0M7 18.5c2-2 3-4 3-6.5M17 18.5c-2-2-3-4-3-6.5"/>'],
+   ['тенис|tenis|tennis|бадминтон|пинг','<circle cx="12" cy="12" r="9"/><path d="M5.3 5.3c3.5 3 3.5 10.4 0 13.4M18.7 5.3c-3.5 3-3.5 10.4 0 13.4"/>'],
+   ['бокс|box|kick|кик','<path d="M7 12V8.5A5.5 5.5 0 0112.5 3h1A5.5 5.5 0 0119 8.5V12a5 5 0 01-5 5h-1v3.5H8.5V16A4.5 4.5 0 017 12z"/><path d="M8.5 18.5h5M7 12h4"/>'],
+   ['карат|karat|џуд|dzud|judo|теквондо|taekwondo|борењ|самоодбран','<circle cx="10" cy="4.5" r="2"/><path d="M10 7v6M10 9l-5 2M10 9l6 -1.5M10 13l-3.5 6.5M10 13l6.5 1.5 3 -3"/>'],
+   ['пливањ|plivan|swim|базен|вaterpolo|водно','<circle cx="16.5" cy="6.5" r="1.8"/><path d="M5 12.5l5.5-3 3.5 2.5 3-2.5M3 17c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0M3 21c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0"/>'],
+   ['танц|danc|балет|baleт|balet|фолклор|оро','<circle cx="12" cy="4.5" r="2"/><path d="M12 7v7M12 9.5L7 6.5M12 9.5l5-3M12 14l-3.5 6.5M12 14l3.5 6.5"/>'],
+   ['пијано|piano|гитар|guitar|музи|music|пеењ|хор|chor|choir|флејт|виолин|харфа|тапан','<path d="M9 17.5V5.5l10-2v12"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/>'],
+   ['цртањ|слик|ликовн|art|draw|paint|керамик','<path d="M12 3a9 9 0 100 18c1.5 0 2-1 1.5-2.2-.6-1.4.2-2.8 1.8-2.8H18a3 3 0 003-3A9 9 0 0012 3z"/><circle cx="7.5" cy="11.5" r=".9"/><circle cx="10" cy="7.5" r=".9"/><circle cx="14.5" cy="7.5" r=".9"/>'],
+   ['англиск|german|герман|француск|италијан|јазик|english|spanish|шпански|руск|турск|јазичн|language','<path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M9.5 13l2.5-6 2.5 6M10.4 11h3.2"/>'],
+   ['математик|math|алгебр|геометр','<path d="M4 7h6M7 4v6M14 7h6M4 17h6M14 15l5 5M19 15l-5 5"/>'],
+   ['шах|chess','<circle cx="12" cy="7" r="3"/><path d="M9 21h6M10.2 10.2c0 4-2.2 5-2.2 10.8h8c0-5.8-2.2-6.8-2.2-10.8M8.5 21h7"/>'],
+   ['програм|информатик|код|code|роботик|компјутер|robot','<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"/>'],
+   ['гимнастик|јога|yoga|акробат|gym|фитнес|тренинг|вежб','<circle cx="12" cy="4.5" r="2"/><path d="M12 7v7M4.5 8l7.5 2.5L19.5 8M12 14l-4 7M12 14l4 7"/>'],
+   ['атлетик|трчањ|trcan|run|џогинг|кросс','<circle cx="14.5" cy="4.5" r="2"/><path d="M13 8l-2.5 4.5 3.2 2.5-1 5.5M10.5 12.5l-4.5 1M13 8l4 3.5M13.8 15.5l4 1.5"/>'],
+   ['велосипед|бицикл|bike|cycl|велос','<circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h5l3 7M10 9l3 7M8.5 6h3"/>'],
+   ['скиј|ski|сноуборд','<path d="M3 20l18-5M6 8l3 7M13 6l3 8.5"/><circle cx="7" cy="4.5" r="1.7"/>'],
+   ['театар|драм|theat|drama|глум','<path d="M4 5h9v7a4.5 4.5 0 01-9 0zM7 9h.01M10 9h.01M6.5 12.5c1 1 2.5 1 3.5 0M11 12h9v3.5a4.5 4.5 0 01-9 0z"/>'],
+  ];
+  function actKey(n){n=(n||'').toLowerCase();for(var i=0;i<AIC.length;i++){if(new RegExp(AIC[i][0]).test(n))return i}return -1}
+  var SHAPE=function(i,name){var k=name?actKey(name):-1;if(k>=0)return '<svg class="sh ai" viewBox="0 0 24 24" aria-hidden="true">'+AIC[k][1]+'</svg>';return '<svg class="sh" aria-hidden="true"><use href="#s'+(i%4)+'"/></svg>'};
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function pad(n){return n<10?'0'+n:''+n}
   function fmt(min){return pad(Math.floor(min/60)%24)+':'+pad(min%60)}
@@ -1182,12 +1209,12 @@ main{gap:12px}.stack{gap:12px}
       var evs=[];a.forEach(function(x){x.slots.forEach(function(s){if(s.d===d)evs.push({a:x,s:s})})});
       evs.sort(function(x,y){return toMin(x.s.from)-toMin(y.s.from)});
       w+='<li class="dc'+d+(isToday(dt)?' today':'')+'"><span class="wd"><b>'+DSHORT[d]+'</b><small>'+dd(dt)+'</small></span><div class="wl">'+
-        (evs.length?evs.map(function(x){return '<div class="ev ac'+x.a.ci+'">'+SHAPE(x.a.ci)+'<b>'+esc(x.a.name)+'</b><span>'+esc(x.s.from)+'–'+esc(x.s.to)+'</span></div>'}).join(''):'<span class="free">Слободен ден</span>')+
+        (evs.length?evs.map(function(x){return '<div class="ev ac'+x.a.ci+'">'+SHAPE(x.a.ci,x.a.name)+'<b>'+esc(x.a.name)+'</b><span>'+esc(x.s.from)+'–'+esc(x.s.to)+'</span></div>'}).join(''):'<span class="free">Слободен ден</span>')+
         '</div></li>';
     }
     $('weekList').innerHTML=w;
     $('actList').innerHTML=a.map(function(x){
-      return '<li class="ac'+x.ci+'">'+SHAPE(x.ci)+'<div class="body"><b>'+esc(x.name)+'</b></div>'+
+      return '<li class="ac'+x.ci+'">'+SHAPE(x.ci,x.name)+'<div class="body"><b>'+esc(x.name)+'</b></div>'+
         '<div class="ibs"><button class="iconbtn" type="button" data-edit="'+x.id+'" aria-label="Уреди">'+ICON('edit')+'</button><button class="iconbtn" type="button" data-del="'+x.id+'" aria-label="Избриши">'+ICON('trash')+'</button></div></li>';
     }).join('');
     if(!a.length)$('actList').innerHTML='<li class="empty">Нема внесени активности.</li>';
@@ -1232,19 +1259,26 @@ main{gap:12px}.stack{gap:12px}
   $('tab-sched').onclick=function(){setTab('sched')};
   $('tab-acts').onclick=function(){setTab('acts')};
   $('tab-pack').onclick=function(){setTab('pack')};
-  /* ---------- swipe between tabs ---------- */
+  /* ---------- swipe: top area switches shift, rest switches bottom tabs ---------- */
   (function(){
-    var order=['sched','acts','pack'],sx=0,sy=0,st=0,ok=false;
+    var order=['sched','acts','pack'],sx=0,sy=0,st=0,ok=false,zone='';
     document.addEventListener('touchstart',function(e){
       var t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();
       ok=e.touches.length===1&&!e.target.closest('.book,.pages,input,textarea,select,.modal,[role="dialog"],.tablebox');
+      var nav=document.querySelector('.tabs.inline'),r=nav&&nav.getBoundingClientRect();
+      zone=(r&&t.clientY<r.bottom+8)?'shift':'tabs';
     },{passive:true});
     document.addEventListener('touchend',function(e){
       if(!ok)return;ok=false;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
       if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*0.5||Date.now()-st>700)return;
+      if(zone==='shift'){
+        var want=dx<0?'afternoon':'morning',b=document.querySelector('.tabs.inline .tab[data-shift="'+want+'"]');
+        if(b&&b.getAttribute('aria-selected')!=='true')b.click();
+        return;
+      }
       var i=order.indexOf(state.tab),n=i+(dx<0?1:-1);
       if(n<0||n>=order.length)return;
-      setTab(order[n]);window.scrollTo({top:Math.min(window.scrollY,0),behavior:'smooth'});
+      var y=window.scrollY;setTab(order[n]);window.scrollTo(0,y);
     },{passive:true});
   })();
 
@@ -1274,7 +1308,7 @@ main{gap:12px}.stack{gap:12px}
     h+=les.length?'<ul class="plist">'+les.map(function(x){return '<li><button type="button" class="pk'+(chk[x.k]?' on':'')+'" data-k="'+x.k+'" aria-pressed="'+!!chk[x.k]+'"><span class="box">'+ICON('check')+'</span><span class="pn">'+x.n+'</span><span class="pt">'+esc(x.name)+'</span><span class="tm"><span class="ts">'+fmt(x.from)+'</span><span class="te">'+fmt(x.to)+'</span></span></button></li>'}).join('')+'</ul>':'<div class="pfree">Нема книги за пакување.</div>';
     h+='</div>';
     h+='<div class="psec"><div class="ptitle">Активности утре</div>';
-    h+=acts.length?'<ul class="plist">'+acts.map(function(x){return '<li><button type="button" class="pk ac'+x.ci+(chk[x.k]?' on':'')+'" data-k="'+x.k+'" aria-pressed="'+!!chk[x.k]+'"><span class="box">'+ICON('check')+'</span><span class="pn">'+SHAPE(x.ci)+'</span><span class="pt">'+esc(x.name)+'</span><span class="tm"><span class="ts">'+esc(x.from)+'</span><span class="te">'+esc(x.to)+'</span></span></button></li>'}).join('')+'</ul>':'<div class="pfree">Нема активности утре.</div>';
+    h+=acts.length?'<ul class="plist">'+acts.map(function(x){return '<li><button type="button" class="pk ac'+x.ci+(chk[x.k]?' on':'')+'" data-k="'+x.k+'" aria-pressed="'+!!chk[x.k]+'"><span class="box">'+ICON('check')+'</span><span class="pn">'+SHAPE(x.ci,x.name)+'</span><span class="pt">'+esc(x.name)+'</span><span class="tm"><span class="ts">'+esc(x.from)+'</span><span class="te">'+esc(x.to)+'</span></span></button></li>'}).join('')+'</ul>':'<div class="pfree">Нема активности утре.</div>';
     h+='</div>';
     if(total)h+='<div class="pprog"><i style="width:'+Math.round(done/total*100)+'%"></i></div><div class="pcount">'+(done===total?'Сè е спакувано':'Спакувано '+done+' од '+total)+'</div>';
     el.innerHTML=h;
