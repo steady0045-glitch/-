@@ -590,6 +590,33 @@ main{gap:12px}.stack{gap:12px}
 .ev .sh.ai{width:15px;height:15px}
 .alist .sh.ai{width:22px;height:22px}
 .pn .sh.ai{width:22px;height:22px}
+
+/* ===== v22: menu + code login ===== */
+.menu-btn{position:absolute;top:8px;left:8px;z-index:6;width:44px;height:44px;display:grid;place-items:center;background:transparent;border:0;border-radius:12px;color:#e8f0ff;cursor:pointer}
+.menu-btn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.top .weather{margin-left:40px}
+.auth-scrim{position:fixed;inset:0;z-index:90;background:rgba(3,6,14,.6)}
+.auth{position:fixed;top:0;bottom:0;left:0;z-index:100;width:min(86vw,340px);transform:translateX(-102%);transition:transform .25s ease;background:rgba(8,13,26,.96);border-right:1px solid rgba(120,160,255,.25);padding:calc(18px + var(--safe-t,0px)) 18px 18px;overflow:auto}
+.auth.open{transform:none}
+.auth-head{display:flex;align-items:center;justify-content:space-between}
+.auth h2{margin:0;font-size:1.15rem}
+.auth-x{width:44px;height:44px;background:none;border:0;color:var(--muted);display:grid;place-items:center}
+.auth-x svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.auth-sub{color:var(--muted);font-size:.85rem;margin:6px 0 14px}
+.auth form{display:grid;gap:10px}
+.auth input{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(120,160,255,.3);border-radius:12px;color:#e8f0ff;padding:13px;font:700 1.2rem ui-monospace,monospace;letter-spacing:.14em;text-align:center;text-transform:uppercase}
+.auth-go{min-height:46px;background:transparent;border:1.5px solid #28e0ff;color:#28e0ff;border-radius:12px;font:inherit;font-weight:700}
+.auth-go[disabled]{opacity:.5}
+.auth-msg{min-height:1.3em;margin:10px 0 0;font-size:.85rem;color:var(--muted)}
+.auth-msg.bad{color:#ff6b95}.auth-msg.ok{color:#38f2a0}
+.auth-who{margin-top:14px;padding-top:14px;border-top:1px solid rgba(120,160,255,.2);display:grid;gap:4px}
+.auth-who small{color:var(--muted)}
+.auth-out{justify-self:start;margin-top:8px;min-height:40px;background:none;border:1.5px solid rgba(255,92,138,.6);color:#ff6b95;border-radius:12px;padding:0 14px;font:inherit;font-weight:700}
+/* locked: login only */
+body.locked main,body.locked .tabs,body.locked header.top .weather,body.locked header.top .clock,body.locked #sticker{visibility:hidden}
+body.locked .menu-btn,body.locked .auth-x{display:none}
+body.locked .auth-scrim{display:block;background:rgba(3,6,14,.92)}
+body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);border:1px solid rgba(120,160,255,.3);border-radius:20px}
 </style>
 </head>
 <body>
@@ -631,6 +658,7 @@ main{gap:12px}.stack{gap:12px}
 </svg>
 
 <header class="top">
+  <button type="button" class="menu-btn" id="menuBtn" aria-label="Мени" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <svg class="deco" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <circle cx="26" cy="38" r="48" fill="#ffd166" opacity=".4"/>
     <circle cx="378" cy="92" r="30" fill="#ffffff" opacity=".3"/>
@@ -777,6 +805,20 @@ main{gap:12px}.stack{gap:12px}
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+
+<div class="auth-scrim" id="authScrim" hidden></div>
+<aside class="auth" id="auth" aria-label="Најава" aria-hidden="true">
+  <div class="auth-in">
+    <div class="auth-head"><h2>Најава</h2><button type="button" class="auth-x" id="authX" aria-label="Затвори"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p class="auth-sub" id="authSub">Внеси го кодот што си го добил.</p>
+    <form id="authForm" autocomplete="off">
+      <input id="codeIn" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="9" placeholder="XXXX-XXXX" aria-label="Код за најава">
+      <button type="submit" class="auth-go" id="codeGo">Најави се</button>
+    </form>
+    <p class="auth-msg" id="authMsg" role="status"></p>
+    <div class="auth-who" id="authWho" hidden><b id="whoName"></b><small id="whoExp"></small><button type="button" class="auth-out" id="authOut">Одјави се</button></div>
+  </div>
+</aside>
 <script>
 (function(){
   var DAYS=['Понеделник','Вторник','Среда','Четврток','Петок'];
@@ -1590,6 +1632,56 @@ main{gap:12px}.stack{gap:12px}
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
 }
+</script>
+<script>
+/* ---------- code login ---------- */
+(function(){
+  var KEY='ranec-auth-v1',GRACE=7*864e5,$=function(i){return document.getElementById(i)};
+  function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}}
+  var A=load();if(!A.dev){A.dev=(window.crypto&&crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());save()}
+  var auth=$('auth'),scrim=$('authScrim'),msg=$('authMsg');
+  function valid(){return A.code&&A.ok&&Date.now()-A.ok<GRACE}
+  function say(t,c){msg.textContent=t||'';msg.className='auth-msg'+(c?' '+c:'')}
+  function open(v){auth.classList.toggle('open',v);auth.setAttribute('aria-hidden',!v);scrim.hidden=!v;$('menuBtn').setAttribute('aria-expanded',v);if(v&&!A.on)say('Најавата сè уште не е вклучена на серверот.')}
+  function lock(v,t){document.body.classList.toggle('locked',v);if(v){auth.classList.add('open');auth.setAttribute('aria-hidden','false');scrim.hidden=false;if(t)say(t,'bad')}else if(!auth.dataset.menu){auth.classList.remove('open');auth.setAttribute('aria-hidden','true');scrim.hidden=true}view()}
+  function view(){
+    var who=$('authWho'),on=A.on&&valid();who.hidden=!on;$('authForm').hidden=!A.on||!!on;
+    $('authSub').textContent=on?'Најавен си.':(A.on?'Внеси го кодот што си го добил.':'Најавата не е вклучена.');
+    if(on){$('whoName').textContent=A.name||'Корисник';$('whoExp').textContent=A.exp?'Важи до '+new Date(A.exp).toLocaleDateString('mk-MK'):'Без рок на важност'}
+  }
+  function post(code){return fetch('/api/redeem',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:code,device:A.dev})}).then(function(r){return r.json().then(function(j){return {s:r.status,j:j}})})}
+  var ERR={invalid:'Кодот не е точен или е онемогучен.',expired:'Кодот истече.',devices:'Кодот е веќе искористен на друг уред.'};
+  function enter(code,silent){
+    return post(code).then(function(r){
+      if(r.j&&r.j.ok){A.code=code;A.name=r.j.name;A.exp=r.j.expires;A.ok=Date.now();save();lock(false);if(!silent){say('Успешна најава.','ok')}view();return true}
+      if(r.s===503){return false}
+      A.code='';A.ok=0;save();lock(A.on,ERR[r.j&&r.j.error]||'Кодот не е прифатен.');return false;
+    }).catch(function(){ // offline: trust the last successful check for a week
+      if(valid()){lock(false)}else if(A.on){lock(true,'Нема врска. Поврзи се за да се најавиш.')}return false});
+  }
+  function init(){
+    fetch('/api/status',{cache:'no-store'}).then(function(r){return r.ok?r.json():{enabled:false}}).then(function(st){
+      A.on=!!st.enabled;save();
+      if(!A.on){lock(false);return}
+      if(A.code)enter(A.code,true);else lock(true)
+    }).catch(function(){ if(A.on&&!valid())lock(true) ;view()});
+  }
+  if(A.on&&!valid())document.body.classList.add('locked'),auth.classList.add('open'),scrim.hidden=false;
+  $('menuBtn').addEventListener('click',function(){auth.dataset.menu='1';open(true);view()});
+  $('authX').addEventListener('click',function(){delete auth.dataset.menu;open(false)});
+  scrim.addEventListener('click',function(){if(!document.body.classList.contains('locked')){delete auth.dataset.menu;open(false)}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.body.classList.contains('locked')){delete auth.dataset.menu;open(false)}});
+  $('codeIn').addEventListener('input',function(){var v=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);this.value=v.length>4?v.slice(0,4)+'-'+v.slice(4):v});
+  $('authForm').addEventListener('submit',function(e){
+    e.preventDefault();var c=$('codeIn').value;if(c.length!==9){say('Внеси ги сите 8 знаци.','bad');return}
+    var b=$('codeGo');b.disabled=true;say('Проверка…');
+    enter(c,false).then(function(ok){b.disabled=false;if(ok){$('codeIn').value='';setTimeout(function(){delete auth.dataset.menu;open(false)},900)}else if(!msg.classList.contains('bad')){say('Серверот не е достапен.','bad')}})
+  });
+  $('authOut').addEventListener('click',function(){A.code='';A.ok=0;A.name='';save();say('');lock(A.on)});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&A.on&&A.code)enter(A.code,true)});
+  view();init();
+})();
 </script>
 </body>
 </html>
