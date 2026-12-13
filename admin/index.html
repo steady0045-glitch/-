@@ -20,16 +20,17 @@ button.s{border-color:var(--line);color:var(--mu);padding:6px 10px;font-size:.8r
 <div class="card"><h2>Нов код</h2>
 <div class="row"><label>Име на корисникот<input id="nm" placeholder="пр. Тетка Ана"></label>
 <label>Важност (денови, 0 = без рок)<input id="days" type="number" min="0" value="365"></label>
-<label>Уреди<input id="dev" type="number" min="1" max="10" value="1"></label>
+<label>Уреди<input id="dev" type="number" min="1" max="10" value="3"></label>
 <label>Колку кодови<input id="cnt" type="number" min="1" max="50" value="1"></label></div>
 <button id="mk">Создај код</button><div id="fresh"></div></div>
 <div class="card"><h2>Сите кодови <button class="s" id="rl">Освежи</button></h2><div id="list"></div></div>
 <script>
+var API='https://ranec-api.steady0045-5ca.workers.dev';
 var $=function(i){return document.getElementById(i)},K=$('key');
 try{K.value=sessionStorage.getItem('adm')||''}catch(e){}
 function say(t,bad){$('msg').textContent=t;$('msg').style.color=bad?'var(--bad)':'var(--mu)'}
 function api(b){try{sessionStorage.setItem('adm',K.value)}catch(e){}
- return fetch('/api/admin',{method:'POST',headers:{'content-type':'application/json','x-admin-key':K.value},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||r.status);return j})})}
+ return fetch(API+'/api/admin',{method:'POST',headers:{'content-type':'application/json','x-admin-key':K.value},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||r.status);return j})})}
 function fmt(t){return t?new Date(t).toLocaleDateString('mk-MK'):'без рок'}
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function share(c){return 'Код за „Училишен Ранец“: '+c.code+(c.name?' ('+c.name+')':'')}
@@ -44,7 +45,7 @@ function row(c){var d=document.createElement('div');d.className='item'+(c.revoke
  b(c.revoked?'Врати':'Онемогући',function(){api({action:c.revoked?'restore':'revoke',code:c.code}).then(load)},'bad');
  b('Избриши',function(){if(confirm('Да се избрише '+c.code+'?'))api({action:'delete',code:c.code}).then(load)},'bad');
  return d}
-function load(){say('…');api({action:'list'}).then(function(j){say(j.codes.length+' кодови.');var l=$('list');l.innerHTML='';j.codes.forEach(function(c){l.appendChild(row(c))})}).catch(function(e){say(e.message==='auth'?'Погрешен клуч.':e.message==='off'?'Серверот не е поставен (KV/ADMIN_KEY).':'Грешка: '+e.message,1)})}
+function load(){say('…');api({action:'list'}).then(function(j){say(j.codes.length+' кодови.');var l=$('list');l.innerHTML='';j.codes.forEach(function(c){l.appendChild(row(c))})}).catch(function(e){say(e.message==='auth'?'Погрешен клуч.':e.message==='off'?'Серверот не е поставен (D1/ADMIN_KEY).':'Грешка: '+e.message,1)})}
 $('rl').onclick=load;
 $('mk').onclick=function(){api({action:'create',name:$('nm').value,days:$('days').value,devices:$('dev').value,count:$('cnt').value}).then(function(j){var f=$('fresh');f.innerHTML='';j.codes.forEach(function(c){f.appendChild(row(c))});load()}).catch(function(e){say(e.message==='auth'?'Погрешен клуч.':'Грешка: '+e.message,1)})};
 if(K.value)load();
