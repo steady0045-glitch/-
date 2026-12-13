@@ -1,5 +1,5 @@
-const V = 'ranec-v15';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'sticker-v14.webp', 'globe-tex-v14.webp', 'globe-mask-v14.png', 'bg-morning.svg', 'bg-afternoon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon.svg'];
+const V = 'ranec-v17';
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'sticker-v16.webp', 'globe-tex-v16.webp', 'globe-mask-v16.png', 'bg-morning.svg', 'bg-afternoon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });

@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="preload" as="image" href="sticker-v13.webp">
+<link rel="preload" as="image" href="sticker-v16.webp">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500&display=swap&subset=cyrillic">
 <style>
 /* Layout: mint header (weather | sticker with orbiting text | clock) -> full-width shift tabs -> cards -> floating bottom nav. Icons are flat geometric shapes. */
@@ -72,7 +72,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .clock .t i{font-style:normal;color:var(--glow);animation:blink 1s steps(2,start) infinite}
 .clock .d{font-size:.72rem;color:var(--muted);font-weight:600;margin-top:2px}
 @keyframes blink{to{opacity:.25}}
-.sticker{grid-area:s;justify-self:center;position:relative;width:min(100%,400px);aspect-ratio:1200/862}
+.sticker{grid-area:s;justify-self:center;position:relative;width:min(100%,400px);aspect-ratio:1200/828}
 .sticker .stk{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block;filter:drop-shadow(0 10px 12px rgba(11,70,80,.30))}
 .sticker .orb{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #orbBack{z-index:0}#orbFront{z-index:2}
@@ -537,8 +537,42 @@ thead th.today:not(.corner){box-shadow:inset 0 0 0 1.5px var(--c-strong),0 0 16p
 .week .wd{box-shadow:inset 0 0 0 1.5px var(--c-strong)}
 .week li.today .wd{box-shadow:inset 0 0 0 1.5px var(--c-strong),0 0 16px var(--c-strong)}
 .sticker #orbBack{z-index:0}
-.sticker .gl{position:absolute;z-index:2;left:5.2741%;top:5.7234%;width:48.5050%;height:67.5243%;pointer-events:none}
+.sticker .gl{position:absolute;z-index:2;left:36.1111%;top:6.6425%;width:36.6667%;height:53.1401%;pointer-events:none}
 .sticker #orbFront{z-index:3}
+
+/* ===== v16: calmer, tidier ===== */
+:root{--muted:#a3b5cf}
+.card,.weekbar{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.card{background:rgba(8,13,26,.66)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+.btn-add{width:44px;height:44px}
+/* softer glows */
+.tabs:not(.inline){box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#tab-sched[aria-selected="true"],#tab-acts[aria-selected="true"],#tab-pack[aria-selected="true"],.tabs.inline .tab[aria-selected="true"]{box-shadow:inset 0 0 0 1px currentColor}
+.tabs.inline .tab[data-shift="morning"][aria-selected="true"]{box-shadow:inset 0 0 0 1px rgba(255,178,61,.6)}
+.tabs.inline .tab[data-shift="afternoon"][aria-selected="true"]{box-shadow:inset 0 0 0 1px rgba(123,139,255,.65)}
+.primary,.pedit,.pc .go{box-shadow:inset 0 0 0 1.5px currentColor!important}
+.alerts{box-shadow:none;border-color:rgba(160,140,255,.4)}
+.clock .t,.w-temp{text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.clock .d,.w-line{text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.card-head h2{font-size:1rem}
+main{gap:12px}.stack{gap:12px}
+/* alerts compact */
+.al-list .more{list-style:none;text-align:center}
+.al-list .more button{background:none;border:0;color:var(--muted);font-weight:700;font-size:.82rem;padding:8px 12px}
+/* day chips for narrow screens */
+.daychips{display:none}
+@media (max-width:719px){
+  .daychips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 10px}
+  .dchip{display:grid;gap:1px;justify-items:center;padding:7px 0;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--c-strong) 35%,transparent);background:transparent;color:color-mix(in srgb,var(--c-strong) 70%,#9fb2cc);font:inherit}
+  .dchip b{font-size:.82rem}.dchip small{font-size:.68rem;opacity:.85}
+  .dchip[aria-selected="true"]{border-color:var(--c-strong);color:var(--c-strong);background:color-mix(in srgb,var(--c-strong) 14%,transparent)}
+  .dchip.today b::after{content:"•";margin-left:3px}
+  table#grid{min-width:0}
+  #grid thead{display:none}
+  #grid td[class^="dc"]:not(.sel),#grid th[class^="dc"]:not(.sel){display:none}
+  td input{height:46px;font-size:.95rem}
+}
 </style>
 </head>
 <body>
@@ -596,9 +630,9 @@ thead th.today:not(.corner){box-shadow:inset 0 0 0 1.5px var(--c-strong),0 0 16p
         <div class="w-line"><span id="wDesc">Се вчитува…</span><br><span id="wTom">&nbsp;</span></div>
       </div>
     </div>
-    <div class="sticker" id="sticker" role="img" aria-label="Две деца гледаат светечки глобус што се врти. Околу глобусот орбитира текстот: Обликувај ја својата иднина">
+    <div class="sticker" id="sticker" role="img" aria-label="Две деца држат светечки глобус што се врти. Околу глобусот орбитира текстот: Обликувај ја својата иднина">
       <canvas class="orb" id="orbBack" aria-hidden="true"></canvas>
-      <img class="stk" id="stkImg" src="sticker-v14.webp" width="1200" height="862" alt="" decoding="async">
+      <img class="stk" id="stkImg" src="sticker-v16.webp" width="1200" height="828" alt="" decoding="async">
       <canvas class="gl" id="globeCv" width="400" height="400" aria-hidden="true"></canvas>
       <canvas class="orb" id="orbFront" aria-hidden="true"></canvas>
     </div>
@@ -667,6 +701,7 @@ thead th.today:not(.corner){box-shadow:inset 0 0 0 1.5px var(--c-strong),0 0 16p
       <div class="wk"><b class="wkLabel"></b><small class="wkSub"></small></div>
       <button type="button" class="nb wkNext" aria-label="Следна недела"><svg class="ci"><use href="#c-next"/></svg></button>
     </div>
+    <div class="daychips" id="dayChips" role="tablist" aria-label="Ден"></div>
     <div class="tablebox"><table id="grid"></table></div>
     <div class="info"><button type="button" class="ib" aria-expanded="false"><svg class="ci"><use href="#c-info"/></svg><span>Како работи</span></button><p class="itext" hidden><span id="rulesText"></span><br>Допри поле и впиши предмет. Промените се чуваат автоматски.</p></div>
   </section>
@@ -863,7 +898,7 @@ thead th.today:not(.corner){box-shadow:inset 0 0 0 1.5px var(--c-strong),0 0 16p
       '<div class="prof">'+photo+'<div class="pinfo"><div class="pname" data-name="'+i+'" title="Двоен допир за повик">'+esc(s.name)+'</div>'+
         (s.school?'<div class="pl">'+LI.school+'<span>'+esc(s.school)+'</span></div>':'')+
         (s.grade?'<div class="pl">'+LI.cls+'<span>Одделение '+esc(s.grade)+'</span></div>':'')+
-        '<div class="pl">'+LI.clock+'<span>'+(sh==='afternoon'?'Попладневна':'Утринска')+' смена · '+span(sh)+'</span></div>'+
+        '<div class="pl">'+LI.clock+'<span>'+(sh==='afternoon'?'Попладневна':'Утринска')+' · '+span(sh).replace(/ /g,'')+'</span></div>'+
       '</div></div>'+
       '<div class="pcontacts">'+row('s','Ученик',s.phone,phone,'phone')+row('p','Родител',s.parent,par,'parent')+'</div></article>';
   }
@@ -1021,19 +1056,26 @@ thead th.today:not(.corner){box-shadow:inset 0 0 0 1.5px var(--c-strong),0 0 16p
   document.querySelectorAll('.wkNext').forEach(function(e){e.onclick=function(){weekOffset++;renderAll()}});
 
   /* ---------- timetable ---------- */
+  var selDay=(function(){var d=(new Date().getDay()+6)%7;return d>4?0:d})();
+  function renderChips(){
+    var h='';
+    for(var d=0;d<5;d++){var dt=dayDate(d);h+='<button type="button" class="dchip dc'+d+(isToday(dt)?' today':'')+'" role="tab" aria-selected="'+(d===selDay)+'" data-d="'+d+'"><b>'+DSHORT[d]+'</b><small>'+dd(dt)+'</small></button>'}
+    $('dayChips').innerHTML=h;
+  }
+  $('dayChips').addEventListener('click',function(e){var b=e.target.closest('.dchip');if(!b)return;selDay=+b.getAttribute('data-d');renderGrid()});
   function renderGrid(){
-    var ps=periods(),student=cur(),h='';
+    var ps=periods(),student=cur(),h='';renderChips();
     var tb=$('grid');tb.setAttribute('data-shift',shift());
     if(!student||student.shift!==shift()){
       tb.innerHTML='<tbody><tr><td colspan="6" class="empty">'+(state.students.length?'Избери ученик од листата за да го видиш неговиот распоред.':'Додај го првиот ученик со зеленото копче + за да почнеш.')+'</td></tr></tbody>';return;
     }
     var s=student.sched;
     h='<thead><tr><th class="corner">Час</th>';
-    for(var d=0;d<5;d++){var dt=dayDate(d);h+='<th class="dc'+d+(isToday(dt)?' today':'')+'" data-d="'+d+'"><span class="dn">'+DAYS[d]+'</span><span class="dd">'+dd(dt)+'</span></th>'}
+    for(var d=0;d<5;d++){var dt=dayDate(d);h+='<th class="dc'+d+(d===selDay?' sel':'')+(isToday(dt)?' today':'')+'" data-d="'+d+'"><span class="dn">'+DAYS[d]+'</span><span class="dd">'+dd(dt)+'</span></th>'}
     h+='</tr></thead><tbody>';
     ps.forEach(function(p,i){
       h+='<tr data-p="'+i+'"><th class="slot" scope="row"><div class="slotcell"><span class="nn">'+p.n+'</span><span class="tm"><span class="ts">'+fmt(p.from)+'</span><span class="te">'+fmt(p.to)+'</span></span></div></th>';
-      for(var d=0;d<5;d++)h+='<td class="dc'+d+'"><input data-d="'+d+'" data-p="'+i+'" maxlength="30" placeholder="+" aria-label="'+DAYS[d]+' '+dd(dayDate(d))+', '+p.n+'. час" value="'+esc(s[d][i]||'')+'"></td>';
+      for(var d=0;d<5;d++)h+='<td class="dc'+d+(d===selDay?' sel':'')+'"><input data-d="'+d+'" data-p="'+i+'" maxlength="30" placeholder="+" aria-label="'+DAYS[d]+' '+dd(dayDate(d))+', '+p.n+'. час" value="'+esc(s[d][i]||'')+'"></td>';
       h+='</tr>';
     });
     tb.innerHTML=h+'</tbody>';
@@ -1043,7 +1085,7 @@ thead th.today:not(.corner){box-shadow:inset 0 0 0 1.5px var(--c-strong),0 0 16p
     var now=new Date(),dow=(now.getDay()+6)%7,mins=now.getHours()*60+now.getMinutes(),ps=periods();
     document.querySelectorAll('#grid tr[data-p]').forEach(function(tr){
       var p=ps[+tr.getAttribute('data-p')];
-      tr.classList.toggle('nowrow',weekOffset===0&&dow<5&&mins>=p.from&&mins<p.to);
+      tr.classList.toggle('nowrow',weekOffset===0&&dow<5&&mins>=p.from&&mins<p.to&&(window.innerWidth>=720||selDay===dow));
     });
   }
   $('grid').addEventListener('input',function(e){
@@ -1257,21 +1299,24 @@ thead th.today:not(.corner){box-shadow:inset 0 0 0 1.5px var(--c-strong),0 0 16p
     if(added||silent)save();
     return added;
   }
+  var alertsOpen=false;
   function renderAlerts(){
     var al=state.alerts;
     $('alerts').hidden=!al.length;
     $('alertCount').textContent=al.length;
-    $('alertList').innerHTML=al.map(function(a,i){
+    var lim=(!alertsOpen&&al.length>1)?1:al.length;
+    $('alertList').innerHTML=al.slice(0,lim).map(function(a,i){
       var s=byId(a.sid);
       return '<li class="al"><span class="ai">'+ICON(a.kind==='act'?'act':'cal')+'</span><div><b>'+esc(a.text)+'</b><small>'+
         (a.opened?'Viber е отворен. Притисни ✓ кога ќе испратиш.':'Родител: '+esc(s?s.parent:''))+'</small></div>'+
         '<div class="aa"><button type="button" data-a="viber" data-i="'+i+'">'+ICON('chat')+'Viber</button>'+
         '<button type="button" class="alt" data-a="text" data-i="'+i+'">Со текст</button>'+
         '<button type="button" class="ok" data-a="done" data-i="'+i+'" aria-label="Готово">'+ICON('check')+'Готово</button></div></li>';
-    }).join('');
+    }).join('')+(al.length>1?'<li class="more"><button type="button" data-a="more">'+(alertsOpen?'Покажи помалку':'Уште '+(al.length-1)+' известувања')+'</button></li>':'');
   }
   $('alertList').addEventListener('click',function(e){
     var b=e.target.closest('button[data-a]');if(!b)return;
+    if(b.getAttribute('data-a')==='more'){alertsOpen=!alertsOpen;renderAlerts();return}
     var i=+b.getAttribute('data-i'),a=state.alerts[i];if(!a)return;
     var s=byId(a.sid),act=b.getAttribute('data-a');
     if(act==='done'){state.done[a.key]=1;state.alerts.splice(i,1);save();renderAlerts();return}
@@ -1290,6 +1335,11 @@ thead th.today:not(.corner){box-shadow:inset 0 0 0 1.5px var(--c-strong),0 0 16p
   }
 
 
+  /* ---------- run header animations only while visible ---------- */
+  var stickerVis=true;
+  if('IntersectionObserver' in window)new IntersectionObserver(function(en){stickerVis=en[0].isIntersecting}).observe($('sticker'));
+  function animOn(){return stickerVis&&!document.hidden}
+
   /* ---------- spinning globe (real sphere projection of the photo) ---------- */
   (function(){
     var cv=$('globeCv');if(!cv)return;
@@ -1298,7 +1348,7 @@ thead th.today:not(.corner){box-shadow:inset 0 0 0 1.5px var(--c-strong),0 0 16p
     var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function load(src){return new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=rej;i.src=src})}
     function pix(img,w,h){var c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');x.drawImage(img,0,0,w,h);return x.getImageData(0,0,w,h)}
-    Promise.all([load('globe-tex-v14.webp'),load('globe-mask-v14.png')]).then(function(r){
+    Promise.all([load('globe-tex-v16.webp'),load('globe-mask-v16.png')]).then(function(r){
       var ti=r[0];TW=ti.naturalWidth;TH=ti.naturalHeight;
       tex=new Uint32Array(pix(ti,TW,TH).data.buffer);
       var md=pix(r[1],GS,GS).data,list=[];
@@ -1327,13 +1377,13 @@ thead th.today:not(.corner){box-shadow:inset 0 0 0 1.5px var(--c-strong),0 0 16p
     }
     var last=0,PERIOD=30000;
     function loop(t){
-      if(t-last>=33){last=t;if(!document.hidden)draw(-(t%PERIOD)/PERIOD*2*Math.PI)}
+      if(t-last>=40){last=t;if(animOn())draw(-(t%PERIOD)/PERIOD*2*Math.PI)}
       requestAnimationFrame(loop);
     }
   })();
 
   /* ---------- orbiting text around the globe (sticker) ---------- */
-  var G={w:1200,h:862,cx:354.32,cy:340.37,r:291.03};
+  var G={w:1200,h:828,cx:653.33,cy:275,r:220};
   (function(){
     var box=$('sticker'),back=$('orbBack'),front=$('orbFront');
     var bctx=back.getContext('2d'),fctx=front.getContext('2d');
@@ -1384,7 +1434,7 @@ thead th.today:not(.corner){box-shadow:inset 0 0 0 1.5px var(--c-strong),0 0 16p
     }
     var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var STATIC=Math.PI/2+0.97*Math.PI;
-    function loop(t){frame(STATIC+t/1000*(2*Math.PI/18));requestAnimationFrame(loop)}
+    var olast=0;function loop(t){if(t-olast>=33&&animOn()){olast=t;frame(STATIC+t/1000*(2*Math.PI/18))}requestAnimationFrame(loop)}
     function start(){
       layout();
       if(still)frame(STATIC);else requestAnimationFrame(loop);
