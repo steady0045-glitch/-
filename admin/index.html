@@ -1,52 +1,38 @@
 <!doctype html>
-<html lang="mk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>Админ · Училишен Ранец</title>
+<html lang="mk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#081326"><title>Администратор · Училишен Ранец</title>
 <style>
-:root{color-scheme:dark;--bg:#060a14;--card:#0c1426;--line:#1c2a47;--tx:#e8f0ff;--mu:#9fb2cc;--ac:#28e0ff;--ok:#38f2a0;--bad:#ff5c8a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,sans-serif;padding:16px;max-width:760px;margin:auto}
-h1{font-size:1.2rem;margin:4px 0 14px}h2{font-size:1rem;margin:0 0 10px;color:var(--mu)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
-label{display:grid;gap:4px;font-size:.8rem;color:var(--mu)}input{background:#08101f;border:1px solid var(--line);border-radius:10px;color:var(--tx);padding:11px;font:inherit;width:100%}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:10px}
-button{background:transparent;border:1.5px solid var(--ac);color:var(--ac);border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer}
-button.s{border-color:var(--line);color:var(--mu);padding:6px 10px;font-size:.8rem}button.bad{border-color:var(--bad);color:var(--bad)}
-.code{font:700 1.15rem ui-monospace,monospace;letter-spacing:.08em;color:var(--ok)}
-.item{display:grid;gap:4px;padding:10px 0;border-top:1px solid var(--line)}.item:first-child{border-top:0}
-.meta{font-size:.78rem;color:var(--mu)}.acts{display:flex;gap:6px;flex-wrap:wrap}.rev .code{color:var(--bad);text-decoration:line-through}
-#msg{min-height:1.2em;color:var(--mu);font-size:.85rem}
-</style></head><body>
-<h1>Админ · кодови за најава</h1>
-<div class="card" id="keyBox"><h2>Админ клуч</h2><label>Клуч (ADMIN_KEY од Cloudflare)<input id="key" type="password" autocomplete="off"></label><p id="msg"></p></div>
-<div class="card"><h2>Нов код</h2>
-<div class="row"><label>Име на корисникот<input id="nm" placeholder="пр. Тетка Ана"></label>
-<label>Важност (денови, 0 = без рок)<input id="days" type="number" min="0" value="365"></label>
-<label>Уреди<input id="dev" type="number" min="1" max="10" value="3"></label>
-<label>Колку кодови<input id="cnt" type="number" min="1" max="50" value="1"></label></div>
-<button id="mk">Создај код</button><div id="fresh"></div></div>
-<div class="card"><h2>Сите кодови <button class="s" id="rl">Освежи</button></h2><div id="list"></div></div>
+:root{color-scheme:dark;--bg:#07101f;--panel:#101d32;--panel2:#0b1729;--line:#263a57;--text:#edf5ff;--muted:#9db0ca;--cyan:#45d7f2;--green:#55dda7;--red:#ff718b;--amber:#ffd078}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#17345a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;padding:22px 14px}main{max-width:920px;margin:auto}.brand{display:flex;align-items:center;gap:12px;margin:4px 0 22px}.logo{width:44px;height:44px;border:1px solid #3b6585;border-radius:13px;display:grid;place-items:center;color:var(--cyan);font-size:22px;background:#102741}.brand h1{font-size:18px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.panel{background:linear-gradient(145deg,rgba(19,35,58,.98),rgba(11,23,41,.98));border:1px solid var(--line);border-radius:17px;padding:18px;margin:0 0 15px;box-shadow:0 12px 34px #0003}.login{max-width:430px;margin:8vh auto}.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);font-weight:800}.panel h2{font-size:17px;margin:4px 0 12px}.muted{color:var(--muted)}label{display:grid;gap:6px;color:var(--muted);font-size:13px}input{width:100%;border:1px solid #344c6d;background:#081426;color:var(--text);border-radius:10px;padding:12px;font:inherit;outline:none}input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #45d7f222}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;margin:13px 0}.btn{border:1px solid var(--cyan);background:#10344a;color:#dffaff;border-radius:10px;padding:10px 15px;font:inherit;font-weight:700;cursor:pointer}.btn:hover{background:#17465d}.btn.secondary{border-color:var(--line);background:#14243a;color:var(--muted)}.btn.danger{border-color:#804153;background:#351a2a;color:#ffc0cd}.btn.small{padding:6px 9px;font-size:12px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 15px}.stat{padding:14px;border-radius:13px;background:#0a1729;border:1px solid var(--line)}.stat strong{display:block;font-size:23px}.stat span{font-size:12px;color:var(--muted)}.code{font:800 18px ui-monospace,monospace;letter-spacing:.08em;color:var(--green)}.entry{padding:15px 0;border-top:1px solid var(--line)}.entry:first-child{border-top:0}.entryhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}.meta{font-size:12px;color:var(--muted);margin-top:4px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.devices{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#081426;color:var(--muted);font-size:12px}.device{padding:5px 0;border-top:1px solid #1c2b42}.device:first-child{border:0}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 8px;font-size:11px;color:var(--muted)}.pill.ok{color:var(--green);border-color:#28654f}.pill.off{color:var(--red);border-color:#71384a}.notice{min-height:22px;font-size:13px;color:var(--muted);margin:8px 0 0}.notice.error{color:var(--red)}.hidden{display:none!important}.empty{text-align:center;color:var(--muted);padding:24px 5px}@media(max-width:480px){body{padding:15px 11px}.panel{padding:15px}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:20px}}
+</style></head><body><main>
+<header class="brand"><div class="logo">▦</div><div><h1>Училишен Ранец</h1><p>Администраторска контролна табла</p></div></header>
+<section class="panel login" id="loginPanel"><div class="eyebrow">Заштитен пристап</div><h2>Најава за администратор</h2><p class="muted">Внеси го администраторскиот клуч за да продолжиш.</p><label>Администраторски клуч<input id="adminKey" type="password" autocomplete="current-password" placeholder="Внеси ADMIN_KEY"></label><div style="margin-top:14px"><button class="btn" id="loginBtn" style="width:100%">Најави се</button></div><div class="notice" id="loginMsg" role="status"></div></section>
+<section id="dashboard" class="hidden">
+<div class="top" style="margin:0 0 13px"><div><div class="eyebrow">Преглед на системот</div><h2 style="margin:3px 0">Контролна табла</h2></div><button class="btn secondary" id="logoutBtn">Одјави се</button></div>
+<div class="stats"><div class="stat"><strong id="totalCodes">0</strong><span>Вкупно корисници / кодови</span></div><div class="stat"><strong id="activeCodes">0</strong><span>Активни кодови</span></div><div class="stat"><strong id="totalDevices">0</strong><span>Поврзани уреди</span></div></div>
+<section class="panel"><div class="eyebrow">Кориснички пристап</div><h2>Создај нов пристапен код</h2><div class="grid"><label>Име на корисникот<input id="nm" placeholder="пр. Семејство Петрови"></label><label>Важност во денови<input id="days" type="number" min="0" value="365"></label><label>Максимум уреди<input id="dev" type="number" min="1" max="10" value="3"></label><label>Број на кодови<input id="cnt" type="number" min="1" max="50" value="1"></label></div><button class="btn" id="createBtn">＋ Создај код</button><div id="fresh" style="margin-top:10px"></div><div class="notice" id="actionMsg" role="status"></div></section>
+<section class="panel"><div class="top"><div><div class="eyebrow">Управување</div><h2 style="margin:3px 0">Корисници и уреди</h2></div><button class="btn secondary small" id="refreshBtn">Освежи</button></div><div id="list"><div class="empty">Се вчитуваат податоците…</div></div></section>
+</section></main>
 <script>
-var API='https://ranec-api.steady0045-5ca.workers.dev';
-var $=function(i){return document.getElementById(i)},K=$('key');
-try{K.value=sessionStorage.getItem('adm')||''}catch(e){}
-function say(t,bad){$('msg').textContent=t;$('msg').style.color=bad?'var(--bad)':'var(--mu)'}
-function api(b){try{sessionStorage.setItem('adm',K.value)}catch(e){}
- return fetch(API+'/api/admin',{method:'POST',headers:{'content-type':'application/json','x-admin-key':K.value},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||r.status);return j})})}
-function fmt(t){return t?new Date(t).toLocaleDateString('mk-MK'):'без рок'}
-function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function share(c){return 'Код за „Училишен Ранец“: '+c.code+(c.name?' ('+c.name+')':'')}
-function cp(t){if(navigator.clipboard)navigator.clipboard.writeText(t);say('Копирано.')}
-function row(c){var d=document.createElement('div');d.className='item'+(c.revoked?' rev':'');
- d.innerHTML='<div class="code">'+esc(c.code)+'</div><div class="meta">'+esc(c.name||'—')+' · важи до '+fmt(c.expires)+' · уреди '+(c.devices?c.devices.length:0)+'/'+(c.maxDevices||1)+(c.revoked?' · ОНЕМОГУЧЕН':'')+'</div><div class="acts"></div>';
- var a=d.querySelector('.acts');
- function b(t,f,cls){var x=document.createElement('button');x.className='s '+(cls||'');x.textContent=t;x.onclick=f;a.appendChild(x)}
- b('Копирај',function(){cp(share(c))});
- if(navigator.share)b('Сподели',function(){navigator.share({text:share(c)})});
- b('Ослободи уреди',function(){api({action:'reset',code:c.code}).then(load)});
- b(c.revoked?'Врати':'Онемогући',function(){api({action:c.revoked?'restore':'revoke',code:c.code}).then(load)},'bad');
- b('Избриши',function(){if(confirm('Да се избрише '+c.code+'?'))api({action:'delete',code:c.code}).then(load)},'bad');
- return d}
-function load(){say('…');api({action:'list'}).then(function(j){say(j.codes.length+' кодови.');var l=$('list');l.innerHTML='';j.codes.forEach(function(c){l.appendChild(row(c))})}).catch(function(e){say(e.message==='auth'?'Погрешен клуч.':e.message==='off'?'Серверот не е поставен (D1/ADMIN_KEY).':'Грешка: '+e.message,1)})}
-$('rl').onclick=load;
-$('mk').onclick=function(){api({action:'create',name:$('nm').value,days:$('days').value,devices:$('dev').value,count:$('cnt').value}).then(function(j){var f=$('fresh');f.innerHTML='';j.codes.forEach(function(c){f.appendChild(row(c))});load()}).catch(function(e){say(e.message==='auth'?'Погрешен клуч.':'Грешка: '+e.message,1)})};
-if(K.value)load();
+(function(){
+'use strict';var API='https://ranec-api.steady0045-5ca.workers.dev',key='',codes=[];var $=function(id){return document.getElementById(id)};
+function message(id,t,error){var e=$(id);e.textContent=t||'';e.className='notice'+(error?' error':'')}
+function request(body){return fetch(API+'/api/admin',{method:'POST',headers:{'content-type':'application/json','x-admin-key':key},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw new Error(j.error||('HTTP '+r.status));return j})})}
+function fmt(v){return v?new Date(v).toLocaleString('mk-MK'):'—'}
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function enter(k){key=k;return request({action:'list'}).then(function(j){codes=j.codes||[];$('loginPanel').classList.add('hidden');$('dashboard').classList.remove('hidden');render();})}
+function login(){var k=$('adminKey').value.trim();if(!k){message('loginMsg','Внеси го администраторскиот клуч.',true);return} $('loginBtn').disabled=true;$('loginBtn').textContent='Се проверува…';enter(k).catch(function(e){key='';message('loginMsg',e.message==='auth'?'Погрешен администраторски клуч.':'Не може да се поврзе со серверот. Обиди се повторно.',true)}).finally(function(){$('loginBtn').disabled=false;$('loginBtn').textContent='Најави се'})}
+function render(){var active=codes.filter(function(c){return !c.revoked}).length,devices=codes.reduce(function(n,c){return n+(c.devices||[]).length},0);$('totalCodes').textContent=codes.length;$('activeCodes').textContent=active;$('totalDevices').textContent=devices;var root=$('list');root.innerHTML='';if(!codes.length){root.innerHTML='<div class="empty">Сè уште нема создадени кодови.</div>';return}codes.forEach(function(c){var el=document.createElement('article');el.className='entry';var ds=c.devices||[];var html='<div class="entryhead"><div><div class="code">'+esc(c.code)+'</div><div class="meta">'+esc(c.name||'Без име')+' · создадено: '+fmt(c.created)+' · важи до: '+fmt(c.expires)+'</div><div class="meta">Уреди: '+ds.length+'/'+esc(c.maxDevices||1)+' · <span class="pill '+(c.revoked?'off':'ok')+'">'+(c.revoked?'Оневозможен':'Активен')+'</span></div></div></div>';
+if(ds.length){html+='<div class="devices"><b>Регистрирани уреди</b>'+ds.map(function(d,i){return '<div class="device">Уред '+(i+1)+' · последна активност: '+fmt(d.lastSeen)+'<br><span style="opacity:.7">ID: '+esc(d.id)+'</span></div>'}).join('')+'</div>'}else html+='<div class="devices">Нема регистрирани уреди.</div>';
+html+='<div class="actions"><button class="btn secondary small" data-act="copy">Копирај код</button><button class="btn secondary small" data-act="reset">Ослободи уреди</button><button class="btn small '+(c.revoked?'':'danger')+'" data-act="toggle">'+(c.revoked?'Повторно активирај':'Оневозможи')+'</button><button class="btn danger small" data-act="delete">Избриши</button></div>';el.innerHTML=html;
+el.querySelector('[data-act="copy"]').onclick=function(){if(navigator.clipboard){navigator.clipboard.writeText(c.code).then(function(){message('actionMsg','Кодот е копиран.')})}else{message('actionMsg','Копирањето не е достапно во овој прелистувач.',true)}};
+el.querySelector('[data-act="reset"]').onclick=function(){if(confirm('Да се отстранат сите регистрирани уреди за овој код? Корисникот ќе треба повторно да се најави.'))request({action:'reset',code:c.code}).then(refresh).catch(fail)};
+el.querySelector('[data-act="toggle"]').onclick=function(){request({action:c.revoked?'restore':'revoke',code:c.code}).then(refresh).catch(fail)};
+el.querySelector('[data-act="delete"]').onclick=function(){if(confirm('ВНИМАНИЕ: бришењето ги отстранува и податоците/распоредите на овој корисник. Продолжи?'))request({action:'delete',code:c.code}).then(refresh).catch(fail)};
+root.appendChild(el)})}
+function fail(e){message('actionMsg','Грешка: '+e.message,true)}
+function refresh(){message('actionMsg','Се освежува…');request({action:'list'}).then(function(j){codes=j.codes||[];render();message('actionMsg','Податоците се ажурирани.')}).catch(fail)}
+$('loginBtn').onclick=login;$('adminKey').addEventListener('keydown',function(e){if(e.key==='Enter')login()});$('refreshBtn').onclick=refresh;
+$('logoutBtn').onclick=function(){key='';codes=[];$('adminKey').value='';$('dashboard').classList.add('hidden');$('loginPanel').classList.remove('hidden');message('loginMsg','Одјавен си.')};
+$('createBtn').onclick=function(){var b=$('createBtn');b.disabled=true;b.textContent='Се создава…';request({action:'create',name:$('nm').value,days:$('days').value,devices:$('dev').value,count:$('cnt').value}).then(function(j){var f=$('fresh');f.innerHTML='';(j.codes||[]).forEach(function(c){var d=document.createElement('div');d.className='entry';d.innerHTML='<div class="code">'+esc(c.code)+'</div><div class="meta">'+esc(c.name||'')+' · зачувај го кодот и испрати го на корисникот.</div><button class="btn secondary small" style="margin-top:8px">Копирај код</button>';d.querySelector('button').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(c.code)};f.appendChild(d)});refresh()}).catch(fail).finally(function(){b.disabled=false;b.textContent='＋ Создај код'})};
+})();
 </script></body></html>
