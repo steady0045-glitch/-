@@ -887,6 +887,9 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
 
   var state={students:[],cur:-1,tab:'sched',viewShift:'morning',alerts:[],done:{}};
   var nextId=1;
+  // Cloud sync: one isolated local cache per access code.
+  var cloudToken='',cloudUser='',cloudReady=false,cloudTimer=null;
+  var API='https://ranec-api.steady0045-5ca.workers.dev';window.RANEC_API=API;
   try{
     var raw=localStorage.getItem(KEY)||localStorage.getItem('ucilisten-ranec-v1');
     if(raw){
@@ -906,7 +909,22 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
   if(!(state.cur>=0&&state.cur<state.students.length))state.cur=state.students.length?0:-1;
   (function(){var c=state.students[state.cur];if(c&&c.shift!==state.viewShift){var f=state.students.findIndex(function(x){return x.shift===state.viewShift});if(f>=0)state.cur=f;else state.viewShift=c.shift}})();
 
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+  function cloudPush(){
+    if(!cloudReady||!cloudToken)return;
+    clearTimeout(cloudTimer);
+    cloudTimer=setTimeout(function(){
+      var snapshot;try{snapshot=JSON.stringify(state)}catch(e){return}
+      fetch(API+'/api/data',{method:'PUT',headers:{'content-type':'application/json','authorization':'Bearer '+cloudToken},body:JSON.stringify({data:JSON.parse(snapshot)})}).catch(function(){});
+    },650);
+  }
+  function save(){
+    try{
+      var raw=JSON.stringify(state);
+      localStorage.setItem(KEY,raw);
+      if(cloudUser)localStorage.setItem(KEY+'::'+cloudUser,raw);
+    }catch(e){}
+    cloudPush();
+  }
   function cur(){return state.students[state.cur]}
   function byId(id){return state.students.filter(function(s){return s.id===id})[0]}
   function shift(){return state.viewShift==='afternoon'?'afternoon':'morning'}
@@ -1439,6 +1457,59 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
     renderStudents();renderProfile();renderShift();renderWeek();renderGrid();renderActs();renderAlerts();renderNotifRow();setTab(state.tab,true);
   }
 
+  function applyCloudState(data){
+    data=data&&typeof data==='object'?data:{};
+    state={
+      students:Array.isArray(data.students)?data.students:[],
+      cur:Number.isInteger(data.cur)?data.cur:-1,
+      tab:(data.tab==='acts'||data.tab==='pack')?data.tab:'sched',
+      viewShift:data.viewShift||'morning',
+      alerts:Array.isArray(data.alerts)?data.alerts:[],
+      done:data.done&&typeof data.done==='object'?data.done:{},
+      pack:data.pack&&typeof data.pack==='object'?data.pack:{}
+    };
+    state.students.forEach(function(s){
+      if(!s.gender)s.gender='boy';if(!s.shift)s.shift='morning';
+      s.photo=s.photo||'';s.school=s.school||'';s.grade=s.grade||'';s.phone=s.phone||'';s.parent=s.parent||'';
+      s.sched=s.sched||emptySched();s.acts=normActs(s.acts);
+    });
+    if(!(state.cur>=0&&state.cur<state.students.length))state.cur=state.students.length?0:-1;
+    nextId=state.students.reduce(function(m,x){return Math.max(m,x.id||0)},0)+1;
+    (function(){var c=state.students[state.cur];if(c&&c.shift!==state.viewShift){var f=state.students.findIndex(function(x){return x.shift===state.viewShift});if(f>=0)state.cur=f;else state.viewShift=c.shift}})();
+    renderAll();
+  }
+  window.__ranecCloudLogout=function(){cloudReady=false;cloudToken='';cloudUser='';clearTimeout(cloudTimer)};
+  window.__ranecCloudLoad=function(token,userCode){
+    cloudReady=false;cloudToken=token||'';cloudUser=String(userCode||'').replace(/[^A-Z0-9-]/g,'');
+    var legacy=null,perUser=null;
+    try{legacy=localStorage.getItem(KEY);perUser=localStorage.getItem(KEY+'::'+cloudUser)}catch(e){}
+    if(perUser){try{applyCloudState(JSON.parse(perUser))}catch(e){}}
+    return fetch(API+'/api/data',{headers:{'authorization':'Bearer '+cloudToken},cache:'no-store'}).then(function(r){
+      if(!r.ok)throw new Error('cloud');
+      return r.json();
+    }).then(function(j){
+      if(j&&j.data){applyCloudState(j.data);save();cloudReady=true;return true}
+      if(perUser){
+        try{applyCloudState(JSON.parse(perUser))}catch(e){}
+      }else if(!localStorage.getItem('ranec-v22-migrated')){
+        if(legacy){try{applyCloudState(JSON.parse(legacy))}catch(e){}}
+        try{localStorage.setItem('ranec-v22-migrated','1')}catch(e){}
+      }else{
+        applyCloudState({students:[],cur:-1,tab:'sched',viewShift:'morning',alerts:[],done:{},pack:{}});
+      }
+      cloudReady=true;save();return true;
+    }).catch(function(){
+      // Keep the per-user local cache available while offline; do not overwrite cloud data.
+      cloudReady=false;
+      if(!perUser&&!localStorage.getItem('ranec-v22-migrated')&&legacy){
+        try{applyCloudState(JSON.parse(legacy))}catch(e){}
+      }else if(!perUser){
+        applyCloudState({students:[],cur:-1,tab:'sched',viewShift:'morning',alerts:[],done:{},pack:{}});
+      }
+      return false;
+    });
+  };
+
 
   /* ---------- run header animations only while visible ---------- */
   var stickerVis=true;
@@ -1650,22 +1721,30 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
     $('authSub').textContent=on?'Најавен си.':(A.on?'Внеси го кодот што си го добил.':'Најавата не е вклучена.');
     if(on){$('whoName').textContent=A.name||'Корисник';$('whoExp').textContent=A.exp?'Важи до '+new Date(A.exp).toLocaleDateString('mk-MK'):'Без рок на важност'}
   }
-  function post(code){return fetch('/api/redeem',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:code,device:A.dev})}).then(function(r){return r.json().then(function(j){return {s:r.status,j:j}})})}
-  var ERR={invalid:'Кодот не е точен или е онемогучен.',expired:'Кодот истече.',devices:'Кодот е веќе искористен на друг уред.'};
+  function post(code){return fetch(window.RANEC_API+'/api/redeem',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:code,device:A.dev})}).then(function(r){return r.json().then(function(j){return {s:r.status,j:j}})})}
+  var ERR={invalid:'Кодот не е точен или е онемогучен.',expired:'Кодот истече.',devices:'Кодот го достигнал дозволениот број уреди.',rate:'Премногу обиди. Почекај 10 минути и обиди се повторно.'};
   function enter(code,silent){
     return post(code).then(function(r){
-      if(r.j&&r.j.ok){A.code=code;A.name=r.j.name;A.exp=r.j.expires;A.ok=Date.now();save();lock(false);if(!silent){say('Успешна најава.','ok')}view();return true}
+      if(r.j&&r.j.ok){
+        A.code=code;A.name=r.j.name;A.exp=r.j.expires;A.token=r.j.token||'';A.ok=Date.now();save();
+        return (window.__ranecCloudLoad?window.__ranecCloudLoad(A.token,code):Promise.resolve(false)).then(function(){
+          lock(false);if(!silent){say('Успешна најава.','ok')}view();return true;
+        });
+      }
       if(r.s===503){return false}
       A.code='';A.ok=0;save();lock(A.on,ERR[r.j&&r.j.error]||'Кодот не е прифатен.');return false;
     }).catch(function(){ // offline: trust the last successful check for a week
-      if(valid()){lock(false)}else if(A.on){lock(true,'Нема врска. Поврзи се за да се најавиш.')}return false});
+      if(valid()){
+        if(window.__ranecCloudLoad&&A.token)window.__ranecCloudLoad(A.token,A.code).then(function(){lock(false)});
+        lock(false);
+      }else if(A.on){lock(true,'Нема врска. Поврзи се за да се најавиш.')}return false});
   }
   function init(){
-    fetch('/api/status',{cache:'no-store'}).then(function(r){return r.ok?r.json():{enabled:false}}).then(function(st){
+    fetch(window.RANEC_API+'/api/status',{cache:'no-store'}).then(function(r){return r.ok?r.json():{enabled:false}}).then(function(st){
       A.on=!!st.enabled;save();
       if(!A.on){lock(false);return}
       if(A.code)enter(A.code,true);else lock(true)
-    }).catch(function(){ if(A.on&&!valid())lock(true) ;view()});
+    }).catch(function(){ if(!valid())lock(true,'Нема врска. Поврзи се за да ја провериш најавата.'); else if(window.__ranecCloudLoad&&A.token)window.__ranecCloudLoad(A.token,A.code).then(function(){lock(false)});view()});
   }
   if(A.on&&!valid())document.body.classList.add('locked'),auth.classList.add('open'),scrim.hidden=false;
   $('menuBtn').addEventListener('click',function(){auth.dataset.menu='1';open(true);view()});
@@ -1678,8 +1757,10 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
     var b=$('codeGo');b.disabled=true;say('Проверка…');
     enter(c,false).then(function(ok){b.disabled=false;if(ok){$('codeIn').value='';setTimeout(function(){delete auth.dataset.menu;open(false)},900)}else if(!msg.classList.contains('bad')){say('Серверот не е достапен.','bad')}})
   });
-  $('authOut').addEventListener('click',function(){A.code='';A.ok=0;A.name='';save();say('');lock(A.on)});
+  $('authOut').addEventListener('click',function(){A.code='';A.ok=0;A.name='';A.token='';save();if(window.__ranecCloudLogout)window.__ranecCloudLogout();say('');lock(A.on)});
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&A.on&&A.code)enter(A.code,true)});
+  document.body.classList.add('locked');
+  auth.classList.add('open');auth.setAttribute('aria-hidden','false');scrim.hidden=false;
   view();init();
 })();
 </script>
