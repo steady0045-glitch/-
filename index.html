@@ -288,6 +288,12 @@ main{display:grid;gap:14px;padding-top:14px}
 .pg{position:relative;flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;padding:4px 2px 0;will-change:transform}
 .pg .prof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
 .pph{width:84px;height:84px;object-fit:cover;border-radius:20px;display:block;background:var(--field);border:1px solid var(--line);overflow:hidden}
+.book .pages{margin-top:-50px;padding-top:50px}
+.card-head .hbtns,.card-head .dots{position:relative;z-index:2}
+.card-head .dots{margin-left:100px}
+.pg .prof{align-items:stretch;min-height:84px}
+.pg .pinfo{align-self:center}
+.pg .pph{align-self:stretch;width:84px;height:auto;min-height:0;margin-top:-54px;contain:size}
 .pph.shift-morning{border-color:rgba(245,177,76,.5)}.pph.shift-afternoon{border-color:rgba(139,155,255,.55)}
 .pph img{width:100%;height:100%;object-fit:cover;display:block}
 .pph svg.ci{width:100%;height:100%;padding:16px;background:transparent}
