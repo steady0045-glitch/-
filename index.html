@@ -165,6 +165,12 @@ td.abs input{opacity:.38}
 
 /* ---------- MENU SECTIONS ---------- */
 .menu-sec{display:grid;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.menu-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:6px 0;border:0;background:transparent;color:var(--muted);text-align:left;font:800 .74rem var(--f-body);letter-spacing:.09em;text-transform:uppercase}
+.menu-toggle:hover{color:var(--ink-2)}
+.menu-toggle .ci{width:18px;height:18px;color:var(--muted);transition:transform .2s}
+.menu-sec.open .menu-toggle .ci{transform:rotate(90deg)}
+.set-body{display:grid;gap:12px}
+.set-body[hidden]{display:none}
 .menu-sec h3{margin:0;font-size:.74rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 .set-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .auth .fl input,.auth .fl select{font:600 .95rem var(--f-body);letter-spacing:0;text-align:left;text-transform:none;padding:10px 12px;border-radius:10px;background:var(--field);border:1px solid var(--line-2);color:var(--ink);width:100%;min-width:0;color-scheme:dark}
@@ -729,7 +735,8 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
     </form>
     <p class="auth-msg" id="authMsg" role="status"></p>
     <section class="menu-sec" id="setSec" aria-labelledby="setH">
-      <h3 id="setH">Часови по школо</h3>
+      <button type="button" class="menu-toggle" id="setToggle" aria-expanded="false" aria-controls="setBody"><span id="setH">Часови по школо</span><svg class="ci"><use href="#c-next"/></svg></button>
+      <div class="set-body" id="setBody" hidden>
       <label class="fl">Школо<select id="setSchool"></select></label>
       <div class="set-grid">
         <label class="fl">Утринска од<input type="time" id="setMs"></label>
@@ -742,6 +749,7 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
       <label class="fl">Голем одмор по<select id="setBigAfter"></select></label>
       <div class="set-prev" id="setPrev"></div>
       <button type="button" class="ghostbtn" id="setReset">Врати стандардно</button>
+      </div>
     </section>
     <section class="menu-sec" id="prSec" aria-labelledby="prH">
       <h3 id="prH">Печатење</h3>
@@ -1589,6 +1597,10 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
     setTimeout(function(){window.print()},60);
   }
   $('btnPrint').addEventListener('click',doPrint);
+  $('setToggle').addEventListener('click',function(){
+    var open=this.getAttribute('aria-expanded')!=='true';
+    this.setAttribute('aria-expanded',open);$('setBody').hidden=!open;$('setSec').classList.toggle('open',open);
+  });
 
   /* ---------- attendance (absences) ---------- */
   var ABS={sick:'Болен',excused:'Оправдано',unexcused:'Неоправдано'};
@@ -1692,7 +1704,7 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
     var nextLine=nextA?'Следна активност: '+nextA.name+' во '+fmt(nextA.from)+' · за '+remTxt(nextA.from-mins):'';
     var o={tone:'idle',k:'',t:'',s:'',rem:'',pct:0,n:nextLine,sh:sh,ci:0,r:'',btn:''};
     var school=dow<5,ab=school&&st.absent&&st.absent[iso(n)];
-    if(school)o.btn=ab?'back':'mark';
+    if(school&&!ab)o.btn='mark';
     if(ab){o.tone='absent';o.r=ab;o.k='Отсутен';o.t='Денес не е на училиште';o.s=ABS[ab]||'';o.n='';return o}
     if(school&&mins>=P[0].from&&mins<P[N-1].to){
       for(var i=0;i<N;i++){
