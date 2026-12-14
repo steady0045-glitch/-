@@ -163,6 +163,53 @@ td.abs input{opacity:.38}
 .lv-act:hover{color:var(--ink);border-color:var(--muted)}
 .live.absent .lv-act{color:var(--ok);border-color:rgba(76,214,160,.4)}
 
+/* ---------- MENU SECTIONS ---------- */
+.menu-sec{display:grid;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.menu-sec h3{margin:0;font-size:.74rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.set-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.auth .fl input,.auth .fl select{font:600 .95rem var(--f-body);letter-spacing:0;text-align:left;text-transform:none;padding:10px 12px;border-radius:10px;background:var(--field);border:1px solid var(--line-2);color:var(--ink);width:100%;min-width:0;color-scheme:dark}
+.auth .fl{font-size:.64rem;line-height:1.25}
+.auth .fl select:disabled{opacity:.6}
+.set-prev{display:grid;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--field)}
+.set-prev div{display:flex;justify-content:space-between;gap:10px;font-size:.82rem;font-weight:600;color:var(--muted)}
+.set-prev b{color:var(--ink);font-variant-numeric:tabular-nums}
+.set-help{margin:0;font-size:.76rem;line-height:1.5;color:var(--muted)}
+.menu-sec .ghostbtn{justify-self:start;padding:9px 14px;font-size:.84rem}
+.menu-sec .primary{width:100%}
+.menu-sec .primary[disabled]{opacity:.4}
+body.locked .menu-sec{display:none}
+/* ---------- PRINT SHEET ---------- */
+#printSheet{display:none}
+@media print{
+  @page{size:A4 landscape;margin:11mm 12mm}
+  html,html::before{background:#fff!important}
+  body{background:#fff!important;color:#111;padding:0!important;min-height:0;font-size:11pt}
+  body>*:not(#printSheet){display:none!important}
+  #printSheet{display:block;font-family:var(--f-body)}
+  .ps-page{page-break-after:always;break-after:page}
+  .ps-page:last-child{page-break-after:auto;break-after:auto}
+  .ps-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding-bottom:8px;border-bottom:2px solid #111;margin-bottom:10px}
+  .ps-head h1{margin:0;font-size:11pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#555}
+  .ps-name{margin:2px 0 0;font-size:22pt;font-weight:800;line-height:1.1}
+  .ps-head dl{display:flex;gap:22px;margin:0}
+  .ps-head dt{font-size:7.5pt;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#666}
+  .ps-head dd{margin:1px 0 0;font-size:10.5pt;font-weight:700}
+  .ps-t{width:100%;min-width:0;border-collapse:collapse;border-spacing:0;table-layout:fixed}
+  .ps-t th,.ps-t td{border:1px solid #9aa1ad;padding:0 6px;text-align:center;font-size:11.5pt;font-weight:600;height:11.5mm;background:#fff!important;color:#111!important}
+  .ps-t thead th{background:#e9ecf1!important;font-size:10.5pt;font-weight:800;height:12mm;border-color:#111}
+  .ps-t thead th small{display:block;font-size:8pt;font-weight:600;color:#555!important}
+  .ps-t .ps-h{width:34mm;text-align:left;background:#f3f5f8!important}
+  .ps-t .ps-h b{display:inline-block;width:6mm;font-size:12pt;font-weight:800}
+  .ps-t .ps-h span{font-size:9.5pt;font-weight:600;color:#444;font-variant-numeric:tabular-nums}
+  .ps-t thead .ps-h{background:#e9ecf1!important}
+  .ps-t .ps-br td{height:6.5mm;font-size:8.5pt;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#555!important;background:#f3f5f8!important}
+  .ps-h2{margin:12px 0 6px;font-size:9pt;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#555}
+  .ps-acts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:4px 18px}
+  .ps-acts li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid #c9ced8;font-size:10.5pt}
+  .ps-acts span{color:#444;font-variant-numeric:tabular-nums}
+  .ps-foot{margin-top:10px;font-size:8pt;color:#777;text-align:right}
+}
+
 /* ---------- LIVE STATUS ---------- */
 .live{grid-area:l;justify-self:center;width:min(100%,520px);position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;margin-top:4px;padding:6px 4px 8px;background:transparent;border:0;border-radius:0;box-shadow:none;--lv:var(--muted)}
 .live.lesson.sh-morning{--lv:var(--m-strong)}.live.lesson.sh-afternoon{--lv:var(--a-strong)}
@@ -487,6 +534,7 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
   <symbol id="c-chat" viewBox="0 0 24 24"><g fill="none" stroke="#a08cff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11h-9l-4 3.5V16H4Z"/></g></symbol>
   <symbol id="c-check" viewBox="0 0 24 24"><g fill="none" stroke="#2cf0a0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g></symbol>
   <symbol id="c-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 18 18 6"/></g></symbol>
+  <symbol id="c-print" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V4h10v5M7 17H5a1.5 1.5 0 0 1-1.5-1.5v-5A1.5 1.5 0 0 1 5 9h14a1.5 1.5 0 0 1 1.5 1.5v5A1.5 1.5 0 0 1 19 17h-2"/><rect x="7" y="14" width="10" height="6" rx="1"/></g></symbol>
   <symbol id="c-prev" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></g></symbol>
   <symbol id="c-next" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></g></symbol>
 
@@ -668,9 +716,10 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
 
 
 <div class="auth-scrim" id="authScrim" hidden></div>
-<aside class="auth" id="auth" aria-label="Најава" aria-hidden="true">
+<div id="printSheet" aria-hidden="true"></div>
+<aside class="auth" id="auth" aria-label="Мени" aria-hidden="true">
   <div class="auth-in">
-    <div class="auth-head"><h2>Најава</h2><button type="button" class="auth-x" id="authX" aria-label="Затвори"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="auth-head"><h2>Мени</h2><button type="button" class="auth-x" id="authX" aria-label="Затвори"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <p class="auth-sub" id="authSub">Внеси го кодот што си го добил.</p>
     <button type="button" class="install-app" id="installAppBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg><span>Инсталирај Училишен Ранец</span></button>
     <p class="install-help" id="installHelp" hidden></p>
@@ -679,6 +728,27 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
       <button type="submit" class="auth-go" id="codeGo">Најави се</button>
     </form>
     <p class="auth-msg" id="authMsg" role="status"></p>
+    <section class="menu-sec" id="setSec" aria-labelledby="setH">
+      <h3 id="setH">Часови по школо</h3>
+      <label class="fl">Школо<select id="setSchool"></select></label>
+      <div class="set-grid">
+        <label class="fl">Утринска од<input type="time" id="setMs"></label>
+        <label class="fl">Попладневна од<input type="time" id="setAs"></label>
+        <label class="fl">Час (мин)<input type="number" id="setLesson" inputmode="numeric" min="20" max="90"></label>
+        <label class="fl">Мал одмор (мин)<input type="number" id="setSmall" inputmode="numeric" min="0" max="30"></label>
+        <label class="fl">Голем одмор, утро (мин)<input type="number" id="setBigM" inputmode="numeric" min="0" max="60"></label>
+        <label class="fl">Голем одмор, попладне (мин)<input type="number" id="setBigA" inputmode="numeric" min="0" max="60"></label>
+      </div>
+      <label class="fl">Голем одмор по<select id="setBigAfter"></select></label>
+      <div class="set-prev" id="setPrev"></div>
+      <button type="button" class="ghostbtn" id="setReset">Врати стандардно</button>
+    </section>
+    <section class="menu-sec" id="prSec" aria-labelledby="prH">
+      <h3 id="prH">Печатење</h3>
+      <label class="fl" id="prWhoL">Што да се печати<select id="prWho"></select></label>
+      <button type="button" class="primary" id="btnPrint"><svg class="ci"><use href="#c-print"/></svg>Печати распоред</button>
+      <p class="set-help">A4 хоризонтално: часови со време, предмети по ден и дополнителни активности. Во прозорецот за печатење можеш да избереш и „Зачувај како PDF“.</p>
+    </section>
     <div class="auth-who" id="authWho" hidden><b id="whoName"></b><small id="whoExp"></small><button type="button" class="auth-out" id="authOut">Одјави се</button></div>
   </div>
 </aside>
@@ -748,7 +818,7 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
     return out.slice(0,MAXACT);
   }
 
-  var state={students:[],cur:-1,tab:'sched',viewShift:'morning',alerts:[],done:{}};
+  var state={students:[],cur:-1,tab:'sched',viewShift:'morning',alerts:[],done:{},schools:{}};
   var nextId=1;
   // Cloud sync: one isolated local cache per access code.
   var cloudToken='',cloudUser='',cloudReady=false,cloudTimer=null;
@@ -759,7 +829,7 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
       var p=JSON.parse(raw);
       if(p&&p.students){
         state.students=p.students;state.cur=p.cur;state.tab=(p.tab==='acts'||p.tab==='pack')?p.tab:'sched';state.viewShift=p.viewShift||'morning';
-        state.alerts=p.alerts||[];state.done=p.done||{};state.pack=p.pack||{};
+        state.alerts=p.alerts||[];state.done=p.done||{};state.pack=p.pack||{};state.schools=(p.schools&&typeof p.schools==='object')?p.schools:{};
         state.students.forEach(function(s){
           if(!s.gender)s.gender='boy';if(!s.shift)s.shift='morning';
           s.photo=s.photo||'';s.school=s.school||'';s.grade=s.grade||'';s.phone=s.phone||'';s.parent=s.parent||'';
@@ -791,14 +861,23 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
   function cur(){return state.students[state.cur]}
   function byId(id){return state.students.filter(function(s){return s.id===id})[0]}
   function shift(){return state.viewShift==='afternoon'?'afternoon':'morning'}
-  function bigBreak(sh){return (sh||shift())==='afternoon'?BIG_A:BIG_M}
-  function periods(sh){
-    sh=sh||shift();
-    var t=toMin(sh==='afternoon'?'13:30':'07:30'),big=bigBreak(sh),out=[];
-    for(var i=0;i<N;i++){out.push({n:i+1,from:t,to:t+LESSON});t+=LESSON+(i===1?big:SMALL)}
+  /* ---------- lesson timing per school ---------- */
+  var DEF={ms:'07:30',as:'13:30',lesson:LESSON,small:SMALL,bigM:BIG_M,bigA:BIG_A,bigAfter:2};
+  function schoolKey(st){return String(st&&st.school||'').trim().toLowerCase()||'*'}
+  function num(v,lo,hi,d){v=Math.round(+v);return isFinite(v)&&v>=lo&&v<=hi?v:d}
+  function tm(v,d){return /^([01]?\d|2[0-3]):[0-5]\d$/.test(String(v||''))?pad(+String(v).split(':')[0])+':'+String(v).split(':')[1]:d}
+  function clampCfg(c){return {ms:tm(c.ms,DEF.ms),as:tm(c.as,DEF.as),lesson:num(c.lesson,20,90,DEF.lesson),small:num(c.small,0,30,DEF.small),
+    bigM:num(c.bigM,0,60,DEF.bigM),bigA:num(c.bigA,0,60,DEF.bigA),bigAfter:num(c.bigAfter,1,N-1,DEF.bigAfter)}}
+  function cfgByKey(k){var c=state.schools&&state.schools[k];return clampCfg(Object.assign({},DEF,c&&c.cfg?c.cfg:{}))}
+  function cfgFor(st){return cfgByKey(schoolKey(st||cur()))}
+  function periodsCfg(sh,c){
+    var t=toMin(sh==='afternoon'?c.as:c.ms),big=sh==='afternoon'?c.bigA:c.bigM,out=[];
+    for(var i=0;i<N;i++){out.push({n:i+1,from:t,to:t+c.lesson});t+=c.lesson+(i===c.bigAfter-1?big:c.small)}
     return out;
   }
-  function span(sh){var p=periods(sh);return fmt(p[0].from)+' – '+fmt(p[N-1].to)}
+  function bigBreak(sh,st){var c=cfgFor(st);return (sh||shift())==='afternoon'?c.bigA:c.bigM}
+  function periods(sh,st){return periodsCfg(sh||shift(),cfgFor(st))}
+  function span(sh,st){var p=periods(sh,st);return fmt(p[0].from)+' – '+fmt(p[N-1].to)}
   function genderIcon(g){return ICON(g==='girl'?'girl':'boy')}
 
   /* ---------- calendar ---------- */
@@ -861,7 +940,7 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
       '<div class="prof">'+photo+'<div class="pinfo"><div class="pname" data-name="'+i+'" title="Двоен допир за повик">'+esc(s.name)+'</div>'+
         (s.school?'<div class="pl">'+LI.school+'<span>'+esc(s.school)+'</span></div>':'')+
         (s.grade?'<div class="pl">'+LI.cls+'<span>Одделение '+esc(s.grade)+'</span></div>':'')+
-        '<div class="pl">'+LI.clock+'<span>'+(sh==='afternoon'?'Попладневна':'Утринска')+' · '+span(sh).replace(/ /g,'')+'</span></div>'+
+        '<div class="pl">'+LI.clock+'<span>'+(sh==='afternoon'?'Попладневна':'Утринска')+' · '+span(sh,s).replace(/ /g,'')+'</span></div>'+
       '</div></div>'+
       '<div class="pcontacts">'+row('s','Ученик',s.phone,phone,'phone')+row('p','Родител',s.parent,par,'parent')+'</div></article>';
   }
@@ -1003,7 +1082,7 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
     var sh=shift();document.documentElement.setAttribute('data-shift',sh);
     document.querySelectorAll('.tabs.inline .tab').forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-shift')===sh)});
     $('sub-morning').textContent=span('morning');$('sub-afternoon').textContent=span('afternoon');
-    $('rulesText').textContent='7 часа × 40 мин · одмор 5 мин · голем одмор '+bigBreak()+' мин по вториот час';
+    (function(){var c=cfgFor(cur());$('rulesText').textContent=N+' часа × '+c.lesson+' мин · одмор '+c.small+' мин · голем одмор '+(shift()==='afternoon'?c.bigA:c.bigM)+' мин по '+c.bigAfter+'. час';})();
   }
 
   /* ---------- week bar ---------- */
@@ -1218,7 +1297,7 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
     state.pack=state.pack||{};
     var today=isoDay(now);Object.keys(state.pack).forEach(function(k){if(k.split('|')[1]<today)delete state.pack[k]});
     var key=st.id+'|'+isoDay(t),chk=state.pack[key]=state.pack[key]||{};
-    var ps=periods(st.shift),les=[],i;
+    var ps=periods(st.shift,st),les=[],i;
     if(dow<=4){for(i=0;i<N;i++){var nm=String((st.sched[dow]||[])[i]||'').trim();if(nm)les.push({k:'L'+i,n:ps[i].n,name:nm,from:ps[i].from,to:ps[i].to})}}
     var acts=[];st.acts.forEach(function(a){a.slots.forEach(function(sl){if(sl.d===dow)acts.push({k:'A'+a.id,name:a.name,ci:a.ci,from:sl.from,to:sl.to})})});
     acts.sort(function(a,b){return toMin(a.from)-toMin(b.from)});
@@ -1247,7 +1326,7 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
   /* ---------- reminders for the parent ---------- */
   function lastLessonEnd(st,dow){
     if(dow>4)return null;
-    var ps=periods(st.shift),last=-1;
+    var ps=periods(st.shift,st),last=-1;
     for(var i=0;i<N;i++){if(String((st.sched[dow]||[])[i]||'').trim())last=i}
     return last<0?null:ps[last].to;
   }
@@ -1318,7 +1397,7 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
   };
 
   function renderAll(){
-    renderStudents();renderProfile();renderShift();renderWeek();renderGrid();renderAtt();renderActs();renderAlerts();renderNotifRow();setTab(state.tab,true);
+    renderSettings();renderStudents();renderProfile();renderShift();renderWeek();renderGrid();renderAtt();renderActs();renderAlerts();renderNotifRow();setTab(state.tab,true);
   }
 
   function applyCloudState(data){
@@ -1330,7 +1409,8 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
       viewShift:data.viewShift||'morning',
       alerts:Array.isArray(data.alerts)?data.alerts:[],
       done:data.done&&typeof data.done==='object'?data.done:{},
-      pack:data.pack&&typeof data.pack==='object'?data.pack:{}
+      pack:data.pack&&typeof data.pack==='object'?data.pack:{},
+      schools:data.schools&&typeof data.schools==='object'?data.schools:{}
     };
     state.students.forEach(function(s){
       if(!s.gender)s.gender='boy';if(!s.shift)s.shift='morning';
@@ -1434,6 +1514,82 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
   if(wCache)paintWeather(wCache);
   refreshWeather();setInterval(refreshWeather,30*60*1000);
 
+  /* ---------- menu: lesson timing + print ---------- */
+  var setKey=null;
+  function schoolList(){
+    var seen={},out=[];
+    state.students.forEach(function(s){var k=schoolKey(s);if(!seen[k]){seen[k]=1;out.push({k:k,name:String(s.school||'').trim()||'Без школо'})}});
+    if(!out.length)out.push({k:'*',name:'Основни поставки'});
+    return out;
+  }
+  function renderSettings(){
+    var list=schoolList();
+    if(!setKey||!list.some(function(x){return x.k===setKey}))setKey=cur()?schoolKey(cur()):list[0].k;
+    if(!list.some(function(x){return x.k===setKey}))setKey=list[0].k;
+    $('setSchool').innerHTML=list.map(function(x){return '<option value="'+esc(x.k)+'"'+(x.k===setKey?' selected':'')+'>'+esc(x.name)+'</option>'}).join('');
+    $('setSchool').disabled=list.length<2;
+    var c=cfgByKey(setKey),act=document.activeElement&&document.activeElement.id;
+    var f={setMs:c.ms,setAs:c.as,setLesson:c.lesson,setSmall:c.small,setBigM:c.bigM,setBigA:c.bigA};
+    Object.keys(f).forEach(function(id){if(act!==id)$(id).value=f[id]});
+    var o='';for(var i=1;i<N;i++)o+='<option value="'+i+'"'+(i===c.bigAfter?' selected':'')+'>'+i+'. час</option>';
+    $('setBigAfter').innerHTML=o;
+    var pm=periodsCfg('morning',c),pa=periodsCfg('afternoon',c);
+    $('setPrev').innerHTML='<div><span>Утринска</span><b>'+fmt(pm[0].from)+' – '+fmt(pm[N-1].to)+'</b></div><div><span>Попладневна</span><b>'+fmt(pa[0].from)+' – '+fmt(pa[N-1].to)+'</b></div>';
+    var w=$('prWho'),keep=w.value;
+    var opts='<option value="cur">'+(cur()?'Тековниот ученик ('+esc(String(cur().name).split(/\s+/)[0])+')':'Тековниот ученик')+'</option>';
+    if(state.students.length>1)opts+='<option value="all">Сите ученици</option>';
+    w.innerHTML=opts;if(keep==='all'&&state.students.length>1)w.value='all';
+    $('prWhoL').hidden=state.students.length<2;
+    $('btnPrint').disabled=!state.students.length;
+  }
+  function saveSettings(){
+    var c=clampCfg({ms:$('setMs').value,as:$('setAs').value,lesson:$('setLesson').value,small:$('setSmall').value,
+      bigM:$('setBigM').value,bigA:$('setBigA').value,bigAfter:$('setBigAfter').value});
+    var nm=(schoolList().filter(function(x){return x.k===setKey})[0]||{}).name||'';
+    state.schools[setKey]={name:nm,cfg:c};save();
+    renderAll();renderLive(new Date());
+  }
+  ['setMs','setAs','setLesson','setSmall','setBigM','setBigA','setBigAfter'].forEach(function(id){$(id).addEventListener('change',saveSettings)});
+  $('setSchool').addEventListener('change',function(){setKey=this.value;renderSettings()});
+  $('setReset').addEventListener('click',function(){delete state.schools[setKey];save();renderAll();renderLive(new Date());toast('Времињата се вратени на стандардни.')});
+
+  function printHtml(st){
+    var ps=periods(st.shift,st),c=cfgFor(st),sh=st.shift==='afternoon'?'Попладневна смена':'Утринска смена';
+    var a=dayDate(0),b=dayDate(4),sc=st.sched||[];
+    var h='<section class="ps-page"><header class="ps-head"><div><h1>Училишен распоред</h1><p class="ps-name">'+esc(st.name)+'</p></div><dl>'+
+      (st.school?'<div><dt>Школо</dt><dd>'+esc(st.school)+'</dd></div>':'')+(st.grade?'<div><dt>Одделение</dt><dd>'+esc(st.grade)+'</dd></div>':'')+
+      '<div><dt>Смена</dt><dd>'+sh+' · '+span(st.shift,st).replace(/ /g,'')+'</dd></div>'+
+      '<div><dt>Недела</dt><dd>'+dd(a)+' – '+dd(b)+'.'+b.getFullYear()+'</dd></div></dl></header>';
+    h+='<table class="ps-t"><thead><tr><th class="ps-h">Час</th>';
+    for(var d=0;d<5;d++)h+='<th>'+DAYS[d]+'<small>'+dd(dayDate(d))+'</small></th>';
+    h+='</tr></thead><tbody>';
+    ps.forEach(function(p,i){
+      h+='<tr><th class="ps-h"><b>'+p.n+'</b><span>'+fmt(p.from)+' – '+fmt(p.to)+'</span></th>';
+      for(var d=0;d<5;d++)h+='<td>'+esc((sc[d]&&sc[d][i])||'')+'</td>';
+      h+='</tr>';
+      if(i===c.bigAfter-1&&i<ps.length-1){var big=ps[i+1].from-p.to;h+='<tr class="ps-br"><td colspan="6">Голем одмор · '+fmt(p.to)+' – '+fmt(ps[i+1].from)+' ('+big+' мин)</td></tr>'}
+    });
+    h+='</tbody></table>';
+    var acts=st.acts||[];
+    if(acts.length){
+      h+='<h2 class="ps-h2">Дополнителни активности</h2><ul class="ps-acts">'+acts.map(function(x){
+        return '<li><b>'+esc(x.name)+'</b><span>'+esc((x.slots||[]).slice().sort(function(p,q){return p.d-q.d}).map(function(s){return DSHORT[s.d]+' '+s.from+'–'+s.to}).join(' · '))+'</span></li>';
+      }).join('')+'</ul>';
+    }
+    var n=new Date();
+    h+='<footer class="ps-foot">Училишен Ранец · отпечатено '+n.getDate()+'.'+pad(n.getMonth()+1)+'.'+n.getFullYear()+'</footer></section>';
+    return h;
+  }
+  function doPrint(){
+    var list=$('prWho').value==='all'?state.students:(cur()?[cur()]:[]);
+    if(!list.length){toast('Нема ученик за печатење.');return}
+    $('printSheet').innerHTML=list.map(printHtml).join('');
+    var done=function(){$('printSheet').innerHTML='';window.removeEventListener('afterprint',done)};
+    window.addEventListener('afterprint',done);
+    setTimeout(function(){window.print()},60);
+  }
+  $('btnPrint').addEventListener('click',doPrint);
+
   /* ---------- attendance (absences) ---------- */
   var ABS={sick:'Болен',excused:'Оправдано',unexcused:'Неоправдано'};
   var attSel=null,attOpen=false;
@@ -1526,7 +1682,7 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
   function liveInfo(n){
     var st=cur();if(!st)return null;
     var dow=(n.getDay()+6)%7,mins=n.getHours()*60+n.getMinutes()+n.getSeconds()/60;
-    var sh=st.shift==='afternoon'?'afternoon':'morning',P=periods(sh),sc=st.sched||[];
+    var sh=st.shift==='afternoon'?'afternoon':'morning',P=periods(sh,st),sc=st.sched||[],bA=cfgFor(st).bigAfter-1;
     var subj=function(i){return (sc[dow]&&sc[dow][i])||''};
     var acts=[];(st.acts||[]).forEach(function(a){(a.slots||[]).forEach(function(sl){
       if(sl.d===dow&&sl.from&&sl.to)acts.push({name:a.name,ci:a.ci,from:toMin(sl.from),to:toMin(sl.to)})})});
@@ -1546,7 +1702,7 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
           o.rem=remTxt(P[i].to-mins);o.pct=(mins-P[i].from)/(P[i].to-P[i].from);return o;
         }
         if(i<N-1&&mins>=P[i].to&&mins<P[i+1].from){
-          o.tone='break';o.k=i===1?'Голем одмор':'Одмор';o.t=(subj(i+1)||(P[i+1].n+'. час'))+' е следно';
+          o.tone='break';o.k=i===bA?'Голем одмор':'Одмор';o.t=(subj(i+1)||(P[i+1].n+'. час'))+' е следно';
           o.s=P[i+1].n+'. час почнува во '+fmt(P[i+1].from);
           o.rem=remTxt(P[i+1].from-mins);o.pct=(mins-P[i].to)/(P[i+1].from-P[i].to);return o;
         }
