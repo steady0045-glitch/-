@@ -113,10 +113,17 @@ svg{max-width:100%}
 /* ---------- ATTENDANCE ---------- */
 .r-sick{--rc:var(--m-strong)}.r-excused{--rc:var(--accent)}.r-unexcused{--rc:var(--danger)}
 .att{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
-.att-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin-bottom:12px}
-.att-head h3{margin:0;display:flex;align-items:center;gap:10px;font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.att-head h3 .ci{width:20px;height:20px;color:var(--ok)}
-.att-sum{display:flex;gap:14px;font-size:.78rem;font-weight:600;color:var(--muted)}
+.att-head{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--field);text-align:left;transition:border-color .15s}
+.att-head:hover{border-color:var(--line-2)}
+.att.open .att-head{border-color:var(--line-2)}
+.att-ti{display:flex;align-items:center;gap:12px;min-width:0}
+.att-ti > .ci{width:22px;height:22px;color:var(--ok)}
+.att-tt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.att-tt b{font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.att-chev{width:20px;height:20px;color:var(--muted);transition:transform .2s}
+.att.open .att-chev{transform:rotate(90deg)}
+.att-body{margin-top:12px}
+.att-sum{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:.76rem;font-weight:600;color:var(--muted)}
 .att-sum b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
 .att-days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .att-d{display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 2px 9px;border:1px solid var(--line);border-radius:12px;background:var(--field);color:var(--muted);transition:border-color .15s,background .15s;min-width:0}
@@ -593,10 +600,15 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
     <div class="daychips" id="dayChips" role="tablist" aria-label="Ден"></div>
     <div class="tablebox"><table id="grid"></table></div>
     <div class="att" id="att" hidden>
-      <div class="att-head"><h3><svg class="ci"><use href="#c-check"/></svg>Присуство</h3><div class="att-sum" id="attSum"></div></div>
-      <div class="att-days" id="attDays" role="group" aria-label="Присуство по ден"></div>
-      <div class="att-pick" id="attPick" hidden></div>
-      <ul class="att-log" id="attLog"></ul>
+      <button type="button" class="att-head" id="attToggle" aria-expanded="false" aria-controls="attBody">
+        <span class="att-ti"><svg class="ci"><use href="#c-check"/></svg><span class="att-tt"><b>Присуство</b><span class="att-sum" id="attSum"></span></span></span>
+        <svg class="ci att-chev"><use href="#c-next"/></svg>
+      </button>
+      <div class="att-body" id="attBody" hidden>
+        <div class="att-days" id="attDays" role="group" aria-label="Присуство по ден"></div>
+        <div class="att-pick" id="attPick" hidden></div>
+        <ul class="att-log" id="attLog"></ul>
+      </div>
     </div>
     <div class="info"><button type="button" class="ib" aria-expanded="false"><svg class="ci"><use href="#c-info"/></svg><span>Како работи</span></button><p class="itext" hidden><span id="rulesText"></span><br>Допри поле и впиши предмет. Промените се чуваат автоматски.</p></div>
   </section>
@@ -1425,7 +1437,14 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
 
   /* ---------- attendance (absences) ---------- */
   var ABS={sick:'Болен',excused:'Оправдано',unexcused:'Неоправдано'};
-  var attSel=null;
+  var attSel=null,attOpen=false;
+  try{attOpen=localStorage.getItem('ranec-att-open')==='1'}catch(e){}
+  function applyAttOpen(){
+    $('attBody').hidden=!attOpen;$('attToggle').setAttribute('aria-expanded',attOpen);
+    $('att').classList.toggle('open',attOpen);
+  }
+  function setAttOpen(v){attOpen=!!v;applyAttOpen();try{localStorage.setItem('ranec-att-open',attOpen?'1':'0')}catch(e){}}
+  $('attToggle').addEventListener('click',function(){setAttOpen(!attOpen)});
   function absOf(st,dt){return st&&st.absent?(st.absent[iso(dt)]||null):null}
   function abCls(d){var r=absOf(cur(),dayDate(d));return r?' abs r-'+r:''}
   function parseIso(k){var p=k.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
@@ -1440,7 +1459,7 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
   function renderAtt(){
     var st=cur(),box=$('att');
     if(!st||st.shift!==shift()){box.hidden=true;return}
-    box.hidden=false;
+    box.hidden=false;applyAttOpen();
     var today=startOfDay(new Date()),h='';
     for(var d=0;d<5;d++){
       var dt=dayDate(d),r=absOf(st,dt),future=startOfDay(dt)>today;
@@ -1497,7 +1516,7 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
     if(b.getAttribute('data-lv')==='back'){
       setAbsent(cur(),new Date(),'present');toast('Означено како присутен.');renderGrid();renderAtt();renderLive(new Date());
     }else{
-      weekOffset=0;attSel=dow;state.tab='sched';renderAll();
+      weekOffset=0;attSel=dow;state.tab='sched';setAttOpen(true);renderAll();
       var a=$('att');if(a&&a.scrollIntoView)a.scrollIntoView({behavior:'smooth',block:'center'});
     }
   });
