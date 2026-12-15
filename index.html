@@ -27,8 +27,8 @@
   --accent:#5fd0cf; --accent-ink:#06222a; --accent-soft:rgba(95,208,207,.12); --accent-line:rgba(95,208,207,.38);
   --glow:#f5b14c; --danger:#f0707f; --danger-soft:rgba(240,112,127,.12); --ok:#4cd6a0;
   --viber:#a99bff;
-  --m-bg:rgba(245,177,76,.10); --m-ink:#f7cf93; --m-strong:#f5b14c; --m-on:#f5b14c;
-  --a-bg:rgba(139,155,255,.12); --a-ink:#c3cbff; --a-strong:#8b9bff; --a-on:#a9b5ff;
+  --m-bg:rgba(76,214,160,.10); --m-ink:#a6efcf; --m-strong:#4cd6a0; --m-on:#4cd6a0;
+  --a-bg:rgba(245,177,76,.10); --a-ink:#f7cf93; --a-strong:#f5b14c; --a-on:#f5b14c;
 
   --d0-bg:rgba(122,156,255,.10); --d0-ink:#b7caff; --d0-strong:#7a9cff;
   --d1-bg:rgba(76,199,154,.10);  --d1-ink:#a4ecd0; --d1-strong:#4cc79a;
@@ -51,8 +51,8 @@
 html{background:var(--bg);color-scheme:dark;padding-top:var(--safe-t);-webkit-text-size-adjust:100%}
 html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;transition:opacity .4s;
   background:radial-gradient(900px 460px at 50% -120px,rgba(95,208,207,.10),transparent 70%),linear-gradient(180deg,var(--bg-2),var(--bg) 420px)}
-html[data-shift="morning"]::before{background:radial-gradient(900px 460px at 50% -120px,rgba(245,177,76,.11),transparent 70%),linear-gradient(180deg,var(--bg-2),var(--bg) 420px)}
-html[data-shift="afternoon"]::before{background:radial-gradient(900px 460px at 50% -120px,rgba(139,155,255,.13),transparent 70%),linear-gradient(180deg,var(--bg-2),var(--bg) 420px)}
+html[data-shift="morning"]::before{background:radial-gradient(900px 460px at 50% -120px,rgba(76,214,160,.12),transparent 70%),linear-gradient(180deg,var(--bg-2),var(--bg) 420px)}
+html[data-shift="afternoon"]::before{background:radial-gradient(900px 460px at 50% -120px,rgba(245,177,76,.12),transparent 70%),linear-gradient(180deg,var(--bg-2),var(--bg) 420px)}
 body{margin:0;background:transparent;color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
   min-height:100vh;padding-bottom:calc(104px + var(--safe-b));-webkit-font-smoothing:antialiased}
 .wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -236,7 +236,8 @@ body.locked .menu-sec{display:none}
 .lv-dot{width:8px;height:8px;border-radius:50%;background:var(--lv);position:relative;flex:none}
 .live.lesson .lv-dot::after,.live.act .lv-dot::after,.live.break .lv-dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--lv);animation:lvPing 1.8s ease-out infinite}
 @keyframes lvPing{to{transform:scale(3);opacity:0}}
-.lv-t{margin-top:4px;font-size:1.2rem;font-weight:800;letter-spacing:-.01em;line-height:1.2;overflow-wrap:anywhere}
+.lv-t{margin-top:4px;font-size:1.2rem;font-weight:800;letter-spacing:-.01em;line-height:1.2;overflow-wrap:anywhere;display:flex;align-items:center;gap:10px}
+.lv-t .lv-sub{width:28px;height:28px;flex:none;color:var(--lv);opacity:.9}
 .lv-s{margin-top:3px;font-size:.82rem;font-weight:600;color:var(--muted);overflow-wrap:anywhere}
 .lv-r{text-align:right;display:flex;flex-direction:column;align-items:flex-end;white-space:nowrap}
 .lv-r small{font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -254,8 +255,8 @@ body.locked .menu-sec{display:none}
 .tabs.inline .tab > span{display:flex;flex-direction:column;font-weight:700;font-size:.92rem;line-height:1.2;white-space:nowrap}
 .tabs.inline .tab small{margin:2px 0 0;font-size:.74rem;font-weight:600;color:var(--faint);font-variant-numeric:tabular-nums}
 .tabs.inline .tab[aria-selected="true"] .ci{opacity:1}
-.tabs.inline .tab[data-shift="morning"][aria-selected="true"]{background:var(--m-bg);border-color:rgba(245,177,76,.45);color:var(--m-ink)}
-.tabs.inline .tab[data-shift="afternoon"][aria-selected="true"]{background:var(--a-bg);border-color:rgba(139,155,255,.5);color:var(--a-ink)}
+.tabs.inline .tab[data-shift="morning"][aria-selected="true"]{background:var(--m-bg);border-color:rgba(76,214,160,.45);color:var(--m-ink)}
+.tabs.inline .tab[data-shift="afternoon"][aria-selected="true"]{background:var(--a-bg);border-color:rgba(245,177,76,.5);color:var(--a-ink)}
 .tabs.inline .tab[aria-selected="true"] small{color:inherit;opacity:.8}
 main{display:grid;gap:14px;padding-top:14px}
 .stack{display:grid;gap:14px}
@@ -305,7 +306,7 @@ main{display:grid;gap:14px;padding-top:14px}
 .pg .prof{align-items:stretch;min-height:84px}
 .pg .pinfo{align-self:center}
 .pg .pph{align-self:stretch;width:84px;height:auto;min-height:0;margin-top:-54px;contain:size}
-.pph.shift-morning{border-color:rgba(245,177,76,.5)}.pph.shift-afternoon{border-color:rgba(139,155,255,.55)}
+.pph.shift-morning{border-color:rgba(76,214,160,.5)}.pph.shift-afternoon{border-color:rgba(245,177,76,.55)}
 .pph img{width:100%;height:100%;object-fit:cover;display:block}
 .pph svg.ci{width:100%;height:100%;padding:16px;background:transparent}
 .pinfo{min-width:0}
@@ -324,7 +325,7 @@ main{display:grid;gap:14px;padding-top:14px}
 .pg .pc .li:last-child{width:32px;height:32px;padding:7px;border-radius:50%;background:rgba(76,214,160,.12);stroke:var(--ok);margin:0}
 .pg .pc.none{opacity:.55}
 .pg .pc.none .li:last-child{display:none}
-.notif{display:flex;align-items:center;gap:12px;margin-top:12px;background:var(--m-bg);border:1px solid rgba(245,177,76,.3);border-radius:var(--r-md);padding:10px 12px;font-size:.8rem;font-weight:600;color:var(--m-ink)}
+.notif{display:flex;align-items:center;gap:12px;margin-top:12px;background:var(--m-bg);border:1px solid rgba(76,214,160,.3);border-radius:var(--r-md);padding:10px 12px;font-size:.8rem;font-weight:600;color:var(--m-ink)}
 .notif .ci{width:20px;height:20px;color:var(--m-strong)}
 .notif span{flex:1;min-width:0}
 .notif button{border:1px solid var(--m-strong);background:transparent;color:var(--m-strong);font-weight:800;border-radius:10px;padding:7px 12px;font-size:.8rem}
@@ -559,8 +560,8 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
   <symbol id="c-act" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.8l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8Z"/></g></symbol>
   <symbol id="c-plus" viewBox="0 0 24 24"><g fill="none" stroke="#2cf0a0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></g></symbol>
   <symbol id="c-trash" viewBox="0 0 24 24"><g fill="none" stroke="#ff5577" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M9 7V4.5h6V7M7 7l1 13h8l1-13M10.5 11v6M13.5 11v6"/></g></symbol>
-  <symbol id="c-morning" viewBox="0 0 24 24"><g fill="none" stroke="#ffb23d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 18h17M7 18a5 5 0 0 1 10 0M12 5.5v3M5.4 9.4l2 2M18.6 9.4l-2 2"/></g></symbol>
-  <symbol id="c-after" viewBox="0 0 24 24"><g fill="none" stroke="#8e9bff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.7"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M6 18l1.4-1.4M16.6 7.4 18 6"/></g></symbol>
+  <symbol id="c-morning" viewBox="0 0 24 24"><g fill="none" stroke="#4cd6a0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 18h17M7 18a5 5 0 0 1 10 0M12 5.5v3M5.4 9.4l2 2M18.6 9.4l-2 2"/></g></symbol>
+  <symbol id="c-after" viewBox="0 0 24 24"><g fill="none" stroke="#f5b14c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.7"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M6 18l1.4-1.4M16.6 7.4 18 6"/></g></symbol>
   <symbol id="c-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2.2"/><path d="M11 18h2"/></g></symbol>
   <symbol id="c-call" viewBox="0 0 24 24"><g fill="none" stroke="#2cf0a0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h3l1.5 4-2 1.3a11 11 0 0 0 5.2 5.2L15 12.5l4 1.5v3a2 2 0 0 1-2 2A13 13 0 0 1 4 6a2 2 0 0 1 2-2Z"/></g></symbol>
   <symbol id="c-school" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6M5 10v9h14v-9M10 19v-5h4v5"/></g></symbol>
@@ -578,6 +579,21 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
   <symbol id="c-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.7" r=".6" fill="currentColor"/></g></symbol>
   <symbol id="c-break" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 17.5h5M10 20.5h4M12 3.5a5.6 5.6 0 0 0-3.4 10.1c.6.5.9 1.2.9 2v.4h5v-.4c0-.8.3-1.5.9-2A5.6 5.6 0 0 0 12 3.5Z"/></g></symbol>
   <symbol id="c-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6.5V5a3 3 0 0 1 6 0v1.5M6.5 8.5h11a1.5 1.5 0 0 1 1.5 1.5v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-9a1.5 1.5 0 0 1 1.5-1.5ZM9 14h6M9 17.5h6"/></g></symbol>
+  <!-- Subject icons for live status -->
+  <symbol id="sub-math" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h6M5 12h4M5 17h6M14 7l5 10M19 7l-5 10"/></g></symbol>
+  <symbol id="sub-lang" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h10a2 2 0 0 1 2 2v12l-3-2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M8 10h6M8 13h4"/></g></symbol>
+  <symbol id="sub-eng" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></g></symbol>
+  <symbol id="sub-hist" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20h14M7 20V9l5-3 5 3v11M9 12h6M9 15h6"/></g></symbol>
+  <symbol id="sub-geo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M7.5 5.5c2 3 2 10 0 13M16.5 5.5c-2 3-2 10 0 13"/></g></symbol>
+  <symbol id="sub-bio" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9M12 9c-3-4-7-5-7-5s1 5 4 7M12 9c3-4 7-5 7-5s-1 5-4 7"/><circle cx="12" cy="9" r="1.5"/></g></symbol>
+  <symbol id="sub-chem" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v5.5L5.5 18a2.5 2.5 0 0 0 2.2 3.7h8.6a2.5 2.5 0 0 0 2.2-3.7L14 8.5V3"/><path d="M8.5 14h7"/></g></symbol>
+  <symbol id="sub-phys" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"/><path d="M12 4v2.5M12 17.5V20M4 12h2.5M17.5 12H20M6.3 6.3l1.8 1.8M15.9 15.9l1.8 1.8M6.3 17.7l1.8-1.8M15.9 8.1l1.8-1.8"/></g></symbol>
+  <symbol id="sub-it" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></g></symbol>
+  <symbol id="sub-art" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.6"/><circle cx="15" cy="10" r="1.6"/><circle cx="12" cy="14.5" r="1.6"/><path d="M7 7.5c1.5-1 3-1 4-1M17 7.5c-1.5-1-3-1-4-1"/></g></symbol>
+  <symbol id="sub-music" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.5"/><circle cx="17" cy="16" r="2.5"/></g></symbol>
+  <symbol id="sub-sport" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3c2.5 2.5 4 5.5 4 9s-1.5 6.5-4 9M12 3c-2.5 2.5-4 5.5-4 9s1.5 6.5 4 9M3.5 9.5h17M3.5 14.5h17"/></g></symbol>
+  <symbol id="sub-tech" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5 17 4l3 3-2.5 2.5M9 14l-5.5 5.5a1.5 1.5 0 0 0 2.1 2.1L11 16"/><path d="M13 8l3 3"/></g></symbol>
+  <symbol id="sub-default" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/><path d="M14 4v4h4M8 12h8M8 16h5"/></g></symbol>
   <!-- Activity marker shapes -->
   <symbol id="s0" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/></symbol>
   <symbol id="s1" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="13" height="13" rx="3.4" fill="currentColor"/></symbol>
@@ -1912,7 +1928,67 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
 
   /* ---------- live status: what the student is doing right now ---------- */
   var liveKey='';
-  function remTxt(m){m=Math.max(1,Math.ceil(m));if(m<60)return m+' мин';var h=Math.floor(m/60),r=m%60;return h+' ч'+(r?' '+r+' мин':'')}
+  function remTxt(m){
+    m=Math.max(1,Math.ceil(m));
+    if(m<60)return m+' мин';
+    var d=Math.floor(m/1440),h=Math.floor((m%1440)/60),r=m%60;
+    if(d)return d+' д'+(h?' '+h+' ч':'')+(r&&!h?' '+r+' мин':'');
+    return h+' ч'+(r?' '+r+' мин':'');
+  }
+  function subIcon(name){
+    if(!name)return 'sub-default';
+    var t=String(name).toLowerCase().replace(/\s+/g,' ');
+    if(/матем|math|алгебр|геометр|број/.test(t))return 'sub-math';
+    if(/македон|јазик|лит|пишув|чита|грам/.test(t))return 'sub-lang';
+    if(/англис|герман|франц|италиј|шпанс|странск|English|Deutsch|français/.test(t))return 'sub-eng';
+    if(/истор|истори/.test(t))return 'sub-hist';
+    if(/географ|геогр/.test(t))return 'sub-geo';
+    if(/биолог|природ|еколог|живот/.test(t))return 'sub-bio';
+    if(/хемиј|chem/.test(t))return 'sub-chem';
+    if(/физик|phys/.test(t))return 'sub-phys';
+    if(/информ|компју|програ|coding|IT|ICT/.test(t))return 'sub-it';
+    if(/ликов|уметн|црта|слик|art/.test(t))return 'sub-art';
+    if(/музич|пее|ноти|music/.test(t))return 'sub-music';
+    if(/физич|спорт|телес|физ\.? ?восп|фвс|sport|pe\b/.test(t))return 'sub-sport';
+    if(/технич|технол|занает|работ/.test(t))return 'sub-tech';
+    if(/граѓан|етик|верск|религ/.test(t))return 'sub-lang';
+    return 'sub-default';
+  }
+  function findNextEvent(st,n){
+    /* Find the next lesson or activity starting after now, looking up to 7 days ahead */
+    var nowMins=n.getHours()*60+n.getMinutes()+n.getSeconds()/60;
+    var sh=st.shift==='afternoon'?'afternoon':'morning',P=periods(sh,st),sc=st.sched||[];
+    var best=null;
+    for(var dayOff=0;dayOff<=7;dayOff++){
+      var d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+dayOff);
+      var dDow=(d.getDay()+6)%7;
+      var isSchool=dDow<5;
+      var dayStart=dayOff===0?nowMins:-1;
+      /* Activities that day */
+      (st.acts||[]).forEach(function(a){(a.slots||[]).forEach(function(sl){
+        if(sl.d!==dDow||!sl.from||!sl.to)return;
+        var from=toMin(sl.from);
+        if(from<=dayStart)return;
+        var absMin=dayOff*24*60+from;
+        if(!best||absMin<best.absMin)best={kind:'act',name:a.name,ci:a.ci,from:from,dayOff:dayOff,d:d,dow:dDow,absMin:absMin};
+      })});
+      /* First lesson that day (only school days) */
+      if(isSchool&&P.length){
+        var from=P[0].from;
+        if(from>dayStart){
+          var sub=(sc[dDow]&&sc[dDow][0])||'';
+          var absMin=dayOff*24*60+from;
+          if(!best||absMin<best.absMin)best={kind:'lesson',name:sub||('1. час'),from:from,dayOff:dayOff,d:d,dow:dDow,absMin:absMin,period:1,subj:sub};
+        }
+      }
+    }
+    return best;
+  }
+  function dayLabel(dayOff,d){
+    if(dayOff===0)return 'денес';
+    if(dayOff===1)return 'утре';
+    return DAYFULL[(d.getDay()+6)%7];
+  }
   function liveInfo(n){
     var st=cur();if(!st)return null;
     var dow=(n.getDay()+6)%7,mins=n.getHours()*60+n.getMinutes()+n.getSeconds()/60;
@@ -1923,8 +1999,7 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
     acts.sort(function(x,y){return x.from-y.from});
     var curA=null,nextA=null;
     acts.forEach(function(a){if(mins>=a.from&&mins<a.to&&!curA)curA=a;else if(a.from>mins&&!nextA)nextA=a});
-    var nextLine=nextA?'Следна активност: '+nextA.name+' во '+fmt(nextA.from)+' · за '+remTxt(nextA.from-mins):'';
-    var o={tone:'idle',k:'',t:'',s:'',rem:'',pct:0,n:nextLine,sh:sh,ci:0,r:'',btn:''};
+    var o={tone:'idle',k:'',t:'',s:'',rem:'',pct:0,n:'',sh:sh,ci:0,r:'',btn:'',icon:''};
     var school=dow<5,ab=school&&st.absent&&st.absent[iso(n)];
     
     if(ab){o.tone='absent';o.r=ab;o.k='Отсутен';o.t='Денес не е на училиште';o.s=ABS[ab]||'';o.n='';return o}
@@ -1932,11 +2007,13 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
       for(var i=0;i<N;i++){
         if(mins>=P[i].from&&mins<P[i].to){
           o.tone='lesson';o.k=P[i].n+'. час';o.t=subj(i)||'Час без предмет';
+          o.icon=subIcon(subj(i));
           o.s='до '+fmt(P[i].to)+(i<N-1?' · следно: '+(subj(i+1)||(P[i+1].n+'. час')):' · последен час');
           o.rem=remTxt(P[i].to-mins);o.pct=(mins-P[i].from)/(P[i].to-P[i].from);return o;
         }
         if(i<N-1&&mins>=P[i].to&&mins<P[i+1].from){
           o.tone='break';o.k=i===bA?'Голем одмор':'Одмор';o.t=(subj(i+1)||(P[i+1].n+'. час'))+' е следно';
+          o.icon=subIcon(subj(i+1));
           o.s=P[i+1].n+'. час почнува во '+fmt(P[i+1].from);
           o.rem=remTxt(P[i+1].from-mins);o.pct=(mins-P[i].to)/(P[i+1].from-P[i].to);return o;
         }
@@ -1947,11 +2024,31 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
       o.rem=remTxt(curA.to-mins);o.pct=(mins-curA.from)/(curA.to-curA.from);o.n='';return o;
     }
     if(school&&mins<P[0].from){
-      o.tone='soon';o.k='Наскоро';o.t='Часовите почнуваат во '+fmt(P[0].from);
-      o.s='1. час: '+(subj(0)||'без предмет');o.rem=remTxt(P[0].from-mins);return o;
+      o.tone='soon';o.k='Наскоро';o.t=subj(0)||'1. час';
+      o.icon=subIcon(subj(0));
+      o.s='почнува во '+fmt(P[0].from);
+      o.rem=remTxt(P[0].from-mins);return o;
     }
-    if(school){o.k='Крај';o.t='Часовите завршија';o.s=nextA?'':'Слободно до крајот на денот';return o}
-    o.k='Слободен ден';o.t=dow===5?'Сабота':'Недела';o.s=nextA?'':'Нема активности денес';return o;
+    /* After last lesson/activity today (or weekend): always show the next upcoming thing */
+    if(nextA){
+      o.tone='soon';o.k='Следно';o.t=nextA.name;
+      o.s='почнува во '+fmt(nextA.from)+' · денес';
+      o.rem=remTxt(nextA.from-mins);o.pct=0;o.n='';
+      return o;
+    }
+    var nx=findNextEvent(st,n);
+    if(nx){
+      o.tone='soon';o.k='Следно';
+      o.t=nx.name;
+      if(nx.kind==='lesson')o.icon=subIcon(nx.subj||nx.name);
+      if(nx.kind==='act')o.ci=nx.ci;
+      var when=dayLabel(nx.dayOff,nx.d);
+      o.s=(nx.kind==='lesson'?'1. час · ':'')+when+' во '+fmt(nx.from);
+      var remMins=nx.absMin-mins;
+      o.rem=remTxt(remMins);o.pct=0;o.n='';
+      return o;
+    }
+    o.k='Слободно';o.t='Нема распоред';o.s='Додај часови или активности';return o;
   }
   function renderLive(n){
     var el=$('live');if(!el)return;
@@ -1959,11 +2056,12 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
     if(!o){el.hidden=true;liveKey='';return}
     el.hidden=false;
     var nm=(cur().name||'').split(/\s+/)[0];
-    var html='<div class="lv-l"><span class="lv-k"><i class="lv-dot"></i>'+esc(o.k)+(nm?' · '+esc(nm):'')+'</span><b class="lv-t">'+esc(o.t)+'</b>'+(o.s?'<span class="lv-s">'+esc(o.s)+'</span>':'')+'</div>'+
+    var iconHtml=o.icon?'<svg class="lv-sub" aria-hidden="true"><use href="#'+o.icon+'"/></svg>':'';
+    var html='<div class="lv-l"><span class="lv-k"><i class="lv-dot"></i>'+esc(o.k)+(nm?' · '+esc(nm):'')+'</span><b class="lv-t">'+iconHtml+esc(o.t)+'</b>'+(o.s?'<span class="lv-s">'+esc(o.s)+'</span>':'')+'</div>'+
       (o.rem?'<div class="lv-r"><small>уште</small><b>'+esc(o.rem)+'</b></div>':'')+
       (o.rem?'<div class="lv-bar"><i></i></div>':'')+(o.n?'<div class="lv-n">'+esc(o.n)+'</div>':'')+
       '';
-    var key=o.tone+'|'+o.sh+'|'+o.ci+'|'+html;
+    var key=o.tone+'|'+o.sh+'|'+o.ci+'|'+o.icon+'|'+html;
     if(key!==liveKey){liveKey=key;el.className='live '+o.tone+' sh-'+o.sh+(o.tone==='act'?' ac'+o.ci:'')+(o.r?' r-'+o.r:'');el.innerHTML=html}
     var b=el.querySelector('.lv-bar i');if(b)b.style.width=Math.max(0,Math.min(1,o.pct))*100+'%';
   }
