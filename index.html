@@ -68,6 +68,9 @@ svg{max-width:100%}
 .dc2{--c-bg:var(--d2-bg);--c-ink:var(--d2-ink);--c-strong:var(--d2-strong)}.dc3{--c-bg:var(--d3-bg);--c-ink:var(--d3-ink);--c-strong:var(--d3-strong)}
 .dc4{--c-bg:var(--d4-bg);--c-ink:var(--d4-ink);--c-strong:var(--d4-strong)}.dc5{--c-bg:var(--d5-bg);--c-ink:var(--d5-ink);--c-strong:var(--d5-strong)}
 .dc6{--c-bg:var(--d6-bg);--c-ink:var(--d6-ink);--c-strong:var(--d6-strong)}
+/* only the current day carries its colour; every other day stays neutral */
+#grid th[class*="dc"]:not(.today),#grid td[class*="dc"]:not(.today),.dchip:not(.today),.week > li:not(.today){--c-bg:var(--card-2);--c-ink:var(--ink-2);--c-strong:var(--muted)}
+.dchip[aria-selected="true"]:not(.today){border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
 .ac0{--a-c:var(--ac0-c);--a-bgc:var(--ac0-bg);--a-inkc:var(--ac0-ink)}.ac1{--a-c:var(--ac1-c);--a-bgc:var(--ac1-bg);--a-inkc:var(--ac1-ink)}
 .ac2{--a-c:var(--ac2-c);--a-bgc:var(--ac2-bg);--a-inkc:var(--ac2-ink)}.ac3{--a-c:var(--ac3-c);--a-bgc:var(--ac3-bg);--a-inkc:var(--ac3-ink)}
 
@@ -93,6 +96,13 @@ svg{max-width:100%}
 .emblem .mark svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 8px 16px rgba(0,0,0,.4))}
 .emblem .brand{display:flex;flex-direction:column;min-width:0}
 .emblem .brand b{font-size:1.45rem;font-weight:800;letter-spacing:-.02em;line-height:1.1;background:linear-gradient(90deg,#eaf0fa,#b9c4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.emblem .brand .ticker{display:block;width:0;min-width:100%;overflow:hidden;margin-top:7px;padding:5px 0;border-block:1px solid var(--line-2);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.tk-track{display:flex;width:max-content;animation:tkmove 16s linear infinite}
+.tk-g{display:flex;align-items:center;flex:none}
+.tk-g em{font-style:normal;font-size:.7rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
+.tk-g i{width:5px;height:5px;margin:0 16px;border-radius:50%;background:var(--accent);flex:none}
+@keyframes tkmove{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tk-track{animation:none}}
 .emblem .brand span{margin-top:5px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .emblem svg *{transform-box:fill-box;transform-origin:center}
 .em-orbit{transform-box:view-box;transform-origin:60px 60px;animation:emSpin 14s linear infinite}
@@ -122,6 +132,7 @@ svg{max-width:100%}
 .att-chev{width:20px;height:20px;color:var(--muted);transition:transform .2s}
 .att.open .att-chev{transform:rotate(90deg)}
 .att-body{margin-top:12px}
+.att-body .att-sum{margin-bottom:12px}
 .att-sum{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:.76rem;font-weight:600;color:var(--muted)}
 .att-sum b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
 .att-days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
@@ -380,7 +391,7 @@ main{display:grid;gap:14px;padding-top:14px}
 .wk-today[disabled]{opacity:.5;cursor:default}
 
 /* ---------- BOTTOM NAV ---------- */
-.tabs:not(.inline){position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + var(--safe-b));z-index:40;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:min(440px,calc(100% - 24px));padding:6px;background:rgba(14,21,38,.92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--line-2);border-radius:22px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.tabs:not(.inline){position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + var(--safe-b));z-index:40;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;width:min(480px,calc(100% - 24px));padding:6px;background:rgba(14,21,38,.92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--line-2);border-radius:22px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
 .tabs:not(.inline) .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;padding:7px 4px;border:0;background:transparent;border-radius:16px;font-weight:700;font-size:.72rem;letter-spacing:.01em;color:var(--muted);transition:background .2s,color .2s}
 .tabs:not(.inline) .tab .ci{width:24px;height:24px;color:currentColor}
 .tabs:not(.inline) .tab > span{display:block;white-space:nowrap}
@@ -407,6 +418,7 @@ tr.nowrow .slotcell .nn{background:var(--accent);color:var(--accent-ink);border-
 tr.nowrow .tm .ts{color:var(--accent)}
 td{padding:0}
 td input{width:100%;min-width:0;height:44px;border:1px solid color-mix(in srgb,var(--c-strong) 22%,transparent);border-radius:12px;padding:0 8px;background:var(--c-bg);color:var(--c-ink);font-weight:700;font-size:.88rem;text-align:center;transition:border-color .15s,box-shadow .15s}
+td.today input:not(:placeholder-shown){background:color-mix(in srgb,var(--c-strong) 14%,var(--card-2))}
 td input::placeholder{color:var(--faint);font-weight:500}
 td input:placeholder-shown{background:transparent;border:1px dashed var(--line)}
 td input:hover{border-color:color-mix(in srgb,var(--c-strong) 55%,transparent)}
@@ -426,6 +438,19 @@ td.empty{height:auto;padding:20px}
   td input{height:48px;font-size:.98rem}
   th.slot{width:96px}
 }
+
+/* ---------- BIG BREAK ---------- */
+.brk-date{text-align:center;margin:12px 0 14px;font-weight:800;font-size:.92rem;color:var(--ink)}
+.brk-date small{display:block;font-size:.72rem;font-weight:600;color:var(--muted);margin-top:1px}
+.brk-list{display:grid;gap:10px}
+@media (min-width:720px){.brk-list{grid-template-columns:1fr 1fr}}
+.bk{position:relative;padding:14px 14px 14px 16px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--card-2);overflow:hidden}
+.bk::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--k)}
+.bk-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.bk-cat{font-size:.68rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--k)}
+.bk-who{font-size:.64rem;font-weight:700;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line-2);border-radius:999px;padding:2px 8px}
+.bk h3{margin:0 0 4px;font-size:.98rem;font-weight:800;color:var(--ink);line-height:1.3}
+.bk p{margin:0;font-size:.88rem;line-height:1.55;color:var(--ink-2)}
 
 /* ---------- ACTIVITIES ---------- */
 form.act{display:grid;gap:14px}
@@ -551,6 +576,7 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
   <symbol id="c-next" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></g></symbol>
 
   <symbol id="c-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.7" r=".6" fill="currentColor"/></g></symbol>
+  <symbol id="c-break" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 17.5h5M10 20.5h4M12 3.5a5.6 5.6 0 0 0-3.4 10.1c.6.5.9 1.2.9 2v.4h5v-.4c0-.8.3-1.5.9-2A5.6 5.6 0 0 0 12 3.5Z"/></g></symbol>
   <symbol id="c-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6.5V5a3 3 0 0 1 6 0v1.5M6.5 8.5h11a1.5 1.5 0 0 1 1.5 1.5v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-9a1.5 1.5 0 0 1 1.5-1.5ZM9 14h6M9 17.5h6"/></g></symbol>
   <!-- Activity marker shapes -->
   <symbol id="s0" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/></symbol>
@@ -588,7 +614,7 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
           <path d="M51 44v-3a9 9 0 0 1 18 0v3"/><rect x="40" y="44" width="40" height="40" rx="12"/><path d="M40 60h40"/><rect x="50" y="68" width="20" height="10" rx="4"/>
         </g>
       </svg></div>
-      <div class="brand"><b>Училишен Ранец</b><span>Распоред · Активности · Ранец</span></div>
+      <div class="brand"><b>Училишен Ранец</b><span class="ticker" aria-label="Распоред, Активности, Ранец"><span class="tk-track" aria-hidden="true"><span class="tk-g"><em>Распоред</em><i></i><em>Активности</em><i></i><em>Ранец</em><i></i></span><span class="tk-g"><em>Распоред</em><i></i><em>Активности</em><i></i><em>Ранец</em><i></i></span></span></span></div>
     </div>
     <div class="live" id="live" role="group" aria-label="Што се случува сега" hidden></div>
     <div class="clock"><div class="t" id="clockT">00<i>:</i>00<i>:</i>00</div><div class="d" id="clockD"></div></div>
@@ -660,11 +686,12 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
     <div class="tablebox"><table id="grid"></table></div>
     <div class="att" id="att" hidden>
       <button type="button" class="att-head" id="attToggle" aria-expanded="false" aria-controls="attBody">
-        <span class="att-ti"><svg class="ci"><use href="#c-check"/></svg><span class="att-tt"><b>Присуство</b><span class="att-sum" id="attSum"></span></span></span>
+        <span class="att-ti"><svg class="ci"><use href="#c-check"/></svg><span class="att-tt"><b>Отсуство</b></span></span>
         <svg class="ci att-chev"><use href="#c-next"/></svg>
       </button>
       <div class="att-body" id="attBody" hidden>
-        <div class="att-days" id="attDays" role="group" aria-label="Присуство по ден"></div>
+        <div class="att-sum" id="attSum"></div>
+        <div class="att-days" id="attDays" role="group" aria-label="Отсуство по ден"></div>
         <div class="att-pick" id="attPick" hidden></div>
         <ul class="att-log" id="attLog"></ul>
       </div>
@@ -717,12 +744,21 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
       <div id="packBody"></div>
     </section>
   </div>
+  <div class="stack" id="panel-break" role="tabpanel" aria-labelledby="tab-break" hidden>
+    <section class="card brk">
+      <div class="card-head"><h2><svg class="ci"><use href="#c-break"/></svg><span>Голем одмор</span></h2></div>
+      <p class="packsub">Дневни совети и теми за ученици и родители</p>
+      <div class="brk-date" id="brkDate"></div>
+      <div class="brk-list" id="brkList"></div>
+    </section>
+  </div>
 </main>
 
 <nav class="tabs" role="tablist">
   <button class="tab" role="tab" id="tab-sched" aria-selected="true" aria-controls="panel-sched"><svg class="ci"><use href="#c-cal"/></svg><span>Распоред</span></button>
   <button class="tab" role="tab" id="tab-acts" aria-selected="false" aria-controls="panel-acts"><svg class="ci"><use href="#c-act"/></svg><span>Активности</span></button>
   <button class="tab" role="tab" id="tab-pack" aria-selected="false" aria-controls="panel-pack"><svg class="ci"><use href="#c-bag"/></svg><span>Ранец</span></button>
+  <button class="tab" role="tab" id="tab-break" aria-selected="false" aria-controls="panel-break"><svg class="ci"><use href="#c-break"/></svg><span>Голем одмор</span></button>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -842,7 +878,7 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
     if(raw){
       var p=JSON.parse(raw);
       if(p&&p.students){
-        state.students=p.students;state.cur=p.cur;state.tab=(p.tab==='acts'||p.tab==='pack')?p.tab:'sched';state.viewShift=p.viewShift||'morning';
+        state.students=p.students;state.cur=p.cur;state.tab=(p.tab==='acts'||p.tab==='pack'||p.tab==='break')?p.tab:'sched';state.viewShift=p.viewShift||'morning';
         state.alerts=p.alerts||[];state.done=p.done||{};state.pack=p.pack||{};state.schools=(p.schools&&typeof p.schools==='object')?p.schools:{};
         state.students.forEach(function(s){
           if(!s.gender)s.gender='boy';if(!s.shift)s.shift='morning';
@@ -1131,7 +1167,7 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
     h+='</tr></thead><tbody>';
     ps.forEach(function(p,i){
       h+='<tr data-p="'+i+'"><th class="slot" scope="row"><div class="slotcell"><span class="nn">'+p.n+'</span><span class="tm"><span class="ts">'+fmt(p.from)+'</span><span class="te">'+fmt(p.to)+'</span></span></div></th>';
-      for(var d=0;d<5;d++)h+='<td class="dc'+d+(d===selDay?' sel':'')+abCls(d)+'"><input data-d="'+d+'" data-p="'+i+'" maxlength="30" placeholder="+" aria-label="'+DAYS[d]+' '+dd(dayDate(d))+', '+p.n+'. час" value="'+esc(s[d][i]||'')+'"></td>';
+      for(var d=0;d<5;d++)h+='<td class="dc'+d+(d===selDay?' sel':'')+(isToday(dayDate(d))?' today':'')+abCls(d)+'"><input data-d="'+d+'" data-p="'+i+'" maxlength="30" placeholder="+" aria-label="'+DAYS[d]+' '+dd(dayDate(d))+', '+p.n+'. час" value="'+esc(s[d][i]||'')+'"></td>';
       h+='</tr>';
     });
     tb.innerHTML=h+'</tbody>';
@@ -1260,12 +1296,191 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
     t.hidden=!open;b.setAttribute('aria-expanded',open?'true':'false');
   });
 
+  /* ---------- Голем одмор: дневни образовни содржини ---------- */
+  var BRK_CATS=[
+   {id:'learn',n:'Совет за учење',w:'Ученици',h:172,fix:1,a:[
+    ['Помодоро техника','Учи 25 минути без прекин, па одмори 5. По четири круга направи подолг одмор од 15–20 минути. Кратките рамки го држат вниманието.'],
+    ['Објасни го со свои зборови','Затвори ја книгата и објасни ја лекцијата на глас, како да го учиш некој помлад. Каде ќе запнеш, тоа е делот за повторување.'],
+    ['Распоредено повторување','Повтори го градивото истиот ден, па утре, по 3 дена и по една недела. Така учењето оди во долгорочната меморија.'],
+    ['Тешкото прво','Најтешкиот предмет остави го за почеток на учењето, додека си најодморен. Полесните оставија за крај.'],
+    ['Тивок агол','Телефонот нека биде во друга соба додека учиш. Само гледањето на екранот го намалува вниманието.'],
+    ['Мисловна мапа','Стави ја главната тема во средина и од неа повлечи гранки со поими. Цртањето на врски го олеснува разбирањето.'],
+    ['Прашај „зошто?“','Не запамтувај само факти. Прашај зошто е така и што би се случило да е поинаку. Тоа е вистинско разбирање.'],
+    ['Тестирај се сам','Читањето повторно е помалку ефикасно од тоа сам да си поставиш прашања и да одговараш без да гледаш.'],
+    ['Сонот е дел од учењето','Додека спиеш, мозокот го средува наученото. Пред тест подобро е да спиеш доволно отколку да учиш до доцна.'],
+    ['Бележи со свои зборови','Препишувањето дословно е пасивно. Кратка белешка со свои зборови и скица те тера да размислуваш.'],
+    ['Мал план за вечерва','Запиши ги 3 работи што мора да ги завршиш денес. Штом ги пречкрташ, чувството на напредок те мотивира.'],
+    ['Подготви го ранецот вечер','Утринското брзање создава стрес. Пакувај ранец и подготви облека претходната вечер.']]},
+   {id:'par',n:'Совет за родители',w:'Родители',h:28,fix:1,a:[
+    ['Попаметно прашање','Наместо „Како беше денес?“ пробај „Што ново научи?“ или „Што те насмеа денес?“. Конкретното прашање дава подолг одговор.'],
+    ['Пофалете го трудот','„Видов колку се трудеше“ го гради упорството повеќе од „Браво, петка“. Оценката е резултат, а трудот е нешто што детето го контролира.'],
+    ['Фиксна рутина','Исто време за домашна, оброк и спиење му дава на детето чувство на сигурност и ја намалува свадата.'],
+    ['Контактирајте го наставникот рано','Ако забележите тешкотија, јавете се на наставникот штом ќе ја увидите, а не пред крајот на полугодието.'],
+    ['Примерот учи','Ако детето ве гледа вас со книга, а не со телефон, поверојатно е дека и тоа ќе чита. Договорете „време без екрани“ за целото семејство.'],
+    ['Читајте заедно','Само 15 минути дневно читање заедно ја развива зборовната база и блискоста, и кај поголеми деца.'],
+    ['Не правете наместо нив','Помогнете со прашање („Како би почнал?“), а не со готов одговор. Самостојноста се учи со мали грешки.'],
+    ['Слушајте пет минути без совет','Понекогаш детето сака само да биде сослушано. Совет дајте само ако го побара.'],
+    ['Без споредба со други','Споредете го детето со неговото вчера, не со другарчето. Секое дете напредува со свое темпо.'],
+    ['Заеднички оброк','Вечера или појадок заедно, без телефони, е едно од најдобрите времиња за разговор за училиште и чувства.'],
+    ['Рутина за спиење','На деца од 6 до 13 години им требаат околу 9–11 часа сон. Екраните исклучете ги барем час пред спиење.'],
+    ['Реални очекувања','Поставете цели што се достижни и измерливи, на пример „прочитај 10 страници дневно“, а не „биди најдобар“.']]},
+   {id:'mat',n:'Математика',h:215,a:[
+    ['Збир на аглите','Збирот на аглите во секој триаголник е 180°. Ако знаеш два агла, третиот го добиваш со одземање.'],
+    ['Број π','π ≈ 3,14159… е односот меѓу обемот на кружницата и нејзиниот дијаметар. Датумот 14 март се слави како Ден на π.'],
+    ['Делливост со 3','Бројот е делив со 3 ако збирот на неговите цифри е делив со 3. На пример 462: 4 + 6 + 2 = 12, значи 462 е делив со 3.'],
+    ['Питагорова теорема','Во правоаголен триаголник a² + b² = c². Познат пример е триаголникот со страни 3, 4 и 5: 9 + 16 = 25.'],
+    ['Процент во глава','10% од број е тој број поделен со 10. 15% е 10% плус половина од тоа. Од 80: 8 + 4 = 12.'],
+    ['Редослед на операции','Прво загради, потоа степени, па множење и делење, на крај собирање и одземање. 2 + 3 · 4 = 14, а не 20.'],
+    ['Прости броеви','Прост е бројот што е делив само со 1 и со себе. Бројот 2 е единствениот парен прост број.'],
+    ['Множење со 11','За двоцифрен број собери ги цифрите и стави го збирот во средина: 34 · 11 → 3, (3 + 4), 4 = 374.'],
+    ['Круг','Обем O = 2 · r · π, плоштина P = r² · π. Ако радиусот е 5 cm, плоштината е околу 78,5 cm².'],
+    ['Нулата е посебна','Секој број помножен со 0 е 0. Делењето со 0 не е дефинирано, бидејќи нема број што тоа би го задоволил.'],
+    ['Фибоначиев низ','1, 1, 2, 3, 5, 8, 13, 21… Секој број е збир на претходните два. Низата се среќава и во бројот на ливчиња кај некои цвеќиња.'],
+    ['Просек','Просекот е збир на вредностите поделен со нивниот број. Оценки 5, 4, 5, 3 имаат просек 17 : 4 = 4,25.']]},
+   {id:'mk',n:'Македонски јазик',h:350,a:[
+    ['Азбуката','Македонската азбука има 31 буква и е кодифицирана во 1945 година. Во неа секој глас има своја буква.'],
+    ['Членска тројност','Македонскиот има три члена: близок (масава), далечен (масана) и неутрален (масата). Тоа е негова посебност меѓу словенските јазици.'],
+    ['Запирка','Пред сврзниците но, а, туку, зашто, иако и затоа што се става запирка. Пример: Сакав да дојдам, но врнеше.'],
+    ['„Не“ со глаголи','Негацијата не се пишува одделно од глаголот: не знам, не одам, не сакам.'],
+    ['Голема буква','Имињата на народи се пишуваат со голема буква (Македонци), а јазиците со мала (македонски јазик).'],
+    ['Десет вида зборови','Именки, придавки, заменки, броеви, глаголи, прилози, предлози, сврзници, честички и извици.'],
+    ['Блаже Конески','Блаже Конески (1921–1993) е поет и јазичар, еден од најзаслужните за кодификацијата на македонскиот литературен јазик.'],
+    ['Синоними и антоними','Синоними се зборови со слично значење (убав, префинет), а антоними со спротивно (голем, мал). Богат збор подобро изразува мисла.'],
+    ['Како да напишеш состав','Вовед (за што пишуваш), развиток (главни мисли со примери) и заклучок (твоја порака). Секогаш прво прочитај го насловот внимателно.'],
+    ['Збор: ефемерен','Ефемерен значи краткотраен, нешто што трае многу кратко. Обиди се да го употребиш денес во една реченица.'],
+    ['Читај гласно','Гласното читање ја подобрува изговорот и интонацијата. Обрни внимание на точките и запирките, тие кажуваат кога да застанеш.'],
+    ['24 мај','На 24 мај се чествуваат Свети Кирил и Методиј, творците на словенската писменост и просветители на словенските народи.']]},
+   {id:'sci',n:'Природни науки',h:152,a:[
+    ['Вриење на водата','Водата врие на 100 °C на ниво на морето. Високо во планина притисокот е помал, па врие на пониска температура.'],
+    ['Фотосинтеза','Растенијата од јаглерод диоксид и вода, со помош на светлина, создаваат гликоза и испуштаат кислород.'],
+    ['Срцето','Срцето на човек во мирување чука 60–100 пати во минута и без прекин ја пумпа крвта низ целото тело.'],
+    ['Светлината од Сонцето','Сончевата светлина стигнува до Земјата за околу 8 минути и 20 секунди.'],
+    ['Мразот плови','Водата е необична: мразот е помалку густ од течната вода, па плови. Затоа езерата замрзнуваат одозгора, а рибите преживуваат под мразот.'],
+    ['Градба на атомот','Атомот има јадро од протони и неутрони, а околу него се движат електрони. Протоните се позитивни, електроните негативни.'],
+    ['Коски','Возрасниот човек има 206 коски. Бебињата се раѓаат со повеќе, околу 300, а подоцна некои срастуваат.'],
+    ['Осум планети','Сончевиот систем има осум планети. Јупитер е најголема, а Меркур најблиску до Сонцето.'],
+    ['Колку е далеку молњата','Изброј ги секундите од молњата до громот и подели со 3. Тоа е растојанието во километри.'],
+    ['Рециклирање','Стаклото може да се рециклира многу пати без да го загуби квалитетот. Одвојувај стакло, хартија и пластика.'],
+    ['pH вредност','Чистата вода е неутрална (pH 7). Лимонот е кисел (помал pH), а сапунот и содата бикарбона се базни (поголем pH).'],
+    ['Ден и ноќ','Земјата се врти околу својата оска за околу 24 часа, па имаме ден и ноќ. Годишните времиња се должат на наклонот на оската од 23,5°.']]},
+   {id:'geo',n:'Географија',h:195,a:[
+    ['Охридско Езеро','Е едно од најстарите езера во Европа, длабоко околу 288 m, и е на листата на светското наследство на УНЕСКО.'],
+    ['Највисок врв','Голем Кораб (2.764 m) на границата со Албанија е највисокиот врв во Македонија.'],
+    ['Вардар','Вардар е најголемата река во Македонија и се влева во Егејско Море кај Солун.'],
+    ['Соседи','Македонија граничи со пет држави: Србија, Косово, Албанија, Грција и Бугарија.'],
+    ['Седум континенти','Азија, Африка, Северна Америка, Јужна Америка, Антарктик, Европа и Австралија (Океанија). Океаните се пет.'],
+    ['Најголема топла пустина','Сахара во Африка е најголемата топла пустина на светот, но најголема воопшто е ледената пустина Антарктик.'],
+    ['Главни градови','Австралија: Канбера, Канада: Отава, Бразил: Бразилија. Главните градови често не се најголемите.'],
+    ['Страни на светот','На мапа горе е север. Помни: Север, Исток, Југ, Запад. Компасот секогаш покажува кон магнетниот север.'],
+    ['Најголем океан','Тихиот Океан е најголем и покрива околу една третина од површината на Земјата.'],
+    ['Еверест','Монт Еверест (околу 8.849 m) е највисокиот врв на Земјата и се наоѓа во Хималаите.'],
+    ['Екватор','Екваторот е замислена линија на 0° географска ширина, која ја дели Земјата на северна и јужна полутопка.'],
+    ['Скопје','Скопје е главниот град на Македонија и лежи на реката Вардар. Каменот мост е еден од симболите на градот.']]},
+   {id:'his',n:'Историја',h:30,a:[
+    ['Александар Македонски','Александар Македонски (356–323 п.н.е.) бил цар на античка Македонија и создал една од најголемите држави на антички свет.'],
+    ['Охридска школа','Свети Климент и Наум Охридски, ученици на Кирил и Методиј, ја развивале словенската писменост во Охрид во IX и X век.'],
+    ['Гутенберг','Околу 1450 година Јоханес Гутенберг ја усовршил печатницата со подвижни букви и го променил ширењето на знаењето.'],
+    ['Пирамиди','Пирамидата на Кеопс во Египет е изградена пред околу 4.500 години и со векови била највисоката градба на светот.'],
+    ['Илинденско востание','На 2 август 1903 година, на Илинден, избувнало Илинденското востание против османлиската власт.'],
+    ['Олимписки игри','Првите антички олимписки игри се одржани во 776 п.н.е. во Олимпија. Модерните се обновени во Атина во 1896 година.'],
+    ['Розета плоча','Откриена во 1799 година, плочата со текст на три писма му помогнала на Шамполион да ги расчита египетските хиероглифи.'],
+    ['Година и век','Еден век е 100 години. Годината 2026 е во XXI век. Пред Христа (п.н.е.) бројот се намалува кон нулата.'],
+    ['Ренесанса','Од XIV до XVI век во Европа цветале уметноста и науката. Леонардо да Винчи (1452–1519) бил сликар, изумител и научник.'],
+    ['Најстарото писмо','Клинестото писмо на Сумерците, пред околу 5.000 години, се смета за едно од најстарите познати писма.'],
+    ['Падот на Рим','Западното Римско Царство паднало во 476 година, што често се зема како крај на антиката.'],
+    ['Каменот мост','Каменот мост во Скопје е еден од најпрепознатливите симболи на градот и се смета дека потекнува од XV век.']]},
+   {id:'eng',n:'Странски јазици',h:250,a:[
+    ['Минато време','Правилните глаголи во англиски добиваат -ed: play → played. Неправилните се учат наизуст: go → went, see → saw.'],
+    ['Many или much','Many се користи со броиви именки (many books), а much со небројливи (much water).'],
+    ['Здраво на светот','Hello (англиски), Hallo (германски), Bonjour (француски), Hola (шпански), Ciao (италијански). Здраво на македонски.'],
+    ['Германски именки','Во германски сите именки се пишуваат со голема буква: das Haus, der Hund.'],
+    ['Пет збора дневно','Научи 5 нови зборови дневно и повторувај ги следниот ден. За една недела ќе имаш 35 нови зборови.'],
+    ['Their, there, they’re','Their значи „нивни“, there „таму“, they’re е скратено од „they are“. Најчеста грешка во пишување.'],
+    ['Предлози за време','at за час (at 5 o’clock), on за ден (on Monday), in за месец или година (in June, in 2026).'],
+    ['Лажни пријатели','Англискиот збор „actual“ значи „вистински“, а не „актуелен“. Внимавај на зборови што личат, а значат друго.'],
+    ['Гледај со поднаслов','Цртан или филм на англиски со англиски поднаслови е одличен начин за учење зборови во контекст.'],
+    ['A или an','Користи an пред глас на самогласка: an apple, an hour (h не се изговара). Но a university, бидејќи звучи „ју“.'],
+    ['Present perfect','„I have finished“ значи дека дејството е завршено и важи за сега. Се гради со have/has + трет облик на глаголот.'],
+    ['Читај забавно','Кратки приказни на англиски, стрипови или песни ти даваат нови зборови без притисок.']]},
+   {id:'it',n:'Информатика и безбедност',h:265,a:[
+    ['Силна лозинка','Користи долга фраза, а не едноставен збор, и не ја повторувај истата лозинка на повеќе места.'],
+    ['Бинарен систем','Компјутерите користат само 0 и 1. Бинарниот број 1010 е 10 во декаден систем (8 + 2).'],
+    ['Алгоритам','Алгоритам е низа чекори за решавање задача. Рецептот за палачинки е секојдневен пример.'],
+    ['Не кликај на непознато','Пораки што нудат награди или бараат лозинка често се измама (phishing). Прашај возрасен пред да кликнеш.'],
+    ['Правило 20-20-20','На секои 20 минути гледај нешто оддалечено 6 метри во времетраење од 20 секунди. Така ги одмораш очите.'],
+    ['Бит и бајт','Еден бајт е 8 бита. Килобајт, мегабајт и гигабајт се сè поголеми мерки за складирање.'],
+    ['Дигитален отпечаток','Сè што објавуваш онлајн може да остане долго. Пред да објавиш, запраши се дали би сакал тоа да го види наставникот.'],
+    ['Резервна копија','Важни датотеки чувај на две места, на пример на компјутер и во облак или на надворешен диск.'],
+    ['Ада Лавлејс','Ада Лавлејс во XIX век напишала упатство за машина на Бабиџ и често се смета за првиот програмер.'],
+    ['Кратенки','Ctrl + C копирај, Ctrl + V залепи, Ctrl + Z врати. Мали кратенки штедат многу време.'],
+    ['Малтретирање онлајн','Ако те малтретираат на интернет: не одговарај, зачувај го доказот, блокирај и кажи на возрасен на кого му веруваш.'],
+    ['Интернет и Веб','Интернетот е мрежа на поврзани компјутери, а Веб е една од услугите што работи на него.']]},
+   {id:'hea',n:'Здравје и спорт',h:140,a:[
+    ['Вода','Пиј вода низ денот, најмалку 6–8 чаши. Жед често се меша со чувство на умор и глад.'],
+    ['Сон','На деца од 6 до 13 години им требаат околу 9–11 часа сон. Спиењето го подобрува вниманието и расположението.'],
+    ['Појадок','Појадокот со протеини и сложени јаглехидрати (јајце, овесна каша, леб) држи енергија до големиот одмор.'],
+    ['Движење','Светската здравствена организација препорачува барем 60 минути умерена до интензивна активност дневно кај деца.'],
+    ['20 секунди','Мијај раце 20 секунди со сапун, пред јадење и по враќање однадвор. Тоа е еден од најдобрите штитови од болести.'],
+    ['Ранец на рамена','Носи го ранецот на двата рамена со затегнати ремени. Тежината нека не надминува околу 10–15% од телесната тежина.'],
+    ['Растегнување','Две минути растегнување по долго седење ги разладува мускулите во вратот и грбот.'],
+    ['Бои на чинијата','Овошје и зеленчук во различни бои носат различни витамини. Обиди се да јадеш „виножито“.'],
+    ['Дишење пред тест','Вдишувај 4 секунди, задржи 4, издишувај 4. Три повторувања му помагаат на телото да се смири.'],
+    ['Заби','Четкај заби два пати дневно по 2 минути. Не заборавај на јазикот и конец.'],
+    ['Без екран пред спиење','Светлината од екранот ја одложува појавата на сонливост. Исклучи ги уредите барем час пред спиење.'],
+    ['Прва помош: изгореница','Изгорената кожа ладни ја под млака до ладна вода 10–20 минути. Не користи мраз, путер или паста.']]},
+   {id:'art',n:'Уметност и музика',h:310,a:[
+    ['Основни бои','Црвена, жолта и сина се основните бои. Со нивно мешање се добиваат зелена, портокалова и виолетова.'],
+    ['Седум тона','Нотниот ред има седум тона: до, ре, ми, фа, сол, ла, си. По седмиот се враќа повторно истиот тон, но повисок.'],
+    ['Мона Лиза','Леонардо да Винчи ја насликал Мона Лиза околу почетокот на XVI век, а денес е во музејот Лувр во Париз.'],
+    ['Тешкото','Тешкото е едно од најпознатите македонски народни ора, со тежок и достоинствен ритам.'],
+    ['Икони во Охрид','Охрид е познат по својата збирка на икони. Галеријата на икони чува некои од најзначајните икони во светот.'],
+    ['Топли и ладни бои','Црвената, портокаловата и жолтата се топли бои. Сината и зелената се ладни. Со нив сликарот создава расположение.'],
+    ['Бетовен','Лудвиг ван Бетовен бил со нарушен слух, па на крај глув, а сепак продолжил да компонира најголеми дела.'],
+    ['Ритам 4/4','Ритамот 4/4 има четири доби во тактот. Ако броиш „еден-два-три-четири“ додека пееш песна, веројатно е баш тој.'],
+    ['Оригами','Оригами е јапонско вежбање на виткање хартија. Подобрува фината моторика и трпението.'],
+    ['Перспектива','За длабочина на цртеж нацртај хоризонт, па предметите што се подалеку цртај ги помали и поблиску до хоризонтот.'],
+    ['Кубизам','Пабло Пикасо и Жорж Брак го создале кубизмот, во кој предметите се прикажуваат од повеќе страни одеднаш.'],
+    ['Музика и мозок','Свирењето инструмент и пеењето ја тренираат концентрацијата, меморијата и координацијата.']]},
+   {id:'life',n:'Животни вештини',h:95,a:[
+    ['Прво заштеди','Кога добиваш џепарлак, прво одвој дел (на пример петтина), па потроши од остатокот. Заштедата е цел, а не она што остане.'],
+    ['Потреба или желба','Пред купување запраши: ми треба или сакам? Чекај еден ден пред да одлучиш за поголема желба.'],
+    ['Конкретна цел','Целта нека биде конкретна и со рок: „Ќе прочитам книга до крајот на месецот“, а не „ќе читам повеќе“.'],
+    ['Активно слушање','Погледни го соговорникот, не го прекинувај и повтори со свои зборови што си го чул. Така покажуваш почит.'],
+    ['Пристојно „не“','Можеш да одбиеш мирно: „Не сакам, но фала што ме праша“. Не мора да се правдаш подолго.'],
+    ['Грешките учат','Грешката е информација. Запраши се: што научив и што ќе направам поинаку следниот пат?'],
+    ['Благодарност','Секоја вечер сети се на три добри работи од денот. Вежбата ја подобрува положителната перспектива.'],
+    ['Број за итни случаи','Во Европа бројот за итни случаи е 112. Секое дете треба да знае дека може да го повика и кога е уплашено.'],
+    ['Безбеден премин','Застани на работ од тротоарот, погледни лево, десно и пак лево. Преминувај само на означен премин.'],
+    ['Решавање конфликт','Смири се прво. Кажи како се чувствуваш со „јас“ порака („Јас се чувствувам лошо кога…“), а не со обвинување.'],
+    ['15 минути','Секој ден 15 минути за нешто што ти се допаѓа, читање, цртање или шетање, носи рамнотежа во преполн распоред.'],
+    ['Љубезност','Еден мал љубезен гест, поздрав, помош или фала, го подобрува денот на двајца: на оној што дава и оној што прима.']]}
+  ];
+  
+  var brkOff=0;
+  function brkDayNum(dt){return Math.floor(Date.UTC(dt.getFullYear(),dt.getMonth(),dt.getDate())/864e5)}
+  function renderBreak(){
+    var dt=startOfDay(new Date());dt.setDate(dt.getDate()+brkOff);
+    var n=brkDayNum(dt),fixed=BRK_CATS.filter(function(c){return c.fix}),rot=BRK_CATS.filter(function(c){return !c.fix}),pick=[];
+    var base=((n*4)%rot.length+rot.length)%rot.length;
+    for(var i=0;i<4;i++)pick.push(rot[(base+i)%rot.length]);
+    var list=fixed.concat(pick),h='';
+    list.forEach(function(c,i){
+      var L=c.a.length,it=c.a[(((n+i*5)%L)+L)%L];
+      h+='<article class="bk" style="--k:hsl('+c.h+' 62% 66%)"><div class="bk-top"><span class="bk-cat">'+esc(c.n)+'</span>'+(c.w?'<span class="bk-who">'+esc(c.w)+'</span>':'')+'</div><h3>'+esc(it[0])+'</h3><p>'+esc(it[1])+'</p></article>';
+    });
+    $('brkList').innerHTML=h;
+    var lbl=brkOff===0?'Денес':(brkOff===-1?'Вчера':(brkOff===1?'Утре':''));
+    $('brkDate').innerHTML=DAYFULL[(dt.getDay()+6)%7]+', '+dt.getDate()+' '+MONTHS[dt.getMonth()]+'<small>'+(lbl||(brkOff<0?'Претходно':'Наскоро'))+'</small>';
+  }
   /* ---------- tabs ---------- */
   function setTab(t,skip){
     state.tab=t;
     $('tab-sched').setAttribute('aria-selected',t==='sched');
     $('tab-acts').setAttribute('aria-selected',t==='acts');
     $('tab-pack').setAttribute('aria-selected',t==='pack');
+    $('tab-break').setAttribute('aria-selected',t==='break');
+    $('panel-break').hidden=t!=='break';
+    if(t==='break'){brkOff=0;renderBreak()}
     $('panel-pack').hidden=t!=='pack';
     if(t==='pack')renderPack();
     $('panel-sched').hidden=t!=='sched';
@@ -1275,9 +1490,10 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
   $('tab-sched').onclick=function(){setTab('sched')};
   $('tab-acts').onclick=function(){setTab('acts')};
   $('tab-pack').onclick=function(){setTab('pack')};
+  $('tab-break').onclick=function(){setTab('break')};
   /* ---------- swipe: top area switches shift, rest switches bottom tabs ---------- */
   (function(){
-    var order=['sched','acts','pack'],sx=0,sy=0,st=0,ok=false,zone='';
+    var order=['sched','acts','pack','break'],sx=0,sy=0,st=0,ok=false,zone='';
     document.addEventListener('touchstart',function(e){
       var t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();
       ok=e.touches.length===1&&!e.target.closest('.book,.pages,input,textarea,select,.modal,[role="dialog"],.tablebox');
@@ -1419,7 +1635,7 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
     state={
       students:Array.isArray(data.students)?data.students:[],
       cur:Number.isInteger(data.cur)?data.cur:-1,
-      tab:(data.tab==='acts'||data.tab==='pack')?data.tab:'sched',
+      tab:(data.tab==='acts'||data.tab==='pack'||data.tab==='break')?data.tab:'sched',
       viewShift:data.viewShift||'morning',
       alerts:Array.isArray(data.alerts)?data.alerts:[],
       done:data.done&&typeof data.done==='object'?data.done:{},
@@ -1710,7 +1926,7 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
     var nextLine=nextA?'Следна активност: '+nextA.name+' во '+fmt(nextA.from)+' · за '+remTxt(nextA.from-mins):'';
     var o={tone:'idle',k:'',t:'',s:'',rem:'',pct:0,n:nextLine,sh:sh,ci:0,r:'',btn:''};
     var school=dow<5,ab=school&&st.absent&&st.absent[iso(n)];
-    if(school&&!ab)o.btn='mark';
+    
     if(ab){o.tone='absent';o.r=ab;o.k='Отсутен';o.t='Денес не е на училиште';o.s=ABS[ab]||'';o.n='';return o}
     if(school&&mins>=P[0].from&&mins<P[N-1].to){
       for(var i=0;i<N;i++){
@@ -1746,7 +1962,7 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
     var html='<div class="lv-l"><span class="lv-k"><i class="lv-dot"></i>'+esc(o.k)+(nm?' · '+esc(nm):'')+'</span><b class="lv-t">'+esc(o.t)+'</b>'+(o.s?'<span class="lv-s">'+esc(o.s)+'</span>':'')+'</div>'+
       (o.rem?'<div class="lv-r"><small>уште</small><b>'+esc(o.rem)+'</b></div>':'')+
       (o.rem?'<div class="lv-bar"><i></i></div>':'')+(o.n?'<div class="lv-n">'+esc(o.n)+'</div>':'')+
-      (o.btn?'<button type="button" class="lv-act" data-lv="'+o.btn+'"><svg class="ci"><use href="#'+(o.btn==='back'?'c-check':'c-off')+'"/></svg>'+(o.btn==='back'?'Врати како присутен':'Означи отсуство')+'</button>':'');
+      '';
     var key=o.tone+'|'+o.sh+'|'+o.ci+'|'+html;
     if(key!==liveKey){liveKey=key;el.className='live '+o.tone+' sh-'+o.sh+(o.tone==='act'?' ac'+o.ci:'')+(o.r?' r-'+o.r:'');el.innerHTML=html}
     var b=el.querySelector('.lv-bar i');if(b)b.style.width=Math.max(0,Math.min(1,o.pct))*100+'%';
