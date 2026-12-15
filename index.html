@@ -1954,33 +1954,39 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
     if(/граѓан|етик|верск|религ/.test(t))return 'sub-lang';
     return 'sub-default';
   }
-  function findNextEvent(st,n){
-    /* Find the next lesson or activity starting after now, looking up to 7 days ahead */
+  function findNextLesson(st,n){
+    /* Next school lesson after now (up to 7 days) */
     var nowMins=n.getHours()*60+n.getMinutes()+n.getSeconds()/60;
     var sh=st.shift==='afternoon'?'afternoon':'morning',P=periods(sh,st),sc=st.sched||[];
+    if(!P.length)return null;
+    for(var dayOff=0;dayOff<=7;dayOff++){
+      var d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+dayOff);
+      var dDow=(d.getDay()+6)%7;
+      if(dDow>=5)continue;
+      var dayStart=dayOff===0?nowMins:-1;
+      var from=P[0].from;
+      if(from>dayStart){
+        var sub=(sc[dDow]&&sc[dDow][0])||'';
+        return {name:sub||'1. час',subj:sub,from:from,dayOff:dayOff,d:d,dow:dDow,absMin:dayOff*24*60+from};
+      }
+    }
+    return null;
+  }
+  function findNextAct(st,n){
+    /* Next activity after now (up to 7 days) */
+    var nowMins=n.getHours()*60+n.getMinutes()+n.getSeconds()/60;
     var best=null;
     for(var dayOff=0;dayOff<=7;dayOff++){
       var d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+dayOff);
       var dDow=(d.getDay()+6)%7;
-      var isSchool=dDow<5;
       var dayStart=dayOff===0?nowMins:-1;
-      /* Activities that day */
       (st.acts||[]).forEach(function(a){(a.slots||[]).forEach(function(sl){
         if(sl.d!==dDow||!sl.from||!sl.to)return;
         var from=toMin(sl.from);
         if(from<=dayStart)return;
         var absMin=dayOff*24*60+from;
-        if(!best||absMin<best.absMin)best={kind:'act',name:a.name,ci:a.ci,from:from,dayOff:dayOff,d:d,dow:dDow,absMin:absMin};
+        if(!best||absMin<best.absMin)best={name:a.name,ci:a.ci,from:from,dayOff:dayOff,d:d,dow:dDow,absMin:absMin};
       })});
-      /* First lesson that day (only school days) */
-      if(isSchool&&P.length){
-        var from=P[0].from;
-        if(from>dayStart){
-          var sub=(sc[dDow]&&sc[dDow][0])||'';
-          var absMin=dayOff*24*60+from;
-          if(!best||absMin<best.absMin)best={kind:'lesson',name:sub||('1. час'),from:from,dayOff:dayOff,d:d,dow:dDow,absMin:absMin,period:1,subj:sub};
-        }
-      }
     }
     return best;
   }
@@ -1988,6 +1994,11 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
     if(dayOff===0)return 'денес';
     if(dayOff===1)return 'утре';
     return DAYFULL[(d.getDay()+6)%7];
+  }
+  function actLine(act,mins){
+    if(!act)return '';
+    var when=dayLabel(act.dayOff,act.d);
+    return 'Активност: '+act.name+' · '+when+' во '+fmt(act.from)+' · за '+remTxt(act.absMin-mins);
   }
   function liveInfo(n){
     var st=cur();if(!st)return null;
@@ -1997,55 +2008,67 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
     var acts=[];(st.acts||[]).forEach(function(a){(a.slots||[]).forEach(function(sl){
       if(sl.d===dow&&sl.from&&sl.to)acts.push({name:a.name,ci:a.ci,from:toMin(sl.from),to:toMin(sl.to)})})});
     acts.sort(function(x,y){return x.from-y.from});
-    var curA=null,nextA=null;
-    acts.forEach(function(a){if(mins>=a.from&&mins<a.to&&!curA)curA=a;else if(a.from>mins&&!nextA)nextA=a});
+    var curA=null,nextAToday=null;
+    acts.forEach(function(a){if(mins>=a.from&&mins<a.to&&!curA)curA=a;else if(a.from>mins&&!nextAToday)nextAToday=a});
     var o={tone:'idle',k:'',t:'',s:'',rem:'',pct:0,n:'',sh:sh,ci:0,r:'',btn:'',icon:''};
     var school=dow<5,ab=school&&st.absent&&st.absent[iso(n)];
+    var nextAct=findNextAct(st,n);
     
-    if(ab){o.tone='absent';o.r=ab;o.k='Отсутен';o.t='Денес не е на училиште';o.s=ABS[ab]||'';o.n='';return o}
+    if(ab){o.tone='absent';o.r=ab;o.k='Отсутен';o.t='Денес не е на училиште';o.s=ABS[ab]||'';o.n=actLine(nextAct,mins);return o}
     if(school&&mins>=P[0].from&&mins<P[N-1].to){
       for(var i=0;i<N;i++){
         if(mins>=P[i].from&&mins<P[i].to){
           o.tone='lesson';o.k=P[i].n+'. час';o.t=subj(i)||'Час без предмет';
           o.icon=subIcon(subj(i));
           o.s='до '+fmt(P[i].to)+(i<N-1?' · следно: '+(subj(i+1)||(P[i+1].n+'. час')):' · последен час');
-          o.rem=remTxt(P[i].to-mins);o.pct=(mins-P[i].from)/(P[i].to-P[i].from);return o;
+          o.rem=remTxt(P[i].to-mins);o.pct=(mins-P[i].from)/(P[i].to-P[i].from);
+          o.n=actLine(nextAct,mins);return o;
         }
         if(i<N-1&&mins>=P[i].to&&mins<P[i+1].from){
           o.tone='break';o.k=i===bA?'Голем одмор':'Одмор';o.t=(subj(i+1)||(P[i+1].n+'. час'))+' е следно';
           o.icon=subIcon(subj(i+1));
           o.s=P[i+1].n+'. час почнува во '+fmt(P[i+1].from);
-          o.rem=remTxt(P[i+1].from-mins);o.pct=(mins-P[i].to)/(P[i+1].from-P[i].to);return o;
+          o.rem=remTxt(P[i+1].from-mins);o.pct=(mins-P[i].to)/(P[i+1].from-P[i].to);
+          o.n=actLine(nextAct,mins);return o;
         }
       }
     }
     if(curA){
+      /* Activity is live — still show next school lesson below if any */
       o.tone='act';o.k='Активност';o.t=curA.name;o.s='до '+fmt(curA.to);o.ci=curA.ci;
-      o.rem=remTxt(curA.to-mins);o.pct=(mins-curA.from)/(curA.to-curA.from);o.n='';return o;
+      o.rem=remTxt(curA.to-mins);o.pct=(mins-curA.from)/(curA.to-curA.from);
+      var nl=findNextLesson(st,n);
+      if(nl){
+        var when=dayLabel(nl.dayOff,nl.d);
+        o.n='Следен час: '+(nl.subj||'1. час')+' · '+when+' во '+fmt(nl.from)+' · за '+remTxt(nl.absMin-mins);
+      }
+      return o;
     }
     if(school&&mins<P[0].from){
       o.tone='soon';o.k='Наскоро';o.t=subj(0)||'1. час';
       o.icon=subIcon(subj(0));
       o.s='почнува во '+fmt(P[0].from);
-      o.rem=remTxt(P[0].from-mins);return o;
+      o.rem=remTxt(P[0].from-mins);
+      o.n=actLine(nextAct,mins);return o;
     }
-    /* After last lesson/activity today (or weekend): always show the next upcoming thing */
-    if(nextA){
-      o.tone='soon';o.k='Следно';o.t=nextA.name;
-      o.s='почнува во '+fmt(nextA.from)+' · денес';
-      o.rem=remTxt(nextA.from-mins);o.pct=0;o.n='';
+    /* After school / weekend: primary = next lesson, secondary = next activity */
+    var nl=findNextLesson(st,n);
+    if(nl){
+      o.tone='soon';o.k='Следно';
+      o.t=nl.name;
+      o.icon=subIcon(nl.subj||nl.name);
+      var when=dayLabel(nl.dayOff,nl.d);
+      o.s='1. час · '+when+' во '+fmt(nl.from);
+      o.rem=remTxt(nl.absMin-mins);o.pct=0;
+      o.n=actLine(nextAct,mins);
       return o;
     }
-    var nx=findNextEvent(st,n);
-    if(nx){
+    /* No more school lessons found — only then promote activity to main */
+    if(nextAct){
       o.tone='soon';o.k='Следно';
-      o.t=nx.name;
-      if(nx.kind==='lesson')o.icon=subIcon(nx.subj||nx.name);
-      if(nx.kind==='act')o.ci=nx.ci;
-      var when=dayLabel(nx.dayOff,nx.d);
-      o.s=(nx.kind==='lesson'?'1. час · ':'')+when+' во '+fmt(nx.from);
-      var remMins=nx.absMin-mins;
-      o.rem=remTxt(remMins);o.pct=0;o.n='';
+      o.t=nextAct.name;
+      o.s='активност · '+dayLabel(nextAct.dayOff,nextAct.d)+' во '+fmt(nextAct.from);
+      o.rem=remTxt(nextAct.absMin-mins);o.pct=0;o.n='';
       return o;
     }
     o.k='Слободно';o.t='Нема распоред';o.s='Додај часови или активности';return o;
