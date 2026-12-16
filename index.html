@@ -1503,10 +1503,19 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
     $('panel-acts').hidden=t!=='acts';
     if(!skip)save();
   }
-  $('tab-sched').onclick=function(){setTab('sched')};
-  $('tab-acts').onclick=function(){setTab('acts')};
-  $('tab-pack').onclick=function(){setTab('pack')};
-  $('tab-break').onclick=function(){setTab('break')};
+  function goTab(t){
+    setTab(t);
+    requestAnimationFrame(function(){
+      var el=$('panel-'+t);if(!el)return;
+      var y=el.getBoundingClientRect().top+window.scrollY-12;
+      var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({top:Math.max(0,y),behavior:rm?'auto':'smooth'});
+    });
+  }
+  $('tab-sched').onclick=function(){goTab('sched')};
+  $('tab-acts').onclick=function(){goTab('acts')};
+  $('tab-pack').onclick=function(){goTab('pack')};
+  $('tab-break').onclick=function(){goTab('break')};
   /* ---------- swipe: top area switches shift, rest switches bottom tabs ---------- */
   (function(){
     var order=['sched','acts','pack','break'],sx=0,sy=0,st=0,ok=false,zone='';
@@ -1964,10 +1973,12 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
       var dDow=(d.getDay()+6)%7;
       if(dDow>=5)continue;
       var dayStart=dayOff===0?nowMins:-1;
-      var from=P[0].from;
+      var f=-1;for(var q=0;q<N;q++){if(String((sc[dDow]||[])[q]||'').trim()){f=q;break}}
+      if(f<0)continue;
+      var from=P[f].from;
       if(from>dayStart){
-        var sub=(sc[dDow]&&sc[dDow][0])||'';
-        return {name:sub||'1. час',subj:sub,from:from,dayOff:dayOff,d:d,dow:dDow,absMin:dayOff*24*60+from};
+        var sub=String(sc[dDow][f]).trim();
+        return {name:sub,subj:sub,n:f+1,from:from,dayOff:dayOff,d:d,dow:dDow,absMin:dayOff*24*60+from};
       }
     }
     return null;
@@ -2015,22 +2026,32 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
     var nextAct=findNextAct(st,n);
     
     if(ab){o.tone='absent';o.r=ab;o.k='Отсутен';o.t='Денес не е на училиште';o.s=ABS[ab]||'';o.n=actLine(nextAct,mins);return o}
-    if(school&&mins>=P[0].from&&mins<P[N-1].to){
-      for(var i=0;i<N;i++){
-        if(mins>=P[i].from&&mins<P[i].to){
-          o.tone='lesson';o.k=P[i].n+'. час';o.t=subj(i)||'Час без предмет';
+    /* only periods with an entered subject count as lessons */
+    var fi=-1,li=-1;
+    for(var q=0;q<N;q++){if(String(subj(q)).trim()){if(fi<0)fi=q;li=q}}
+    if(school&&fi<0)school=false;
+    if(school&&mins>=P[fi].from&&mins<P[li].to){
+      for(var i=fi;i<=li;i++){
+        if(String(subj(i)).trim()&&mins>=P[i].from&&mins<P[i].to){
+          o.tone='lesson';o.k=P[i].n+'. час';o.t=subj(i);
           o.icon=subIcon(subj(i));
-          o.s='до '+fmt(P[i].to)+(i<N-1?' · следно: '+(subj(i+1)||(P[i+1].n+'. час')):' · последен час');
+          var nj=-1;for(var j=i+1;j<=li;j++){if(String(subj(j)).trim()){nj=j;break}}
+          o.s='до '+fmt(P[i].to)+(nj>=0?' · следно: '+subj(nj):' · последен час');
           o.rem=remTxt(P[i].to-mins);o.pct=(mins-P[i].from)/(P[i].to-P[i].from);
           o.n=actLine(nextAct,mins);return o;
         }
-        if(i<N-1&&mins>=P[i].to&&mins<P[i+1].from){
-          o.tone='break';o.k=i===bA?'Голем одмор':'Одмор';o.t=(subj(i+1)||(P[i+1].n+'. час'))+' е следно';
-          o.icon=subIcon(subj(i+1));
-          o.s=P[i+1].n+'. час почнува во '+fmt(P[i+1].from);
-          o.rem=remTxt(P[i+1].from-mins);o.pct=(mins-P[i].to)/(P[i+1].from-P[i].to);
-          o.n=actLine(nextAct,mins);return o;
-        }
+      }
+      /* between two entered lessons (break or an empty period): wait for the next entered one */
+      var pj=-1,pv=fi;
+      for(var j2=fi+1;j2<=li;j2++){if(String(subj(j2)).trim()&&P[j2].from>mins){pj=j2;break}}
+      for(var j3=fi;j3<=li;j3++){if(String(subj(j3)).trim()&&P[j3].to<=mins)pv=j3}
+      if(pj>=0){
+        var big=mins>=P[bA].to&&mins<P[bA+1].from;
+        o.tone='break';o.k=big?'Голем одмор':'Одмор';o.t=subj(pj)+' е следно';
+        o.icon=subIcon(subj(pj));
+        o.s=P[pj].n+'. час почнува во '+fmt(P[pj].from);
+        o.rem=remTxt(P[pj].from-mins);o.pct=Math.max(0,Math.min(1,(mins-P[pv].to)/(P[pj].from-P[pv].to)));
+        o.n=actLine(nextAct,mins);return o;
       }
     }
     if(curA){
@@ -2040,15 +2061,15 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
       var nl=findNextLesson(st,n);
       if(nl){
         var when=dayLabel(nl.dayOff,nl.d);
-        o.n='Следен час: '+(nl.subj||'1. час')+' · '+when+' во '+fmt(nl.from)+' · за '+remTxt(nl.absMin-mins);
+        o.n='Следен час: '+nl.subj+' · '+when+' во '+fmt(nl.from)+' · за '+remTxt(nl.absMin-mins);
       }
       return o;
     }
-    if(school&&mins<P[0].from){
-      o.tone='soon';o.k='Наскоро';o.t=subj(0)||'1. час';
-      o.icon=subIcon(subj(0));
-      o.s='почнува во '+fmt(P[0].from);
-      o.rem=remTxt(P[0].from-mins);
+    if(school&&mins<P[fi].from){
+      o.tone='soon';o.k='Наскоро';o.t=subj(fi);
+      o.icon=subIcon(subj(fi));
+      o.s=P[fi].n+'. час · почнува во '+fmt(P[fi].from);
+      o.rem=remTxt(P[fi].from-mins);
       o.n=actLine(nextAct,mins);return o;
     }
     /* After school / weekend: primary = next lesson, secondary = next activity */
@@ -2058,7 +2079,7 @@ body.locked .auth{width:min(92vw,380px);left:50%;top:50%;bottom:auto;transform:t
       o.t=nl.name;
       o.icon=subIcon(nl.subj||nl.name);
       var when=dayLabel(nl.dayOff,nl.d);
-      o.s='1. час · '+when+' во '+fmt(nl.from);
+      o.s=nl.n+'. час · '+when+' во '+fmt(nl.from);
       o.rem=remTxt(nl.absMin-mins);o.pct=0;
       o.n=actLine(nextAct,mins);
       return o;
